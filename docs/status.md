@@ -4,6 +4,8 @@
 
 Windows 与 Linux 源码安装器默认显式选择固定 7.3 来源，使用独立的来源和输出目录。手动重建传入 `--source-version 7.3`。范围为 35 个输入和 33 个 Schema20 core providers，保留候选、歧义及未解析状态。详见 [7.3 迁移记录](reviews/migration-7.3.md) 和[构建指南](guides/building-dataset.md#显式构建-73)。
 
+原生 Windows 已从固定 7.3 来源在空目录完成全部 35 个输入、统一索引及向量构建。3,797,656 条文本与 106,203 条向量窗口映射通过核验。桌面安装器连接新库后通过了真实 MCP 五工具检查。使用已有本地来源和模型缓存的这次构建用时约 25 分 39 秒，不含下载和客户端配置。
+
 [Windows 7.2 正式版](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.2-v1) 已独立发布。其来源验证见 [Windows 7.2 复验](reviews/migration-7.2-windows.md) 和 [Linux 迁移记录](reviews/migration-7.2.md)。既有资料与客户端不自动切换。
 
 阅读卡支持多句一次保存，Markdown 只显示标题和正文，完整证据另存 JSON。默认 reading 去掉重复技术结构，提供明确的续页/上下文动作；人物预览按材料类型组织。标准进度通知由支持它的客户端展示，未改原生 Codex renderer。实际 stdio 核对、体积测量、初轮失败与验证边界见 [阅读卡验证](reviews/reading-card-usability.md)。不自动切换已部署客户端或发布身份。
