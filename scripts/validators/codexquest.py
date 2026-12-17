@@ -52,7 +52,7 @@ def text_locators(value,pointer,old_spec,source_version="7.1"):
  if isinstance(value,dict):
   if old_spec and set(value)=={old_spec[4],old_spec[5]} and value[old_spec[4]]:
    yield pointer or '/',str(value[old_spec[4]]),value[old_spec[5]],'historical_exact'
-  if old_spec is None and source_version=='7.2' and 'textType' in value:
+  if old_spec is None and source_version in ('7.2','7.3') and 'textType' in value:
    check(type(value['textType']) is str,'authored text role string')
    if value['textType']:yield pointer or '/',value['textType'],value.get('textId'),'source_authored_text_type'
   if old_spec is None and value.get('DFKLAEHPOBE'):
@@ -64,7 +64,7 @@ def verify(source,artifact,report,core_manifest,core_artifact):
  source=Path(source);artifact=Path(artifact);manifest=json.loads(Path(report).read_text());release=manifest['release']
  from genshin_lore.source_versions import source_pin
  version,COMMIT,TREE=source_pin(release["snapshot"])
- primary,support={"7.1":(499,142),"7.2":(507,144)}[version]
+ primary,support={"7.1":(499,142),"7.2":(507,144),"7.3":(512,146)}[version]
  expected_status="ACCEPTED_EXACT_7_1_MAPPING" if version=="7.1" else "SOURCE_ORACLE_VERIFIED_LOCAL_MAPPING"
  signatures=SIGNATURES if version=="7.1" else {frozenset(k):v for k,v in {tuple(sorted(('chapterNum','chapterTitle','mainQuestDesp','mainQuestId','mainQuestTitle','subQuests'))):'new_without_type',tuple(sorted(('chapterNum','chapterTitle','mainQuestDesp','mainQuestId','mainQuestTitle','subQuests','questType'))):'new_with_type',tuple(sorted(('chapterNum','chapterTitle','mainQuestDesp','mainQuestId','mainQuestTitle','questType'))):'new_metadata_only'}.items()}
  check(subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD','HEAD^{tree}'],text=True).splitlines()==[COMMIT,TREE],'source pin')
@@ -88,7 +88,7 @@ def verify(source,artifact,report,core_manifest,core_artifact):
   attrs,path=line.split('\t',1);_,kind,blob,size=attrs.split()
   check(kind=='blob' and path.endswith('.json'),'Codex inventory')
   expected_files.append((path,blob,int(size)))
- check(len(expected_files)=={'7.1':522,'7.2':507}[version],'root denominator')
+ check(len(expected_files)=={'7.1':522,'7.2':507,'7.3':512}[version],'root denominator')
  check(set(release['source_seals'])=={p for p,_,_ in expected_files}|{MAIN}|{f'TextMap/TextMap{tier}{lang}.json' for lang in ('CHS','EN','JP') for tier in ('','_Medium')},'source seal path set')
  # Obtain the pinned support identities in one independent Git inventory,
  # rather than starting a Git process for each source file. The actual bytes
@@ -131,10 +131,10 @@ def verify(source,artifact,report,core_manifest,core_artifact):
   check(h(raw)==release['source_seals'][path]['sha256'],'physical root source seal '+path)
   value=json.loads(raw.decode('utf-8-sig'));shape=signatures.get(frozenset(value)) if isinstance(value,dict) else None
   check(shape is not None,'unknown root signature '+path)
-  shapes[shape]+=1;spec=OLD.get(shape);id_field=spec[0] if spec else 'mainQuestId' if version=='7.2' else 'MFANMBMKKLC';native=value[id_field]
+  shapes[shape]+=1;spec=OLD.get(shape);id_field=spec[0] if spec else 'mainQuestId' if version in ('7.2','7.3') else 'MFANMBMKKLC';native=value[id_field]
   check(type(native) is int,'root locator type '+path)
   raw_type=str(value[spec[1]]) if spec else str(value['questType']) if 'questType' in value else None
-  list_field=spec[2] if spec else 'subQuests' if version=='7.2' else 'JIJKODHIEED';sections=value.get(list_field)
+  list_field=spec[2] if spec else 'subQuests' if version in ('7.2','7.3') else 'JIJKODHIEED';sections=value.get(list_field)
   check(isinstance(sections,list) or (sections is None and shape=='new_metadata_only'),'section field shape '+path)
   rid=identity('root',release['ingest_run_id'],path)
   roots.append((rid,release['ingest_run_id'],path,blob,h(raw),raw,shape,str(native),raw_type,'absent_in_source' if sections is None else 'present',0 if sections is None else len(sections),'historical_physical' if spec else 'new_shape_unresolved'))
@@ -142,7 +142,7 @@ def verify(source,artifact,report,core_manifest,core_artifact):
    check(isinstance(section,dict),'section object '+path)
    section_pointer=f'/{list_field}/{index}';serialized=j(section)
    children.append((identity('child',rid,section_pointer),rid,'section_like',section_pointer,index,serialized,h(serialized.encode())))
-   node_field=spec[3] if spec else 'items' if version=='7.2' else 'DCBDMJAPBOK';nodes=section.get(node_field)
+   node_field=spec[3] if spec else 'items' if version in ('7.2','7.3') else 'DCBDMJAPBOK';nodes=section.get(node_field)
    if nodes is None and spec is None:continue
    check(isinstance(nodes,list),'node array '+path+section_pointer)
    for node_index,node in enumerate(nodes):
@@ -160,7 +160,7 @@ def verify(source,artifact,report,core_manifest,core_artifact):
    else:wanted.add(str(raw_hash))
    owners.append((rid,pointer,label,None if raw_hash is None else str(raw_hash),owner_state))
  core_status=Counter(row[5] for row in navs if row[2]=='questcodex_reverse_equality')
- check(core_status=={'resolved_unique':509 if version=='7.1' else 494,'resolved_candidate_set':3,'missing':10},'QuestCodex physical candidate distribution')
+ check(core_status=={'resolved_unique':509 if version=='7.1' else 499 if version=='7.3' else 494,'resolved_candidate_set':3,'missing':10},'QuestCodex physical candidate distribution')
  seals={'codex_root':compare(db,'codex_root',roots),'codex_child':compare(db,'codex_child',children),'codex_navigation':compare(db,'codex_navigation',navs),'codex_candidate':compare(db,'codex_candidate',candidates)}
  lookup={}
  for lang in ('CHS','EN','JP'):

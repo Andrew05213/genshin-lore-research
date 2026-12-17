@@ -2,9 +2,9 @@
 
 `scripts/build.py` 将固定来源重新解析为 35 个独立输入、Schema20 的 33 个 core providers 和统一 Research 索引。它不使用已部署数据库，不复制历史验收凭据，也不生成全游戏覆盖声明。
 
-Windows 桌面版的联网构建、个人离线包导入及 MCP 验收时间见 [Windows 完整安装实测](../windows-installer-performance.md)。
+Windows 7.2 桌面版的联网构建、个人离线包导入及 MCP 验收时间见 [Windows 完整安装实测](../windows-installer-performance.md)。
 
-最新固定来源新目录构建、非向量同条件对照和资源测量见 [非向量完整构建性能](../nonvector-build-performance.md)。更早执行见 [完整重建实验](../history/full-rebuild.md)、[Linux 性能记录](../linux-build-performance.md)；此前的整改与未通过范围见 [工程质量记录](../engineering-quality.md)。不同实现和运行的结果分别记录，不沿用历史成功。原 14 类基础组件入口和失败记录仍保留，不能代替完整链路的结果。
+早期固定来源新目录构建、非向量同条件对照和资源测量见 [非向量完整构建性能](../nonvector-build-performance.md)。更早执行见 [完整重建实验](../history/full-rebuild.md)、[Linux 性能记录](../linux-build-performance.md)；此前的整改与未通过范围见 [工程质量记录](../engineering-quality.md)。不同实现和运行的结果分别记录，不沿用历史成功。原 14 类基础组件入口和失败记录仍保留，不能代替完整链路的结果。
 
 ## 输入
 
@@ -17,6 +17,21 @@ git -C data/AnimeGameData worktree add --detach ../AnimeGameData-history \
 
 两个 checkout 都须保持干净。历史源码不是旧版数据库，不参与当前游戏文本查询；不能用 7.1 源码替代它而跳过原校验。
 
+### 显式构建 7.3
+
+当前源码安装器固定到 [7.3 来源](https://github.com/DimbreathBot/AnimeGameData/commit/663f2f3ea151be236d223b7fc3860df101edfac4)。提交为 `663f2f3ea151be236d223b7fc3860df101edfac4`，文件树为 `d1878ccdd3c4d233ba80303be258e77050cf0f79`。手动重建时可用以下命令取得独立快照。历史来源仍使用上方指定的提交，向量阶段须先按[模型准备指南](building-semantic.md)取得固定模型。
+
+```sh
+git init data/AnimeGameData-7.3
+git -C data/AnimeGameData-7.3 config core.autocrlf false
+git -C data/AnimeGameData-7.3 remote add origin https://github.com/DimbreathBot/AnimeGameData.git
+git -C data/AnimeGameData-7.3 fetch --depth 1 origin 663f2f3ea151be236d223b7fc3860df101edfac4
+git -C data/AnimeGameData-7.3 checkout --detach FETCH_HEAD
+.venv/bin/python scripts/build.py --source-version 7.3 --source data/AnimeGameData-7.3 --historical-source data/AnimeGameData-history --output-root data/rebuilt-7.3 --model-cache data/model-cache --stage all
+```
+
+Windows 将 Python 路径替换为 `.venv/Scripts/python.exe`。输出中的 `runtime-config.json` 属于新库，已有 MCP 项目不会被手动构建切换。详情见 [7.3 迁移记录](../reviews/migration-7.3.md)。
+
 ### 显式构建 7.2
 
 `--source-version 7.2` 选择独立的固定合同，来源 commit 为
@@ -28,7 +43,7 @@ git -C data/AnimeGameData worktree add --detach ../AnimeGameData-history \
 
 版本选择绑定所有输入、动态 manifest、Research corpus 和新向量；
 缺失或错配会报错，不寻找相邻版本。手动 `scripts/build.py` 的默认参数仍为固定 7.1，
-两端一键安装器则显式传入 `--source-version 7.2`，使用 `data/AnimeGameData-7.2/`
+7.2 发行版的一键安装器显式传入 `--source-version 7.2`，使用 `data/AnimeGameData-7.2/`
 和 `data/rebuilt-7.2/`，检查后配置项目级 MCP；既有来源、输出和客户端不自动迁移。
 手动 7.2 构建不自动部署、切换 Codex 或取得正式 release 身份。
 执行范围及来源差异见 [7.2 迁移记录](../reviews/migration-7.2.md)。

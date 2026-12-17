@@ -41,8 +41,8 @@ def build(source,output,qt_manifest=QT_MANIFEST,qt_artifact=QT_ARTIFACT):
  SNAPSHOT=json.loads(Path(qt_manifest).read_text())["source_snapshot"]
  version,COMMIT,TREE=source_pin(SNAPSHOT)
  FIELD_PROOF=ROOT/f"manifests/quest-derived-{version}/review-field-continuity-v1.json"
- member_field="MLELFKLKKLN" if version=="7.2" else "GJHKONEAHPC"
- text_field="PKGOFBIHNPD" if version=="7.2" else "CCIHLEICLMF"
+ member_field="MJKNPEEEKLK" if version=="7.3" else "MLELFKLKKLN" if version=="7.2" else "GJHKONEAHPC"
+ text_field="MHJGCIGFNIE" if version=="7.3" else "PKGOFBIHNPD" if version=="7.2" else "CCIHLEICLMF"
  pin(source,COMMIT,TREE)
  source_seals=seals(source,COMMIT)
  proof=json.loads(FIELD_PROOF.read_text())

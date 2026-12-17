@@ -1,0 +1,394 @@
+{
+  "contract": "event-legacy-7.3-versioned-scope-v1",
+  "family_contract_version": "event-narrative-evidence-v1",
+  "field_continuity": {
+    "dialogic_deduction_conclusion": {},
+    "dialogic_deduction_condition": {
+      "DJKCDDJINCM": {
+        "aligned_rows": 59,
+        "alignment": {
+          "basis": "physical source ordinal, with complete non-text field-vector invariants; never semantic order",
+          "injective_anchor_count": 3,
+          "no_semantic_order_assertion": true,
+          "unique_full_column_vectors": 7
+        },
+        "counterexamples": 0,
+        "exact_raw_value_matches": 59,
+        "new_field": "APPLLBKHNDN",
+        "proof_level": "unique complete raw locator vector; no semantic role upgrade",
+        "role_status": "mapping_unresolved"
+      },
+      "KICANIKCAJK": {
+        "aligned_rows": 59,
+        "alignment": {
+          "basis": "physical source ordinal, with complete non-text field-vector invariants; never semantic order",
+          "injective_anchor_count": 3,
+          "no_semantic_order_assertion": true,
+          "unique_full_column_vectors": 7
+        },
+        "counterexamples": 0,
+        "exact_raw_value_matches": 59,
+        "new_field": "HEEOGOOFIPA",
+        "proof_level": "unique complete raw locator vector; no semantic role upgrade",
+        "role_status": "mapping_unresolved"
+      }
+    },
+    "dialogic_deduction_info": {},
+    "dialogic_deduction_item": {},
+    "dialogic_deduction_root": {},
+    "dialogic_deduction_topic": {},
+    "magic_storybook_chapter": {
+      "BABFAGANLLO": {
+        "aligned_rows": 6,
+        "alignment": {
+          "basis": "complete source-owned native-ID equality",
+          "no_semantic_order_assertion": true
+        },
+        "counterexamples": 0,
+        "exact_raw_value_matches": 6,
+        "new_field": "MOOPBBBNPIM",
+        "proof_level": "unique complete raw locator vector; no semantic role upgrade",
+        "role_status": "mapping_unresolved"
+      },
+      "OOGNLDCPFGP": {
+        "aligned_rows": 6,
+        "alignment": {
+          "basis": "complete source-owned native-ID equality",
+          "no_semantic_order_assertion": true
+        },
+        "counterexamples": 0,
+        "exact_raw_value_matches": 6,
+        "new_field": "EIGIADFINNC",
+        "proof_level": "unique complete raw locator vector; no semantic role upgrade",
+        "role_status": "mapping_unresolved"
+      }
+    },
+    "magic_storybook_const": {},
+    "magic_storybook_dialog": {},
+    "magic_storybook_enter": {
+      "OOGNLDCPFGP": {
+        "aligned_rows": 36,
+        "alignment": {
+          "basis": "complete source-owned native-ID equality",
+          "no_semantic_order_assertion": true
+        },
+        "counterexamples": 0,
+        "exact_raw_value_matches": 36,
+        "new_field": "EIGIADFINNC",
+        "proof_level": "unique complete raw locator vector; no semantic role upgrade",
+        "role_status": "mapping_unresolved"
+      }
+    },
+    "magic_storybook_event": {},
+    "magic_storybook_open": {},
+    "magic_storybook_page": {},
+    "natlan_drill_chat": {}
+  },
+  "files": [
+    {
+      "blob": "95def976f637d7f77e43c4f9180cb364954bae4c",
+      "path": "ExcelBinOutput/ActivityNatlanDrillCollectChatExcelConfigData.json",
+      "sha256": "b8767a21c8d86c6b107363aad654bbf9323fad5daf892be8142c77e961bd8f71",
+      "size_bytes": 8673
+    },
+    {
+      "blob": "d428001ac0b2816b7688a19c5b35b85da92ec8e3",
+      "path": "ExcelBinOutput/DialogicDeductionConclusionExcelConfigData.json",
+      "sha256": "d79a79edb5da48050bb4dc0dc511974c23cd839d9642731515e65031b6fefbba",
+      "size_bytes": 2779
+    },
+    {
+      "blob": "11b7075d0a77263bb648989d1923a1992a04c05e",
+      "path": "ExcelBinOutput/DialogicDeductionConditionExcelConfigData.json",
+      "sha256": "82202fed8d57b452f34b33f9e0f3fd884c90f8c30e5d913f45a11ca56de8be32",
+      "size_bytes": 13931
+    },
+    {
+      "blob": "c829862a5a2d946d11d94e87175be0e34ee08091",
+      "path": "ExcelBinOutput/DialogicDeductionExcelConfigData.json",
+      "sha256": "c2feeebe325e03afa4499728fd522830af7de5ecfb3abd52f32e26262d15e784",
+      "size_bytes": 5864
+    },
+    {
+      "blob": "b8adcc97d5b8c98dc75f3267fcc2081223dd1534",
+      "path": "ExcelBinOutput/DialogicDeductionInfoExcelConfigData.json",
+      "sha256": "cf17ea4bb246fbe99c0c10d8752fa294480234baa25adbb4b654c809ecfd4432",
+      "size_bytes": 1887
+    },
+    {
+      "blob": "04bca9f4e9c1ae1f5b585cf6960eb3f4035464ce",
+      "path": "ExcelBinOutput/DialogicDeductionInfoItemExcelConfigData.json",
+      "sha256": "da29109e18e5cfeed5c35566fcb4adc050739e48410a87c43244f945e3bd2949",
+      "size_bytes": 2822
+    },
+    {
+      "blob": "3f96ebf5af90d762f44afcfcfd948fdf57bcf440",
+      "path": "ExcelBinOutput/DialogicDeductionTopicExcelConfigData.json",
+      "sha256": "9d37a5166acfd8d86ed6d7e2e920741a18a99bf6bdac3e9bda96ed661322370b",
+      "size_bytes": 3094
+    },
+    {
+      "blob": "86f707d1aca227f5725fbe8bd5f3a5d0a489bcca",
+      "path": "ExcelBinOutput/MagicStorybookChapterExcelConfigData.json",
+      "sha256": "7345bc6e657729d51e7b867a742f5f2cbf9e843d4f6b7304105e331553ae7b49",
+      "size_bytes": 2202
+    },
+    {
+      "blob": "1641e6ce866de29d568ab2d30b5bcf6248354e86",
+      "path": "ExcelBinOutput/MagicStorybookConstValueExcelConfigData.json",
+      "sha256": "5aa19c2d81b0dabde4fb6555674e97f0b34232247f2d264512ae23fd2bf8aa13",
+      "size_bytes": 380
+    },
+    {
+      "blob": "2cc45d787628b5130ef02afc4ceb88ae88bb8b6a",
+      "path": "ExcelBinOutput/MagicStorybookDialogExcelConfigData.json",
+      "sha256": "df8ec177d2f1c2267ed82cf2e58ae9d7c899d13e47d38f0b309437483574bbfc",
+      "size_bytes": 77835
+    },
+    {
+      "blob": "4136cb5640da054cd2a4905d67a3db1fe0b46723",
+      "path": "ExcelBinOutput/MagicStorybookEnterExcelConfigData.json",
+      "sha256": "67693a9ea993dd08f7085ec4d9a6c28c4aa12293f992aafd7765e14a2baba0b5",
+      "size_bytes": 5325
+    },
+    {
+      "blob": "f8f6ec04bb83e99bbdaf77affe5eb8ec0f0023e4",
+      "path": "ExcelBinOutput/MagicStorybookEventExcelConfigData.json",
+      "sha256": "81a02516c853531811dd406345cb061d70934f5e52f7c894560e375f74c7a52d",
+      "size_bytes": 795
+    },
+    {
+      "blob": "b6ad55d25c884eef76dd5fe9ff9cca03c239c920",
+      "path": "ExcelBinOutput/MagicStorybookOpenExcelConfigData.json",
+      "sha256": "c835633e12ea6912724fcf180f1369ff407929d86362879f642e0c3efecfd1d6",
+      "size_bytes": 386
+    },
+    {
+      "blob": "1f7fbff3b653c139037b63aef5530f6d98521fcb",
+      "path": "ExcelBinOutput/MagicStorybookPageExcelConfigData.json",
+      "sha256": "fffce910f9a4819182eb07e53cc55e89438cdf8431aa53ff6c392f0e69075313",
+      "size_bytes": 8052
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "historical_scope": "manifests/event-narrative/scope.json",
+  "historical_scope_sha256": "eb52a666d50c7dc51872bd77c9e0d6c835a09b3c4dbc4a5c43b7276bebee7af5",
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "physical_rows": 416,
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {
+      "BNNMALNGCBB": "MOOPBBBNPIM",
+      "BONBPKNAJJH": "APPLLBKHNDN",
+      "EMAMJPBIKMO": "EIGIADFINNC",
+      "JFGBKAOFPPJ": "HEEOGOOFIPA"
+    },
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "product_accepted": false,
+  "row_denominator": {
+    "dialogic_deduction_conclusion": 27,
+    "dialogic_deduction_condition": 59,
+    "dialogic_deduction_info": 6,
+    "dialogic_deduction_item": 28,
+    "dialogic_deduction_root": 6,
+    "dialogic_deduction_topic": 27,
+    "magic_storybook_chapter": 6,
+    "magic_storybook_const": 3,
+    "magic_storybook_dialog": 103,
+    "magic_storybook_enter": 36,
+    "magic_storybook_event": 11,
+    "magic_storybook_open": 4,
+    "magic_storybook_page": 58,
+    "natlan_drill_chat": 42
+  },
+  "selection_rule": "all physical rows of 14 historical source-owned 7.1 arrays; six snapshot-local TextMap shards",
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "sources": [
+    {
+      "boundary": "complete ActivityNatlanDrillCollectChat physical rows",
+      "kind": "natlan_drill_chat",
+      "native_id_field": "id",
+      "owner_roles": {},
+      "path": "ExcelBinOutput/ActivityNatlanDrillCollectChatExcelConfigData.json",
+      "text_fields": [
+        "nameTextMapHash",
+        "contentTextMapHash"
+      ]
+    },
+    {
+      "boundary": "complete seven-table MagicStorybook archive",
+      "kind": "magic_storybook_chapter",
+      "native_id_field": "id",
+      "owner_roles": {
+        "EIGIADFINNC": "mapping_unresolved",
+        "MOOPBBBNPIM": "mapping_unresolved"
+      },
+      "path": "ExcelBinOutput/MagicStorybookChapterExcelConfigData.json",
+      "text_fields": [
+        "titleTextMapHash",
+        "MOOPBBBNPIM",
+        "EIGIADFINNC"
+      ]
+    },
+    {
+      "boundary": "complete seven-table MagicStorybook archive",
+      "kind": "magic_storybook_const",
+      "native_id_field": "name",
+      "owner_roles": {},
+      "path": "ExcelBinOutput/MagicStorybookConstValueExcelConfigData.json",
+      "text_fields": []
+    },
+    {
+      "boundary": "complete seven-table MagicStorybook archive",
+      "kind": "magic_storybook_dialog",
+      "native_id_field": null,
+      "owner_roles": {},
+      "path": "ExcelBinOutput/MagicStorybookDialogExcelConfigData.json",
+      "text_fields": [
+        "contentTextMapHash"
+      ]
+    },
+    {
+      "boundary": "complete seven-table MagicStorybook archive",
+      "kind": "magic_storybook_enter",
+      "native_id_field": "id",
+      "owner_roles": {
+        "EIGIADFINNC": "mapping_unresolved"
+      },
+      "path": "ExcelBinOutput/MagicStorybookEnterExcelConfigData.json",
+      "text_fields": [
+        "EIGIADFINNC"
+      ]
+    },
+    {
+      "boundary": "complete seven-table MagicStorybook archive",
+      "kind": "magic_storybook_event",
+      "native_id_field": "id",
+      "owner_roles": {},
+      "path": "ExcelBinOutput/MagicStorybookEventExcelConfigData.json",
+      "text_fields": []
+    },
+    {
+      "boundary": "complete seven-table MagicStorybook archive",
+      "kind": "magic_storybook_open",
+      "native_id_field": "id",
+      "owner_roles": {},
+      "path": "ExcelBinOutput/MagicStorybookOpenExcelConfigData.json",
+      "text_fields": []
+    },
+    {
+      "boundary": "complete seven-table MagicStorybook archive",
+      "kind": "magic_storybook_page",
+      "native_id_field": "id",
+      "owner_roles": {},
+      "path": "ExcelBinOutput/MagicStorybookPageExcelConfigData.json",
+      "text_fields": []
+    },
+    {
+      "boundary": "complete six-table DialogicDeduction archive",
+      "kind": "dialogic_deduction_root",
+      "native_id_field": "id",
+      "owner_roles": {},
+      "path": "ExcelBinOutput/DialogicDeductionExcelConfigData.json",
+      "text_fields": []
+    },
+    {
+      "boundary": "complete six-table DialogicDeduction archive",
+      "kind": "dialogic_deduction_info",
+      "native_id_field": null,
+      "owner_roles": {},
+      "path": "ExcelBinOutput/DialogicDeductionInfoExcelConfigData.json",
+      "text_fields": [
+        "titleTextMapHash",
+        "descTextMapHash"
+      ]
+    },
+    {
+      "boundary": "complete six-table DialogicDeduction archive",
+      "kind": "dialogic_deduction_item",
+      "native_id_field": null,
+      "owner_roles": {},
+      "path": "ExcelBinOutput/DialogicDeductionInfoItemExcelConfigData.json",
+      "text_fields": [
+        "contentTextMapHash"
+      ]
+    },
+    {
+      "boundary": "complete six-table DialogicDeduction archive",
+      "kind": "dialogic_deduction_topic",
+      "native_id_field": null,
+      "owner_roles": {},
+      "path": "ExcelBinOutput/DialogicDeductionTopicExcelConfigData.json",
+      "text_fields": [
+        "titleTextMapHash"
+      ]
+    },
+    {
+      "boundary": "complete six-table DialogicDeduction archive",
+      "kind": "dialogic_deduction_conclusion",
+      "native_id_field": "conclusionId",
+      "owner_roles": {},
+      "path": "ExcelBinOutput/DialogicDeductionConclusionExcelConfigData.json",
+      "text_fields": [
+        "titleTextMapHash"
+      ]
+    },
+    {
+      "boundary": "complete six-table DialogicDeduction archive",
+      "kind": "dialogic_deduction_condition",
+      "native_id_field": null,
+      "owner_roles": {
+        "APPLLBKHNDN": "mapping_unresolved",
+        "HEEOGOOFIPA": "mapping_unresolved"
+      },
+      "path": "ExcelBinOutput/DialogicDeductionConditionExcelConfigData.json",
+      "text_fields": [
+        "APPLLBKHNDN",
+        "HEEOGOOFIPA"
+      ]
+    }
+  ]
+}

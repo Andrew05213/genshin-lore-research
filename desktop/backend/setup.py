@@ -144,7 +144,7 @@ def inputs(data, source, history, cache, semantic):
         raise ValueError("空间不足。请为来源、模型和构建文件预留足够的可用空间。")
     plan_file = ROOT / existing_setup.HISTORY_PLAN
     plan = json.loads(plan_file.read_bytes()) if plan_file.exists() else existing_setup.history_plan(ROOT)
-    print(f"GLR_PHASE=准备 7.2 来源、{len(plan['files'])} 个历史文件" + ("和向量模型" if semantic else ""), flush=True)
+    print(f"GLR_PHASE=准备 7.3 来源、{len(plan['files'])} 个历史文件" + ("和向量模型" if semantic else ""), flush=True)
     workers = max(1, min((os.cpu_count() or 1) // 2, 4))
     def obtain(path, operation, *args, **kwargs):
         # Keep an interrupted transfer out of the final checkout/cache name.
@@ -169,7 +169,7 @@ def inputs(data, source, history, cache, semantic):
     with ThreadPoolExecutor(max_workers=3) as pool:
         tasks = {
             pool.submit(obtain, source, existing_setup.checkout, existing_setup.SOURCE,
-                        existing_setup.TREE, workers=workers): "7.2 来源",
+                        existing_setup.TREE, workers=workers): "7.3 来源",
             pool.submit(obtain, history, existing_setup.checkout, existing_setup.HISTORY,
                         existing_setup.HISTORY_TREE, workers=workers, history=plan): "历史文件",
         }
@@ -379,7 +379,7 @@ def execute(raw):
             offline.create(config, package)
             info = "个人离线包已导出。"
         elif action == "prepare" and mode == "pack":
-            if config.resolve() != (data / "offline-7.2/runtime-config.json").resolve():
+            if config.resolve() != (data / "offline-7.3/runtime-config.json").resolve():
                 raise ValueError("离线资料目标路径不匹配。")
             config = offline.install(package, data)
             if raw.get("willConfigure") is True and clients:

@@ -1,0 +1,15 @@
+{
+  "audio_variants": 10121,
+  "contract": "character-7.3-physical-foundation-v1",
+  "logical_character_created": false,
+  "primary_rows": 11183,
+  "product_accepted": false,
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_file_count": 18,
+  "source_scope": "manifests/character-7.3-physical-foundation/source-scope.json",
+  "source_snapshot": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "status": "unbuilt_source_migration",
+  "voice_item_records": 389,
+  "voice_lut_records": 389
+}

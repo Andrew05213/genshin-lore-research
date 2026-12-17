@@ -68,7 +68,7 @@ def verify(source,artifact,report,quest_talk_artifact,quest_talk_manifest):
  qt_roots=defaultdict(list);qt_paths={}
  for cid,path,native in qt.execute("SELECT id,source_path,native_id FROM physical_container WHERE kind='quest_root'"):
   qt_paths[cid]=path;qt_roots[native].append((cid,path))
- check(len(qt_paths)=={'7.1':4808,'7.2':4543}[version],'Quest/Talk root denominator')
+ check(len(qt_paths)=={'7.1':4808,'7.2':4543,'7.3':4572}[version],'Quest/Talk root denominator')
  roots=[]
  for ordinal,value in raw_by[MAIN]:
   owner=coords[(MAIN,ordinal)]
@@ -90,8 +90,8 @@ def verify(source,artifact,report,quest_talk_artifact,quest_talk_manifest):
   child=json.loads(raw_json);parts=pointer.split('/')
   check(len(parts)==3 and parts[0]=='' and parts[2].isdigit(),'child physical pointer')
   section=docs[path].get(parts[1]);check(isinstance(section,list) and int(parts[2])<len(section) and section[int(parts[2])]==child,'Quest/Talk child differs from raw source '+path+pointer)
-  if parts[1]=='subQuests' and version=='7.2':
-   shape='7.2-authored';sub=child.get('subId');parent=child.get('mainId');order=child.get('order');state='versioned_locator_observation'
+  if parts[1]=='subQuests' and version in ('7.2','7.3'):
+   shape=f'{version}-authored';sub=child.get('subId');parent=child.get('mainId');order=child.get('order');state='versioned_locator_observation'
    check(type(sub) is int and type(parent) is int and (order is None or type(order) is int),'authored child field types')
   elif parts[1]=='JIJKODHIEED':
    shape='7.1-versioned';sub=child.get('NFGFDHPPBIF');parent=child.get('PCOMHEOJPOO');order=child.get('GBFIFKGFKHD');state='versioned_locator_observation'
@@ -107,7 +107,7 @@ def verify(source,artifact,report,quest_talk_artifact,quest_talk_manifest):
   children.append((sid,child_id,container_id,path,pointer,position,shape,None if sub is None else str(sub),None if parent is None else str(parent),canonical(order),'unresolved',state,len(subhits),len(mainhits)))
   for role,matches in (('quest_step',subhits),('main_quest',mainhits)):
    for target_id,target_path,target_pointer in matches:targets.append((identifier('child_candidate',sid,role,target_id),sid,role,target_id,target_path,target_pointer))
- check(len(children)=={'7.1':35704,'7.2':34249}[version],'Quest/Talk child denominator')
+ check(len(children)=={'7.1':35704,'7.2':34249,'7.3':34553}[version],'Quest/Talk child denominator')
  seals['child_observation']=rowset(db,'child_observation',children);seals['child_candidate']=rowset(db,'child_candidate',targets)
  check(qt.execute("SELECT count(*) FROM physical_reference WHERE kind='quest_to_talk'").fetchone()[0]==binding['counts']['physical_reference'],'Quest/Talk references read-through')
  needed=set();owners=[]

@@ -1,0 +1,81 @@
+{
+  "accepted_inputs": {
+    "dialog": {
+      "path_machine_local": null,
+      "release": null,
+      "runtime_manifest": null,
+      "runtime_manifest_sha256": null,
+      "sha256": null,
+      "size_bytes": null
+    },
+    "event15_photo": {
+      "path_machine_local": null,
+      "release": null,
+      "runtime_manifest": null,
+      "runtime_manifest_sha256": null,
+      "sha256": null,
+      "size_bytes": null
+    },
+    "reminder": {
+      "path_machine_local": null,
+      "release": null,
+      "runtime_manifest": null,
+      "runtime_manifest_sha256": null,
+      "sha256": null,
+      "size_bytes": null
+    }
+  },
+  "contract": "event16-18-7.3-physical-selection-v1",
+  "event15_scope": "manifests/event-narrative-7.3/component-15-scope-v1.json",
+  "event15_scope_sha256": "71fd99e0710c337c2104caea275e4bf6cdbe045b390c6ddb5be48b89e622f617",
+  "files": [
+    {
+      "blob": "c9b441e6f6e59d855cf6e8ebb8429f9803cdbc89",
+      "path": "ExcelBinOutput/ActivityPhotographPosExcelConfigData.json",
+      "sha256": "1766bb931bbf45d49943eb0c5014f8eebbe8fc33ef01bacf857d729527f870fb",
+      "size_bytes": 154141
+    },
+    {
+      "blob": "801e54cf37d9bb1463ad970326d0bfbc8bf278b8",
+      "path": "ExcelBinOutput/EchoShellExcelConfigData.json",
+      "sha256": "92b5518a7dd4af32849dd7b22e7035b521b7ef5b4a4857c319ee0f74eeb9d974",
+      "size_bytes": 21980
+    },
+    {
+      "blob": "82aada8d8a52dafc4af4e2c4ce7863712f0b1107",
+      "path": "ExcelBinOutput/DialogExcelConfigData.json",
+      "sha256": "7bcea88c89e87ce67c38e551383fad50afcd7d76268c896f3099dbaa4c601007",
+      "size_bytes": 93248673
+    },
+    {
+      "blob": "5878f7ce5b12dd09569a9905d2a226a7a44076be",
+      "path": "ExcelBinOutput/ReminderExcelConfigData.json",
+      "sha256": "f5954a06506983348941085d1d0b07c67f5c600a14570a8967d25806af9502a1",
+      "size_bytes": 3368798
+    },
+    {
+      "blob": "46f8bac6f2cf84d4be1c88c1b60ade42fe06d68c",
+      "path": "ExcelBinOutput/TalkExcelConfigData_1.json",
+      "sha256": "a50e9adaf7773c1f8ab6dd5c2dd77c3f31cf45d150454a79a24b02df1523e7ce",
+      "size_bytes": 48602942
+    }
+  ],
+  "historical_scope_sha256": {
+    "event16_scope": "b610fba2bb381f5b4091e8b6c518fe7fd11728253e8e1ab607a1bb40aa6471e3",
+    "event18_scope": "456e756072d1a9b18666e93e3e5154c7339ce6476697052648a0ca51889f749c"
+  },
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {},
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "reminder_semantic_owner_mapping_unresolved": true,
+  "selection": {
+    "16": "photograph complement plus EchoShell-derived Dialog/Reminder/TalkExcel support",
+    "18": "complete Dialog/Reminder physical complement of component16"
+  },
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79"
+}

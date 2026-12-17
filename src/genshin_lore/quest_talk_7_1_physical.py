@@ -111,18 +111,18 @@ def decode_talk(doc: dict, old_shapes: list[dict], *, registered_signatures=None
     if not isinstance(doc, dict):
         raise ValueError("Talk physical root must be an object")
     _require_registered(doc, "talk", registered_signatures, source_version=source_version)
-    if source_version == "7.2":
+    if source_version in ("7.2", "7.3"):
         if "dialogList" in doc:
             native = integer(doc["talkId"], "talkId") if "talkId" in doc else None
             return {"kind":"talk_root" if native is not None else "talk_root_no_id",
-                    "mapping":"7.2-authored", "native_id":native,
+                    "mapping":f"{source_version}-authored", "native_id":native,
                     "nodes":_authored_nodes(doc["dialogList"], "dialogList"), "references":[]}
         if "talks" in doc or ("id" in doc and "initDialog" in doc):
             refs = _authored_references(doc["talks"], "talks") if "talks" in doc else _authored_references([doc], None)
-            return {"kind":"reference_wrapper", "mapping":"7.2-authored-reference",
+            return {"kind":"reference_wrapper", "mapping":f"{source_version}-authored-reference",
                     "native_id":None, "nodes":[], "references":refs}
         if tuple(sorted(doc)) not in {tuple(sorted(shape["root_keys"])) for shape in old_shapes}:
-            return {"kind":"mapping_unresolved", "mapping":"7.2-registered-unresolved",
+            return {"kind":"mapping_unresolved", "mapping":f"{source_version}-registered-unresolved",
                     "native_id":integer(doc["talkId"], "talkId") if "talkId" in doc else None,
                     "nodes":[], "references":[]}
     elif source_version != "7.1":
@@ -189,7 +189,7 @@ def decode_quest(doc: dict, *, registered_signatures=None, source_version="7.1")
     if not isinstance(doc, dict):
         raise ValueError("Quest physical root must be object")
     _require_registered(doc, "quest", registered_signatures, source_version=source_version)
-    if source_version == "7.2":
+    if source_version in ("7.2", "7.3"):
         native = integer(doc["id"], "Quest id")
         children = _physical_list(doc.get("subQuests", []), "subQuests")
         if any(not isinstance(child, dict) for child in children):
@@ -200,7 +200,7 @@ def decode_quest(doc: dict, *, registered_signatures=None, source_version="7.1")
                 "child_count":len(children), "child_pointers":[f"/subQuests/{i}" for i in range(len(children))],
                 "reference_field_status":"present" if "talks" in doc else "source_field_absent",
                 "references":_authored_references(doc["talks"], "talks") if "talks" in doc else [],
-                "embedded":[{"field":"dialogList", "pointer":"/dialogList", "mapping":"7.2-authored",
+                "embedded":[{"field":"dialogList", "pointer":"/dialogList", "mapping":f"{source_version}-authored",
                              "nodes":_authored_nodes(doc["dialogList"], "dialogList")}] if "dialogList" in doc else _quest_embedded(doc)}
     if source_version != "7.1":
         raise ValueError("unsupported Quest/Talk source version")

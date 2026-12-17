@@ -35,7 +35,7 @@ def package(root, wheelhouse, output):
     allowed = {'.py', '.sql', '.json', '.md', '.toml', '.txt', '.lock', '.yml', '.yaml', '.ini'}
     # Explicit public bootstraps, not permission to bundle arbitrary shell files.
     allowed_names = {
-        'LICENSE', 'NOTICE', '.gitignore', 'setup.cmd', 'setup.sh', 'scripts/setup_windows.ps1',
+        'LICENSE', 'NOTICE', '.gitignore', '.gitattributes', 'setup.cmd', 'setup.sh', 'scripts/setup_windows.ps1',
         'desktop/agent/build.mjs', 'desktop/agent/main.mjs', 'desktop/agent/test.mjs',
         'desktop/windows/Distribution.cs', 'desktop/windows/ModelList.cs',
         'desktop/windows/Motion.cs', 'desktop/windows/Program.cs',

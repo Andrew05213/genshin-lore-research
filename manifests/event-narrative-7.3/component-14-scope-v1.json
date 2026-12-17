@@ -1,0 +1,471 @@
+{
+  "boundaries": [
+    "tps_glasses_chat"
+  ],
+  "contract": "event-tps-7.3-versioned-scope-v1",
+  "corpus_complete": true,
+  "coverage": "complete TpsGlasses Overall/PushTips and TpsGlassesChat Character/Topic/Option/Message physical rows, declared text owners, and source-local graph references",
+  "family_contract_version": "event-narrative-evidence-v3",
+  "field_continuity": {
+    "tps_character": {
+      "added_physical_rows": 0,
+      "aligned_rows": 4,
+      "injective_raw_anchors": [
+        [
+          "IIKFHLPPBHC",
+          "HAGDPCKMAHN"
+        ],
+        [
+          "characterId",
+          "characterId"
+        ]
+      ],
+      "mapping": {
+        "IIKFHLPPBHC": "HAGDPCKMAHN"
+      },
+      "physical_order_is_not_semantic_order": true,
+      "proof_level": "complete raw-vector continuity, not new semantic role"
+    },
+    "tps_message": {
+      "added_physical_rows": 0,
+      "aligned_rows": 421,
+      "injective_raw_anchors": [
+        [
+          "DJJEFALFHCA",
+          "MJICBIICCLC"
+        ],
+        [
+          "EBCKPCKHIHC",
+          "MJAEOBEGCGG"
+        ],
+        [
+          "EENOBEALCHF",
+          "HIHJJIJICEB"
+        ],
+        [
+          "MDMOGGBPANG",
+          "FEMGLHPOOAH"
+        ]
+      ],
+      "mapping": {
+        "BAPHKDEAPJD": "DCOEBJBKIJE",
+        "CILPFMDBAPD": "KCGCGDJOOFG",
+        "DJJEFALFHCA": "MJICBIICCLC",
+        "EBCKPCKHIHC": "MJAEOBEGCGG",
+        "EENOBEALCHF": "HIHJJIJICEB",
+        "GKFGFOHABKE": "IBCCGOMHMGO",
+        "HGLEHHEBGOH": "LIMPCKBFAHI",
+        "IFAJNGCJNNP": "JBCAFFOBLMO",
+        "MDMOGGBPANG": "FEMGLHPOOAH"
+      },
+      "physical_order_is_not_semantic_order": true,
+      "proof_level": "complete raw-vector continuity, not new semantic role"
+    },
+    "tps_option": {
+      "added_physical_rows": 0,
+      "aligned_rows": 49,
+      "injective_raw_anchors": [
+        [
+          "BJIGHLMNFNI",
+          "CLFOPANLKEA"
+        ],
+        [
+          "LJEDOJEFJDL",
+          "PNHCGFJBIAI"
+        ]
+      ],
+      "mapping": {
+        "BJIGHLMNFNI": "CLFOPANLKEA",
+        "CILPFMDBAPD": "KCGCGDJOOFG",
+        "DBKBPFAKJKO": "KDCLMOFEAON",
+        "GKFGFOHABKE": "IBCCGOMHMGO",
+        "HGLEHHEBGOH": "LIMPCKBFAHI",
+        "LJEDOJEFJDL": "PNHCGFJBIAI"
+      },
+      "physical_order_is_not_semantic_order": true,
+      "proof_level": "complete raw-vector continuity, not new semantic role"
+    },
+    "tps_overall": {
+      "added_physical_rows": 0,
+      "aligned_rows": 1,
+      "injective_raw_anchors": [
+        [
+          "EHICHIDCBMB",
+          "OELODPHKHLF"
+        ]
+      ],
+      "mapping": {
+        "EHICHIDCBMB": "OELODPHKHLF"
+      },
+      "physical_order_is_not_semantic_order": true,
+      "proof_level": "complete raw-vector continuity, not new semantic role"
+    },
+    "tps_push_tips": {
+      "added_physical_rows": 0,
+      "aligned_rows": 4,
+      "injective_raw_anchors": [
+        [
+          "pushTipsId",
+          "pushTipsId"
+        ]
+      ],
+      "mapping": {},
+      "physical_order_is_not_semantic_order": true,
+      "proof_level": "complete raw-vector continuity, not new semantic role"
+    },
+    "tps_topic": {
+      "added_physical_rows": 0,
+      "aligned_rows": 28,
+      "injective_raw_anchors": [
+        [
+          "BEEJPINHGON",
+          "HHDONBONFKA"
+        ],
+        [
+          "KKHOPDEHLBN",
+          "MOAAFBEJFKL"
+        ]
+      ],
+      "mapping": {
+        "BEEJPINHGON": "HHDONBONFKA",
+        "KKHOPDEHLBN": "MOAAFBEJFKL"
+      },
+      "physical_order_is_not_semantic_order": true,
+      "proof_level": "complete raw-vector continuity, not new semantic role"
+    }
+  },
+  "files": [
+    {
+      "blob": "beadf07d79da135855c75311124983ad251be8e3",
+      "path": "ExcelBinOutput/TpsGlassesChatCharacterExcelConfigData.json",
+      "sha256": "e529e1552b6cefbcbb64bc516becab42e392926da48c3080291b4f3653137235",
+      "size_bytes": 552
+    },
+    {
+      "blob": "06a7c8ff795f11af3cf4771cf5eb5dc06f7716ca",
+      "path": "ExcelBinOutput/TpsGlassesChatMessageExcelConfigData.json",
+      "sha256": "d427a0af12466e896d984e7cb8e8c99076f202f11c6319b0479043cea4d7b29d",
+      "size_bytes": 130544
+    },
+    {
+      "blob": "5849903917a21bf85541b4f7d972c36621c0fa38",
+      "path": "ExcelBinOutput/TpsGlassesChatOptionExcelConfigData.json",
+      "sha256": "730c806c2380664584b5d4a3673b1a1680d8b5e625cbfc1c11d0a1c89bf376b7",
+      "size_bytes": 8022
+    },
+    {
+      "blob": "f8499fad8958af6878bd0f2b39e64e007ac07b71",
+      "path": "ExcelBinOutput/TpsGlassesChatTopicExcelConfigData.json",
+      "sha256": "b35ba112aad8d0bb80a1782b807d137044591589ae377c2aa5c3085178428cec",
+      "size_bytes": 4692
+    },
+    {
+      "blob": "e997ec3ea9e990846af4186abdb2b20e66b17bfd",
+      "path": "ExcelBinOutput/TpsGlassesOverallExcelConfigData.json",
+      "sha256": "0e1442377de48f9aa27708234c28df051a1a49860511d79a96c3192cbd0a6e30",
+      "size_bytes": 89
+    },
+    {
+      "blob": "78c483546d6e935a4970bf7cab64befeb406d58c",
+      "path": "ExcelBinOutput/TpsGlassesPushTipsExcelConfigData.json",
+      "sha256": "d4fb85901db01c00a1129e3bb6e79fe8b051982d10ea56d3e4cdf6cc25b38987",
+      "size_bytes": 200
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "full_7_0": false,
+  "full_activity": false,
+  "full_quest": false,
+  "full_talk": false,
+  "full_tps_gameplay": false,
+  "graph_contract": {
+    "cross_family_relations": false,
+    "narrative_sequence_inferred": false,
+    "node_namespaces": [
+      "tps_overall",
+      "tps_push_tips",
+      "tps_character",
+      "tps_topic",
+      "tps_option",
+      "tps_message"
+    ],
+    "opaque_order_fields_remain_raw": true,
+    "relations_are_source_local_only": true
+  },
+  "historical_scope": "manifests/event-narrative/tps-glasses-chat-scope.json",
+  "historical_scope_sha256": "4c02c5a9ea32c6b7bed6a1544184339bea90941391abc1e5c5cd5ca94a1b945c",
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {
+      "AHDCIPDCMFP": "FEMGLHPOOAH",
+      "AMPOJAAMOBL": "HAGDPCKMAHN",
+      "CHDGFMBOPPP": "MJICBIICCLC",
+      "CNMPAADJIFL": "HHDONBONFKA",
+      "CPONCLDGFED": "KDCLMOFEAON",
+      "DILKJNMPNFL": "LIMPCKBFAHI",
+      "FGICGCKEFAK": "JBCAFFOBLMO",
+      "GLDJKHNCENJ": "OELODPHKHLF",
+      "HLFBKDKAAGG": "KCGCGDJOOFG",
+      "HNEAFCKDCMA": "MJAEOBEGCGG",
+      "JCAHMOFECFE": "HIHJJIJICEB",
+      "JDMOCEGAAGK": "MOAAFBEJFKL",
+      "MDJJHKLDBJE": "PNHCGFJBIAI",
+      "MEEMNJEJMPJ": "CLFOPANLKEA",
+      "OLFMIDDKIKO": "IBCCGOMHMGO",
+      "PKHEFFOICKC": "DCOEBJBKIJE"
+    },
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "product_accepted": false,
+  "row_denominator": {
+    "tps_character": 4,
+    "tps_message": 462,
+    "tps_option": 55,
+    "tps_overall": 1,
+    "tps_push_tips": 4,
+    "tps_topic": 33
+  },
+  "selection_rule": "all physical rows of six historical source arrays, six snapshot-local TextMaps",
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "sources": [
+    {
+      "boundary": "tps_glasses_chat",
+      "internal_relations": [
+        {
+          "field": "OELODPHKHLF",
+          "relation_kind": "source_authored_local_push_tips_reference",
+          "shape": "array_scalar",
+          "target_kind": "tps_push_tips"
+        }
+      ],
+      "kind": "tps_overall",
+      "native_id_field": null,
+      "path": "ExcelBinOutput/TpsGlassesOverallExcelConfigData.json",
+      "text_owners": []
+    },
+    {
+      "boundary": "tps_glasses_chat",
+      "internal_relations": [],
+      "kind": "tps_push_tips",
+      "native_id_field": null,
+      "path": "ExcelBinOutput/TpsGlassesPushTipsExcelConfigData.json",
+      "relation_lookup_field": "pushTipsId",
+      "text_owners": []
+    },
+    {
+      "boundary": "tps_glasses_chat",
+      "internal_relations": [],
+      "kind": "tps_character",
+      "native_id_field": null,
+      "path": "ExcelBinOutput/TpsGlassesChatCharacterExcelConfigData.json",
+      "relation_lookup_field": "characterId",
+      "text_owners": [
+        {
+          "field": "HAGDPCKMAHN",
+          "role_status": "mapping_unresolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "tps_glasses_chat",
+      "internal_relations": [],
+      "kind": "tps_topic",
+      "native_id_field": null,
+      "path": "ExcelBinOutput/TpsGlassesChatTopicExcelConfigData.json",
+      "relation_lookup_field": "HHDONBONFKA",
+      "text_owners": [
+        {
+          "field": "MOAAFBEJFKL",
+          "role_status": "mapping_unresolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "tps_glasses_chat",
+      "internal_relations": [
+        {
+          "field": "LIMPCKBFAHI",
+          "relation_kind": "source_authored_local_topic_membership",
+          "shape": "scalar",
+          "target_kind": "tps_topic"
+        },
+        {
+          "field": "IBCCGOMHMGO",
+          "relation_kind": "source_authored_local_option_reference",
+          "shape": "scalar_optional",
+          "target_kind": "tps_option"
+        },
+        {
+          "candidate_namespace": "tps_message_same_topic_raw_BAPH_coordinate",
+          "field": "KCGCGDJOOFG",
+          "relation_kind": "raw_local_forward_coordinate_observation",
+          "search_complete": false,
+          "shape": "scalar_optional",
+          "source_lookup_fields": [
+            "LIMPCKBFAHI",
+            "KCGCGDJOOFG"
+          ],
+          "status": "mapping_unresolved",
+          "target_kind": "tps_message",
+          "target_lookup_fields": [
+            "LIMPCKBFAHI",
+            "DCOEBJBKIJE"
+          ]
+        },
+        {
+          "candidate_namespace": "tps_message_same_topic_raw_BAPH_coordinate",
+          "field": "KDCLMOFEAON",
+          "relation_kind": "raw_local_backward_coordinate_observation",
+          "search_complete": false,
+          "shape": "scalar_optional",
+          "source_lookup_fields": [
+            "LIMPCKBFAHI",
+            "KDCLMOFEAON"
+          ],
+          "status": "mapping_unresolved",
+          "target_kind": "tps_message",
+          "target_lookup_fields": [
+            "LIMPCKBFAHI",
+            "DCOEBJBKIJE"
+          ]
+        }
+      ],
+      "kind": "tps_option",
+      "native_id_field": null,
+      "path": "ExcelBinOutput/TpsGlassesChatOptionExcelConfigData.json",
+      "relation_lookup_field": "CLFOPANLKEA",
+      "text_owners": [
+        {
+          "field": "PNHCGFJBIAI",
+          "role_status": "mapping_unresolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "tps_glasses_chat",
+      "internal_relations": [
+        {
+          "field": "LIMPCKBFAHI",
+          "relation_kind": "source_authored_local_topic_membership",
+          "shape": "scalar",
+          "target_kind": "tps_topic"
+        },
+        {
+          "field": "characterId",
+          "relation_kind": "source_authored_local_character_reference",
+          "shape": "scalar_optional",
+          "target_kind": "tps_character"
+        },
+        {
+          "field": "IBCCGOMHMGO",
+          "relation_kind": "source_authored_local_option_reference",
+          "shape": "scalar_optional",
+          "target_kind": "tps_option"
+        },
+        {
+          "candidate_namespace": "tps_message_same_topic_raw_BAPH_coordinate",
+          "field": "KCGCGDJOOFG",
+          "relation_kind": "raw_local_forward_coordinate_observation",
+          "search_complete": false,
+          "shape": "scalar_optional",
+          "source_lookup_fields": [
+            "LIMPCKBFAHI",
+            "KCGCGDJOOFG"
+          ],
+          "status": "mapping_unresolved",
+          "target_kind": "tps_message",
+          "target_lookup_fields": [
+            "LIMPCKBFAHI",
+            "DCOEBJBKIJE"
+          ]
+        }
+      ],
+      "kind": "tps_message",
+      "native_id_field": null,
+      "path": "ExcelBinOutput/TpsGlassesChatMessageExcelConfigData.json",
+      "relation_lookup_field": "HIHJJIJICEB",
+      "relation_lookup_field_sets": [
+        [
+          "LIMPCKBFAHI",
+          "DCOEBJBKIJE"
+        ]
+      ],
+      "text_owners": [
+        {
+          "field": "MJICBIICCLC",
+          "role_status": "mapping_unresolved",
+          "shape": "scalar",
+          "when": {
+            "field": "JBCAFFOBLMO",
+            "present": true
+          }
+        },
+        {
+          "field": "FEMGLHPOOAH",
+          "role_status": "mapping_unresolved",
+          "shape": "scalar",
+          "when": {
+            "field": "JBCAFFOBLMO",
+            "present": true
+          }
+        },
+        {
+          "field": "MJAEOBEGCGG",
+          "role_status": "mapping_unresolved",
+          "shape": "scalar",
+          "when": {
+            "equals": "LOCATION",
+            "field": "JBCAFFOBLMO"
+          }
+        }
+      ]
+    }
+  ],
+  "talk_candidates": []
+}

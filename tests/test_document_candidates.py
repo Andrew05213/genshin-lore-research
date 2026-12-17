@@ -6,6 +6,17 @@ import pytest
 from genshin_lore.research_source_context import ResearchSourceContext, title_state
 
 
+def test_73_physical_locators_keep_authored_fields():
+    from genshin_lore.document_7_1_physical import document_row, localization_readable_locators
+    assert document_row({'id': 1, 'titleTextMapHash': 2, 'BFJIJPBGAHO': [3]}, 0, source_version='7.3')['native_id'] == 1
+    row = {'LAJGDDBHHPP': 3, 'GALHMLJLDIN': 'ART/UI/Readable/CHS/A',
+           'PHOLGGFMEGI': 'ART/UI/Readable/CHS/B'}
+    locators = localization_readable_locators(row, 4, source_version='7.3')
+    assert [(x['pointer'], x['native_id']) for x in locators] == [('/4/GALHMLJLDIN', 3), ('/4/PHOLGGFMEGI', 3)]
+    with pytest.raises(ValueError):
+        document_row({'id': 1, 'titleTextMapHash': 2, 'BFJIJPBGAHO': ['3']}, 0, source_version='7.3')
+
+
 def document_fixture():
     db = sqlite3.connect(':memory:')
     db.row_factory = sqlite3.Row

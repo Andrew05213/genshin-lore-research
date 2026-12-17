@@ -1,10 +1,12 @@
-# Windows 桌面预览版
+# Windows 桌面版与 7.3 本机构建
 
 Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framework 4.8 的 WPF。安装包包含程序、专用 Python 运行环境及所需组件，独立助手另用随包提供的 Node.js 和 Pi。普通使用无需配置系统 Python 或 Node.js。源码仓库中的 [setup.cmd](../../setup.cmd) 仍保留原来的完整构建和项目级 Codex 配置流程。
 
 ## 安装
 
-双击 `Genshin-Lore-Research-Setup.exe`，选择当前账户可写的**新目录**。已有目录不会被覆盖。程序按文件校验后发布启动入口。当前是便携式用户安装，可选桌面快捷方式，不注册系统服务。预览构建没有代码签名，文件摘要用于核对字节，不证明发布者身份。
+本页对应当前源码生成的 7.3 安装器。上一个 [7.2 正式版](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.2-v1) 仍使用 7.2 来源。请为 7.3 选择新目录，7.2 的离线包与分块凭证仅供对应版本使用。旧库及项目配置不会自动迁移。
+
+双击 `Genshin-Lore-Research-Setup.exe`，选择当前账户可写的**新目录**。已有目录不会被覆盖。程序按文件校验后发布启动入口。当前是便携式用户安装，可选桌面快捷方式，不注册系统服务。当前构建没有代码签名，文件摘要用于核对字节，不证明发布者身份。
 
 - **独立研究助手**提供中文桌面窗口。输入简短关键词，本地服务查找候选、回读正文并核对出处。不使用 AI 时不需要密钥。
 - **接入已有 AI 助手**安装数据引擎和配置工具，跳过 Node.js 与 Pi。若需独立窗口，可在新目录重新安装并选用已有数据库。
@@ -17,10 +19,10 @@ Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framewo
 | 已有私有下载凭证 | 在线快速安装 | 选择可信的 `.glrkey`。无需 Git，支持暂停、续传、选装语义检索。全新安装建议预留 22 GB。 |
 | 本机已经建好库 | 使用已有数据库 | 选择原位置的 `runtime-config.json`。保留完整数据、模型和动态绑定。 |
 | 换机、重装或离线使用 | 导入个人离线包 | 选择自己导出的 `.glrpack` 和存放目录。无需 Git 或网络。 |
-| 第一次准备资料 | 本机构建 7.2 | 需要 Git for Windows 和网络。两份固定来源、可选模型、22 GB 构建空间和 1 GB 余量合计建议预留 39 GB。 |
+| 第一次准备资料 | 本机构建 7.3 | 需要 Git for Windows 和网络。两份固定来源、可选模型、22 GB 构建空间和 1 GB 余量合计建议预留 39 GB。 |
 | 只想先装程序 | 稍后准备 | 暂时不能查询，也不会写客户端配置。重新打开安装目录中的 `Genshin Lore Research.exe` 可继续设置。 |
 
-选「本机构建 7.2」后，安装器并行准备完整的固定 7.2 来源和用于核验的历史文件。新建历史目录时，Git 按清单只检出活动和任务回顾需要的 43 个文件。服务器不支持对象过滤时，传输量可能更大。安装器会检查 Git 版本、工作区和文件摘要，保留已有的完整历史目录。只有勾选语义索引才会取得固定模型并生成向量，默认检索保持 literal。
+选「本机构建 7.3」后，安装器并行准备完整的固定 7.3 来源和用于核验的历史文件。新建历史目录时，Git 按清单只检出活动和任务回顾需要的 43 个文件。服务器不支持对象过滤时，传输量可能更大。安装器会检查 Git 版本、工作区和文件摘要，保留已有的完整历史目录。只有勾选语义索引才会取得固定模型并生成向量，默认检索保持 literal。
 
 向导根据可用物理内存和 CPU 选择并行度。至少 12 个逻辑处理器且有 14 GiB 可用内存时最多六路，其余设备使用一至四路。安装时可最小化到任务栏，进度按步骤显示已核验的来源组数或向量数。完成页和安装目录下 `setup-*.log` 的用时都不含等待用户确认配置的时间。
 
@@ -28,9 +30,9 @@ Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framewo
 
 ## 在线快速安装
 
-将单独取得的 `Genshin-Lore-Research-7.2.glrkey` 放在安装器旁边，或在「在线快速安装」中选择凭证。旁边同时有同名个人离线包时优先使用离线包。确认页会显示凭证指定的来源和完整下载量。确认安装前不会向资料服务器发送请求。普通程序包不带凭证或默认服务器。
+将单独取得的 `Genshin-Lore-Research-7.3.glrkey` 放在安装器旁边，或在「在线快速安装」中选择凭证。旁边同时有同名个人离线包时优先使用离线包。确认页会显示凭证指定的来源和完整下载量。确认安装前不会向资料服务器发送请求。普通程序包不带凭证或默认服务器。
 
-- 默认勾选凭证中可用的语义索引和模型。关闭后只下载基础库和统一索引，默认搜索仍按字面匹配。两种目标分别为 `quick-7.2` 与 `quick-7.2-basic`，不会覆盖已有目录。
+- 默认勾选凭证中可用的语义索引和模型。关闭后只下载基础库和统一索引，默认搜索仍按字面匹配。两种目标分别为 `quick-7.3` 与 `quick-7.3-basic`，不会覆盖已有目录。
 - 下载时可以暂停，随后点击「继续下载」。退出后重新打开**已安装的程序**，选择同一凭证与资料目录也可继续。重试会检查本机的加密缓存，服务器支持 HTTP Range 时可在分块内续传，否则只重新下载未完成的分块。
 - 保留 `.glr-downloads` 可以复用同一批次已核验的密文。使用同一完整凭证从基础版切换到完整版时只需补下语义资料，解压后的两份库会分别占用空间。可以先选「使用已有数据库」重新连接已完成的资料。无需重试或复用时，退出安装器后可以移除这份下载缓存。
 - 服务端只需保存加密文件。安装器在本地验证、解密、解压并重建路径，核对组件、索引和模型的摘要。应用数据和原始核验回执在本机可读，含游戏原文与部分原构建路径。不要共享资料目录、暂存目录或下载凭证。请仅使用自己信任且有权使用的资料。
@@ -40,8 +42,8 @@ Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framewo
 制包方需保留本机完整来源构建、原始输入、模型及核验记录。以下命令在安装目录执行。源码开发环境也可用 Python 3.12 和对应依赖运行同一制包脚本。例中的地址需要换为实际控制的 HTTPS 目录。
 
 ```powershell
-.\python\python.exe -X utf8 .\desktop\packaging\build_quick.py create --config "D:\Lore\rebuilt-7.2\runtime-config.json" --output "D:\Host\7.2" --access "D:\Private\Genshin-Lore-Research-7.2.glrkey" --base "https://files.example.com/7.2"
-.\python\python.exe -X utf8 .\desktop\packaging\build_quick.py verify --output "D:\Host\7.2" --access "D:\Private\Genshin-Lore-Research-7.2.glrkey"
+.\python\python.exe -X utf8 .\desktop\packaging\build_quick.py create --config "D:\Lore\rebuilt-7.3\runtime-config.json" --output "D:\Host\7.3" --access "D:\Private\Genshin-Lore-Research-7.3.glrkey" --base "https://files.example.com/7.3"
+.\python\python.exe -X utf8 .\desktop\packaging\build_quick.py verify --output "D:\Host\7.3" --access "D:\Private\Genshin-Lore-Research-7.3.glrkey"
 ```
 
 `create` 重新核对构建环境、输入、阶段回执和文件摘要。每次制包生成独立随机密钥。制包程序按最多 32 MiB 原始数据分块，用 Zstandard 压缩，以 AES-256-GCM 分别加密分块和清单。每个对象使用独立的随机 nonce，分块认证绑定资料文件名和块序号。对象名为密文的 SHA-256 加 `.glrchunk`。私有凭证固定了目录、密钥和加密清单的摘要。`verify` 检查目录中没有多余或缺失文件，在内存中逐块认证、解压并复算所有资料文件的摘要。两条命令都不上传文件。
@@ -49,20 +51,20 @@ Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framewo
 **只将输出目录里的 `.glrchunk` 放入获准使用的静态文件服务。** 服务须以原始字节直接响应 GET，建议支持 Range。安装器不跟随重定向。远程地址必须使用 HTTPS，不可包含用户名、密码、查询参数或片段。只有本机回环测试允许 HTTP。凭证文件必须通过独立可信渠道取得，不要随分块、安装器或源码公开。任何持有凭证和分块的人均可解密。迁移地址时可用下面的命令生成另一份凭证，不会更换密钥或撤销旧凭证。如需更换密钥，必须重新制包。
 
 ```powershell
-.\python\python.exe -X utf8 .\desktop\packaging\build_quick.py repoint --from-key "D:\Private\Genshin-Lore-Research-7.2.glrkey" --base "https://files.example.com/new/7.2" --access "D:\NewPrivate\Genshin-Lore-Research-7.2.glrkey"
+.\python\python.exe -X utf8 .\desktop\packaging\build_quick.py repoint --from-key "D:\Private\Genshin-Lore-Research-7.3.glrkey" --base "https://files.example.com/new/7.3" --access "D:\NewPrivate\Genshin-Lore-Research-7.3.glrkey"
 ```
 
-源码仓库内的本机测试可用 `--base http://127.0.0.1:17862` 制作测试凭证，再从仓库根目录运行 `python desktop/packaging/preview_quick.py "D:\Host\7.2"`。此服务器只监听本机，仅接受指定格式的分块请求。可用 `--mbps 30` 对所有连接合计限速，或用 `--installer "<安装器完整路径>"` 在向导退出时自动结束服务。
+源码仓库内的本机测试可用 `--base http://127.0.0.1:17862` 制作测试凭证，再从仓库根目录运行 `python desktop/packaging/preview_quick.py "D:\Host\7.3"`。此服务器只监听本机，仅接受指定格式的分块请求。可用 `--mbps 30` 对所有连接合计限速，或用 `--installer "<安装器完整路径>"` 在向导退出时自动结束服务。
 
 ## 制作与导入个人离线包
 
 在支持离线导出的版本中完成一次本机构建，保留原始来源、回执和生成目录。打开设置里的「研究数据」，选择「使用已有数据库」并指定该次构建的运行配置，点击「导出个人离线包」。导出时会重新核对构建、验证记录和文件摘要。也可以在安装目录的 PowerShell 运行随包工具。
 
 ```powershell
-.\python\python.exe -X utf8 .\desktop\backend\offline.py --config "D:\Lore\rebuilt-7.2\runtime-config.json" --output "D:\Backup\Genshin-Lore-Research-7.2.glrpack"
+.\python\python.exe -X utf8 .\desktop\backend\offline.py --config "D:\Lore\rebuilt-7.3\runtime-config.json" --output "D:\Backup\Genshin-Lore-Research-7.3.glrpack"
 ```
 
-将默认文件名的离线包放在安装程序旁，向导会预选它。也可以手动浏览文件。导入会检查可用空间，逐文件验证摘要，在所选目录新建 `offline-7.2`，按新位置生成本地路径绑定，再校验实际 MCP 服务。已有目标不会被覆盖。导入保留原来的关键词和可选语义能力。此副本供检索使用，不能用于恢复来源构建或代替原始构建回执。老版绝对路径资料仍可在原位置直接连接。
+将默认文件名的离线包放在安装程序旁，向导会预选它。也可以手动浏览文件。导入会检查可用空间，逐文件验证摘要，在所选目录新建 `offline-7.3`，按新位置生成本地路径绑定，再校验实际 MCP 服务。已有目标不会被覆盖。导入保留原来的关键词和可选语义能力。此副本供检索使用，不能用于恢复来源构建或代替原始构建回执。老版绝对路径资料仍可在原位置直接连接。
 
 **仅导入本人制作、来源可信的离线包。** 文件摘要可以检测损坏，无法证明第三方发布者身份。离线包含上游原文、构建时的本地路径，以及构建时选用的向量模型。不要公开分发或提交到 Git。客户端设置、密钥、聊天记录与原始 Git 工作区不纳入离线包。
 
@@ -97,16 +99,16 @@ python desktop/packaging/build_windows.py --fetch-node
 
 打包脚本会核对 Node.js 压缩包与许可文件摘要并重新打包 Pi。后续已有本地输入时省略 --fetch-node。安装包与 SHA-256 在 dist 目录，文件清单及界面截图在 build/glr-windows。仅预览界面可运行 `python desktop/packaging/build_windows.py --ui-only`，该命令生成的 smoke.exe 不含安装载荷。
 
-公开安装器可以随附两份静态清单。打包时从仓库中的活动和任务回顾合同汇总历史文件路径、Git 对象标识和 SHA-256。另一份 [TextMap 布局清单](../../recipes/textmap-layout-7.2.json) 只记录版本、格式、整文件 SHA-256 和条目数。它不含逐句哈希、文本键、正文或向量。安装时按本机文件的完整 SHA-256 选择读取方式，独立验证仍逐项解析本机原始文件。维护者可使用已核对的 7.2 来源重新生成清单，在仓库根目录运行以下命令并与仓库文件对照。输出文件须不存在。
+公开安装器可以随附两份静态清单。打包时从仓库中的活动和任务回顾合同汇总历史文件路径、Git 对象标识和 SHA-256。另一份 [TextMap 布局清单](../../recipes/textmap-layout-7.3.json) 只记录版本、格式、整文件 SHA-256 和条目数。它不含逐句哈希、文本键、正文或向量。安装时按本机文件的完整 SHA-256 选择读取方式，独立验证仍逐项解析本机原始文件。维护者可使用已核对的 7.3 来源重新生成清单，在仓库根目录运行以下命令并与仓库文件对照。输出文件须不存在。
 
 ```powershell
-python scripts/maintenance/textmap_layout.py --source data/AnimeGameData-7.2 --output data/textmap-layout-check.json
+python scripts/maintenance/textmap_layout.py --version 7.3 --source data/AnimeGameData-7.3 --output data/textmap-layout-check.json
 ```
 
 准备公开 Release 时指定一个尚不存在的目录。脚本在界面测试通过后复核 EXE 的 SHA-256，只将安装器和同名 `.exe.sha256` 写入这个目录。命令不会上传文件。
 
 ```powershell
-python desktop/packaging/build_windows.py --release-dir dist/Windows-Release-7.2
+python desktop/packaging/build_windows.py --release-dir dist/Windows-Release-7.3
 ```
 
 发布时只选择该目录里的两个文件。个人离线包、下载凭证、分块、数据库和测试日志均不属于公开安装器。

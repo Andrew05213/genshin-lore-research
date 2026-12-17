@@ -1,0 +1,285 @@
+{
+  "condition_fields": {
+    "FetterInfoExcelConfigData.json": [
+      "finishConds"
+    ],
+    "FetterStoryExcelConfigData.json": [
+      "finishConds",
+      "openConds"
+    ],
+    "FettersExcelConfigData.json": [
+      "openConds"
+    ]
+  },
+  "consumed_integer_fields": {
+    "AvatarCostumeExcelConfigData.json": [
+      "skinId",
+      "characterId",
+      "nameTextMapHash",
+      "descTextMapHash"
+    ],
+    "AvatarExcelConfigData.json": [
+      "id",
+      "nameTextMapHash",
+      "descTextMapHash"
+    ],
+    "AvatarRenameExcelConfigData.json": [
+      "relatedAvatarID"
+    ],
+    "FetterInfoExcelConfigData.json": [
+      "avatarId",
+      "fetterId",
+      "avatarConstellationAfterTextMapHash",
+      "avatarConstellationBeforTextMapHash",
+      "avatarDetailTextMapHash",
+      "avatarNativeTextMapHash",
+      "avatarTitleTextMapHash",
+      "avatarVisionAfterTextMapHash",
+      "avatarVisionBeforTextMapHash",
+      "cvChineseTextMapHash",
+      "cvEnglishTextMapHash",
+      "cvJapaneseTextMapHash",
+      "cvKoreanTextMapHash"
+    ],
+    "FetterStoryExcelConfigData.json": [
+      "avatarId",
+      "fetterId",
+      "storyContext2TextMapHash",
+      "storyContextTextMapHash",
+      "storyTitle2TextMapHash",
+      "storyTitleLockedTextMapHash",
+      "storyTitleTextMapHash"
+    ],
+    "FettersExcelConfigData.json": [
+      "avatarId",
+      "fetterId",
+      "voiceFileTextTextMapHash",
+      "voiceTitleLockedTextMapHash",
+      "voiceTitleTextMapHash"
+    ],
+    "ProfilePictureExcelConfigData.json": [
+      "id",
+      "nameTextMapHash",
+      "unlockDescTextMapHash",
+      "priority"
+    ]
+  },
+  "contract": "character-7.3-physical-foundation-scope-v1",
+  "coordinate_policy": {
+    "audio_variant": "Items object key plus zero-based physical array index",
+    "primary_rows": "source path plus zero-based JSON array ordinal",
+    "voice_item": "Items source path plus object key",
+    "voice_lut": "LUT object key"
+  },
+  "files": [
+    {
+      "blob": "86499ec569389bfffaf5490417c048de69839301",
+      "path": "BinOutput/Voice/Items/1248787199.json",
+      "physical_delta": "unchanged",
+      "sha256": "de6d7042036c408a1d1c36afdd47033f4179cb97eaabe4b98ec2126f7fb98c34",
+      "size_bytes": 17231
+    },
+    {
+      "blob": "867de57266c21fc08cc46330e77d0963c10434e2",
+      "path": "BinOutput/Voice/Items/1560160621.json",
+      "physical_delta": "unchanged",
+      "sha256": "10193dbefd71fccabcecff2ea5afb65d55a538dd58d979a28bcff204f110f14a",
+      "size_bytes": 131831
+    },
+    {
+      "blob": "4894fdad9408f1f26c8df8e29547d9802ddfe44a",
+      "path": "BinOutput/Voice/Items/2939652103.json",
+      "physical_delta": "modified",
+      "sha256": "2503956696985b0e10a061d3761de925278ea56eddc31547d05063a4295c182c",
+      "size_bytes": 1148840
+    },
+    {
+      "blob": "513e0a35483d0214190b0b085f1062e03e7044fa",
+      "path": "BinOutput/Voice/Items/750982387.json",
+      "physical_delta": "modified",
+      "sha256": "458d9b74544812f944812f0846c28c377d579df8586c0e0fac62fb0c36b073b0",
+      "size_bytes": 694222
+    },
+    {
+      "blob": "069b078ed914a7eb93ffb6fd9636eea11e2e7e03",
+      "path": "BinOutput/Voice/Lut/Lut.json",
+      "physical_delta": "modified",
+      "sha256": "3feeef1d3447237c9f83cab460809cf3ff11f53b3782b04c0d1b077db7284d8c",
+      "size_bytes": 17552900
+    },
+    {
+      "blob": "77cba939e7e5cc4faf21619f814b18d5a712d9fe",
+      "path": "ExcelBinOutput/AvatarCostumeExcelConfigData.json",
+      "physical_delta": "modified",
+      "sha256": "7bcdf7c979d3a25099f15d96b0c874748c094f062e5f87d8aab0ca7d424582c2",
+      "size_bytes": 49412
+    },
+    {
+      "blob": "2815eb849ed80c8b80fbf72be650c02dd0dcaf7c",
+      "path": "ExcelBinOutput/AvatarExcelConfigData.json",
+      "physical_delta": "modified",
+      "sha256": "f4dc5e642ebc12e67521d37545c2269cda847b2c3db81c1609f2a9129f603b02",
+      "size_bytes": 362258
+    },
+    {
+      "blob": "a7167c512aaa2c903428fbd6b5565509260ce359",
+      "path": "ExcelBinOutput/AvatarRenameExcelConfigData.json",
+      "physical_delta": "modified",
+      "sha256": "8c184d54b8c596abc93b120742b64a5f5111a0bf227f40eecaf7298fa8d4f266",
+      "size_bytes": 5353
+    },
+    {
+      "blob": "df1546d3b0a5278066993ad6700f40acef7ff58e",
+      "path": "ExcelBinOutput/FetterInfoExcelConfigData.json",
+      "physical_delta": "modified",
+      "sha256": "14f819f8152204cf35f64130e0c12fa1b8a94e4c9508396d348ed6e7f04839ec",
+      "size_bytes": 110974
+    },
+    {
+      "blob": "f50871246ce63f53b0529355f176ba5b61a094e3",
+      "path": "ExcelBinOutput/FetterStoryExcelConfigData.json",
+      "physical_delta": "modified",
+      "sha256": "6c0f71b93ec5b7833397f8aea4aa33ccb6760edee620cf868fbd839835b74cbb",
+      "size_bytes": 568382
+    },
+    {
+      "blob": "343e090d6ed8d1358f424a1794fa6b99414ef10b",
+      "path": "ExcelBinOutput/FettersExcelConfigData.json",
+      "physical_delta": "modified",
+      "sha256": "d51b3b245f81d7fd8b885c5c561f99c9d82478c3067547c7a1d63ed9f2e68455",
+      "size_bytes": 4060653
+    },
+    {
+      "blob": "3ae8cca5af1a19a53316c5cac59426878d5c1e09",
+      "path": "ExcelBinOutput/ProfilePictureExcelConfigData.json",
+      "physical_delta": "modified",
+      "sha256": "6e8566ddf667596c064d1391670e7672dcca6e57c5e4b086d7a82754f21b97b1",
+      "size_bytes": 50264
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "physical_delta": "modified",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "physical_delta": "modified",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "physical_delta": "modified",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "physical_delta": "modified",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "physical_delta": "modified",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "physical_delta": "modified",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "identity_policy": "snapshot/parser/run/physical coordinate only; no cross-snapshot logical Character merge",
+  "physical_delta_base_commit": "d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+  "physical_delta_counts": {
+    "modified": 16,
+    "unchanged": 2
+  },
+  "primary_row_total": 11183,
+  "primary_rows": {
+    "ExcelBinOutput/AvatarCostumeExcelConfigData.json": 166,
+    "ExcelBinOutput/AvatarExcelConfigData.json": 171,
+    "ExcelBinOutput/AvatarRenameExcelConfigData.json": 3,
+    "ExcelBinOutput/FetterInfoExcelConfigData.json": 128,
+    "ExcelBinOutput/FetterStoryExcelConfigData.json": 1006,
+    "ExcelBinOutput/FettersExcelConfigData.json": 9516,
+    "ExcelBinOutput/ProfilePictureExcelConfigData.json": 193
+  },
+  "product_accepted": false,
+  "rename_locator_policy": "renameID is absent; relatedAvatarID retained under its own source-authored role, not renamed or unique",
+  "scope_basis": [
+    "existing bounded Character consumer fields",
+    "source-authored Fetter LUT and exact Items paths"
+  ],
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "status": "source_contract_generated_not_qualified",
+  "textmap_owner_fields": {
+    "AvatarCostumeExcelConfigData.json": [
+      "nameTextMapHash",
+      "descTextMapHash"
+    ],
+    "AvatarExcelConfigData.json": [
+      "nameTextMapHash",
+      "descTextMapHash"
+    ],
+    "FetterInfoExcelConfigData.json": [
+      "avatarConstellationAfterTextMapHash",
+      "avatarConstellationBeforTextMapHash",
+      "avatarDetailTextMapHash",
+      "avatarNativeTextMapHash",
+      "avatarTitleTextMapHash",
+      "avatarVisionAfterTextMapHash",
+      "avatarVisionBeforTextMapHash",
+      "cvChineseTextMapHash",
+      "cvEnglishTextMapHash",
+      "cvJapaneseTextMapHash",
+      "cvKoreanTextMapHash"
+    ],
+    "FetterStoryExcelConfigData.json": [
+      "storyContext2TextMapHash",
+      "storyContextTextMapHash",
+      "storyTitle2TextMapHash",
+      "storyTitleLockedTextMapHash",
+      "storyTitleTextMapHash"
+    ],
+    "FettersExcelConfigData.json": [
+      "voiceFileTextTextMapHash",
+      "voiceTitleLockedTextMapHash",
+      "voiceTitleTextMapHash"
+    ],
+    "ProfilePictureExcelConfigData.json": [
+      "nameTextMapHash",
+      "unlockDescTextMapHash"
+    ]
+  },
+  "voice_scope": {
+    "attachment_states": {
+      "unique": 9516
+    },
+    "audio_variants": 10121,
+    "fetter_owner_rows": 9516,
+    "items_with_missing_variant_array": 1,
+    "scope_note": "Fetter-category LUT and exact authored Items paths; other Voice categories excluded",
+    "selected_fetter_item_files": [
+      "BinOutput/Voice/Items/1248787199.json",
+      "BinOutput/Voice/Items/1560160621.json",
+      "BinOutput/Voice/Items/2939652103.json",
+      "BinOutput/Voice/Items/750982387.json"
+    ],
+    "selected_fetter_item_records": 389,
+    "selected_fetter_lut_records": 389,
+    "unattached_fetter_lut_slots": 8
+  }
+}

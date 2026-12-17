@@ -122,7 +122,7 @@ def verify(source: Path, artifact: Path, report: Path, *, manifest_path=None) ->
         own_rows[occurrence] = (kind, path, pointer, native)
         if kind in ('review_group', 'review_tab'):
             own_lookup[native].append((path, pointer, native, 'quest_review_archive', qr_entry['contract'], qr_entry['parser_build_id'], row_run, occurrence, raw_sha, 'explicit_unresolved_same_value_navigation_candidate'))
-    check(len(own_rows) == {'7.1':622,'7.2':624}[version], 'Review complete namespace')
+    check(len(own_rows) == {'7.1':622,'7.2':624,'7.3':624}[version], 'Review complete namespace')
     expected_locators, expected_candidates = [], []
     summary_counts = defaultdict(int)
     for source_id, owner, role, pointer, raw, status, old_count in qr.execute('SELECT id,row_id,role,source_pointer,raw_value,status,candidate_count FROM locator ORDER BY id'):

@@ -28,8 +28,9 @@ def build(family, source, output, accounting_root, *, scope_path=None):
     from .source_versions import source_pin
     SNAPSHOT = scope["snapshot"]
     game_version, COMMIT, TREE = source_pin(SNAPSHOT)
-    specs = {family:(value[0],scope["families"][family]["physical_rows"],value[2],value[3])
+    specs = {family:(value[0],scope["families"][family]["physical_rows"],('LAJGDDBHHPP' if game_version == '7.3' and family == 'reminder' else value[2]),value[3])
              for family,value in SPECS.items()}
+    next_field = 'NPKOHNMICFD' if game_version == '7.3' else 'nextReminderId'
     check_source(source, scope)
     no_sidecars(output)
     if output.exists() or output.is_symlink():
@@ -69,7 +70,7 @@ def build(family, source, output, accounting_root, *, scope_path=None):
             selected = dict(roles)
             if family == "reminder":
                 selected = {field: "uninterpreted_numeric_candidate_observation" for field, value in row.items()
-                            if type(value) is int and field not in ("id", "nextReminderId")}
+                            if type(value) is int and field not in (key_field, next_field)}
             if any(type(row.get(field)) is not int for field in selected):
                 raise ValueError("text locator type")
             owners[ordinal] = selected
@@ -143,16 +144,16 @@ def build(family, source, output, accounting_root, *, scope_path=None):
                             state = resolution(found)
                     locator(n, "talkRole", 0, role, "npc", state, found)
                 if family == "reminder":
-                    value = row.get("nextReminderId")
-                    if "nextReminderId" not in row:
-                        locator(n, "nextReminderId", 0, None, family, "terminal_omitted", [])
+                    value = row.get(next_field)
+                    if next_field not in row:
+                        locator(n, next_field, 0, None, family, "terminal_omitted", [])
                     elif type(value) is not int:
                         raise ValueError("nextReminderId type")
                     elif value == 0:
-                        locator(n, "nextReminderId", 0, value, family, "terminal_zero", [])
+                        locator(n, next_field, 0, value, family, "terminal_zero", [])
                     else:
                         found = lookup[str(value)]
-                        locator(n, "nextReminderId", 0, value, family, resolution(found), found)
+                        locator(n, next_field, 0, value, family, resolution(found), found)
                 if time.monotonic() - heartbeat >= 30:
                     print(f"{family}: {n + 1}/{expected} physical rows", flush=True)
                     heartbeat = time.monotonic()

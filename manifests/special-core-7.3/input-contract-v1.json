@@ -1,0 +1,930 @@
+{
+  "contract": "special-core-7.3-provider-input-v1",
+  "contract_count": 13,
+  "contracts": [
+    {
+      "asset_raw_only_paths": [],
+      "component_key": "schema20:avatar_codex_archive:avatar-codex-archive-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "avatarId": 126
+        },
+        "relation_slots": {
+          "avatarId": 126
+        },
+        "selected_rows": 126,
+        "text_owner_present": {},
+        "text_owner_types": {}
+      },
+      "family": "avatar_codex_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 120,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "avatarId"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [
+        "ExcelBinOutput/AvatarExcelConfigData.json"
+      ],
+      "opaque_unresolved_paths": [
+        "FMDEJPDNFKB"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/AvatarCodexExcelConfigData.json"
+      ],
+      "primary_physical_rows": 126,
+      "provider_contract": "avatar-codex-archive-evidence-v1",
+      "relations": [
+        {
+          "condition": null,
+          "evidence_basis": "existing AvatarCodex boundary explicitly permits avatarId-to-AvatarExcel lookup only",
+          "field": "avatarId",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/AvatarExcelConfigData.json"
+        }
+      ],
+      "selected": null,
+      "text_owner_fields": []
+    },
+    {
+      "asset_raw_only_paths": [],
+      "component_key": "schema20:cook_bonus_archive:cook-bonus-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "avatarId": 123,
+          "recipeId": 123
+        },
+        "relation_slots": {
+          "avatarId": 123,
+          "recipeId": 123
+        },
+        "selected_rows": 123,
+        "text_owner_present": {},
+        "text_owner_types": {}
+      },
+      "family": "cook_bonus_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 117,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "avatarId",
+        "recipeId"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [
+        "ExcelBinOutput/AvatarExcelConfigData.json",
+        "ExcelBinOutput/CookRecipeExcelConfigData.json"
+      ],
+      "opaque_unresolved_paths": [
+        "complexParamVec[]",
+        "paramVec[]"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/CookBonusExcelConfigData.json"
+      ],
+      "primary_physical_rows": 123,
+      "provider_contract": "cook-bonus-evidence-v1",
+      "relations": [
+        {
+          "condition": null,
+          "evidence_basis": "named avatarId field",
+          "field": "avatarId",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/AvatarExcelConfigData.json"
+        },
+        {
+          "condition": null,
+          "evidence_basis": "named recipeId field to selected CookRecipe primary",
+          "field": "recipeId",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/CookRecipeExcelConfigData.json"
+        }
+      ],
+      "selected": null,
+      "text_owner_fields": []
+    },
+    {
+      "asset_raw_only_paths": [
+        "icon"
+      ],
+      "component_key": "schema20:cook_recipe_archive:cook-recipe-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "id": 290
+        },
+        "relation_slots": {
+          "inputVec[].id": 1450,
+          "qualityOutputVec[].id": 870
+        },
+        "selected_rows": 290,
+        "text_owner_present": {
+          "descTextMapHash": 290,
+          "nameTextMapHash": 290
+        },
+        "text_owner_types": {
+          "descTextMapHash": [
+            "int"
+          ],
+          "nameTextMapHash": [
+            "int"
+          ]
+        }
+      },
+      "family": "cook_recipe_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 281,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "id"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [
+        "ExcelBinOutput/MaterialExcelConfigData.json"
+      ],
+      "opaque_unresolved_paths": [
+        "effectDesc[]",
+        "qteParam",
+        "qteQualityWeightVec[]"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/CookRecipeExcelConfigData.json"
+      ],
+      "primary_physical_rows": 290,
+      "provider_contract": "cook-recipe-evidence-v1",
+      "relations": [
+        {
+          "condition": null,
+          "evidence_basis": "explicit ingredient member id; empty input objects remain physical empty slots",
+          "field": "inputVec[].id",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/MaterialExcelConfigData.json"
+        },
+        {
+          "condition": null,
+          "evidence_basis": "explicit quality output member id",
+          "field": "qualityOutputVec[].id",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/MaterialExcelConfigData.json"
+        }
+      ],
+      "selected": null,
+      "text_owner_fields": [
+        "nameTextMapHash",
+        "descTextMapHash"
+      ]
+    },
+    {
+      "asset_raw_only_paths": [],
+      "component_key": "schema20:furniture_make_archive:furniture-make-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "configID": 1451
+        },
+        "relation_slots": {
+          "furnitureItemID": 1451,
+          "materialItems[].id": 4353
+        },
+        "selected_rows": 1451,
+        "text_owner_present": {},
+        "text_owner_types": {}
+      },
+      "family": "furniture_make_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 1398,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "configID"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [
+        "ExcelBinOutput/HomeWorldFurnitureExcelConfigData.json",
+        "ExcelBinOutput/MaterialExcelConfigData.json"
+      ],
+      "opaque_unresolved_paths": [
+        "JCENPMKMEHH"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/FurnitureMakeExcelConfigData.json"
+      ],
+      "primary_physical_rows": 1451,
+      "provider_contract": "furniture-make-evidence-v1",
+      "relations": [
+        {
+          "condition": null,
+          "evidence_basis": "explicit furniture item field to selected furniture primary",
+          "field": "furnitureItemID",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/HomeWorldFurnitureExcelConfigData.json"
+        },
+        {
+          "condition": null,
+          "evidence_basis": "explicit crafting material member id; empty material objects remain physical slots",
+          "field": "materialItems[].id",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/MaterialExcelConfigData.json"
+        }
+      ],
+      "selected": null,
+      "text_owner_fields": []
+    },
+    {
+      "asset_raw_only_paths": [
+        "itemIcon",
+        "mapIcon"
+      ],
+      "component_key": "schema20:furniture_suite_archive:furniture-suite-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "suiteID": 120
+        },
+        "relation_slots": {
+          "favoriteNpcExcelIdVec[]": 285,
+          "furnType[]": 240
+        },
+        "selected_rows": 120,
+        "text_owner_present": {
+          "suiteDescTextMapHash": 120,
+          "suiteNameTextMapHash": 120
+        },
+        "text_owner_types": {
+          "suiteDescTextMapHash": [
+            "int"
+          ],
+          "suiteNameTextMapHash": [
+            "int"
+          ]
+        }
+      },
+      "family": "furniture_suite_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 111,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "suiteID"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [
+        "ExcelBinOutput/HomeWorldFurnitureTypeExcelConfigData.json",
+        "ExcelBinOutput/HomeWorldNPCExcelConfigData.json"
+      ],
+      "opaque_unresolved_paths": [
+        "transStr"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/FurnitureSuiteExcelConfigData.json"
+      ],
+      "primary_physical_rows": 120,
+      "provider_contract": "furniture-suite-evidence-v1",
+      "relations": [
+        {
+          "condition": null,
+          "evidence_basis": "explicit furniture type slots; zero is retained as a raw locator and exact lookup may resolve target 0",
+          "field": "furnType[]",
+          "target_locator_field": "typeID",
+          "target_source_file": "ExcelBinOutput/HomeWorldFurnitureTypeExcelConfigData.json"
+        },
+        {
+          "condition": null,
+          "evidence_basis": "observed values are avatar IDs and match the named HomeWorldNPC.avatarID domain; NPC npcID and alternate HomeworldNPCExcelDataData are not substituted",
+          "field": "favoriteNpcExcelIdVec[]",
+          "target_locator_field": "avatarID",
+          "target_source_file": "ExcelBinOutput/HomeWorldNPCExcelConfigData.json"
+        }
+      ],
+      "selected": null,
+      "text_owner_fields": [
+        "suiteNameTextMapHash",
+        "suiteDescTextMapHash"
+      ]
+    },
+    {
+      "asset_raw_only_paths": [],
+      "component_key": "schema20:gadget_title_archive:gadget-title-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "gadgetId": 54
+        },
+        "relation_slots": {
+          "gadgetId": 54
+        },
+        "selected_rows": 54,
+        "text_owner_present": {
+          "nameTextMapHash": 54,
+          "titleTextMapHash": 54
+        },
+        "text_owner_types": {
+          "nameTextMapHash": [
+            "int"
+          ],
+          "titleTextMapHash": [
+            "int"
+          ]
+        }
+      },
+      "family": "gadget_title_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 53,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "gadgetId"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [
+        "ExcelBinOutput/GadgetExcelConfigData.json"
+      ],
+      "opaque_unresolved_paths": [],
+      "primary_paths": [
+        "ExcelBinOutput/GadgetTitleExcelConfigData.json"
+      ],
+      "primary_physical_rows": 54,
+      "provider_contract": "gadget-title-evidence-v1",
+      "relations": [
+        {
+          "condition": null,
+          "evidence_basis": "explicit gadgetId field; Gadget is lookup-only, not selected as a primary candidate",
+          "field": "gadgetId",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/GadgetExcelConfigData.json"
+        }
+      ],
+      "selected": null,
+      "text_owner_fields": [
+        "nameTextMapHash",
+        "titleTextMapHash"
+      ]
+    },
+    {
+      "asset_raw_only_paths": [
+        "bgmPath"
+      ],
+      "component_key": "schema20:homeworld_bgm_archive:homeworld-bgm-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "bgmID": 233
+        },
+        "relation_slots": {},
+        "selected_rows": 233,
+        "text_owner_present": {
+          "bgmNameTextMapHash": 233
+        },
+        "text_owner_types": {
+          "bgmNameTextMapHash": [
+            "int"
+          ]
+        }
+      },
+      "family": "homeworld_bgm_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 218,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "bgmID"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [],
+      "opaque_unresolved_paths": [
+        "CAMEEHNHLKO",
+        "CDGNFFDGJGE",
+        "FCFBMBKOELI",
+        "IEIMECLJOAE",
+        "JJDADAADBDO",
+        "NJHBHFCDGJC",
+        "NNGPLCDJOPO"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/HomeWorldBgmExcelConfigData.json"
+      ],
+      "primary_physical_rows": 233,
+      "provider_contract": "homeworld-bgm-evidence-v1",
+      "relations": [],
+      "selected": null,
+      "text_owner_fields": [
+        "bgmNameTextMapHash"
+      ]
+    },
+    {
+      "asset_raw_only_paths": [
+        "icon",
+        "itemIcon",
+        "effectIcon"
+      ],
+      "component_key": "schema20:homeworld_furniture_archive:homeworld-furniture-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "id": 2577
+        },
+        "relation_slots": {
+          "furnType[]": 5154,
+          "furnitureGadgetID[]": 7731,
+          "pushTipsId": 2577,
+          "roomSceneID": 2577
+        },
+        "selected_rows": 2577,
+        "text_owner_present": {
+          "descTextMapHash": 2577,
+          "nameTextMapHash": 2577
+        },
+        "text_owner_types": {
+          "descTextMapHash": [
+            "int"
+          ],
+          "nameTextMapHash": [
+            "int"
+          ]
+        }
+      },
+      "family": "homeworld_furniture_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 2483,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "id"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [
+        "ExcelBinOutput/HomeWorldFurnitureTypeExcelConfigData.json",
+        "ExcelBinOutput/GadgetExcelConfigData.json",
+        "ExcelBinOutput/PushTipsConfigData.json",
+        "ExcelBinOutput/SceneExcelConfigData.json"
+      ],
+      "opaque_unresolved_paths": [
+        "sourceTextList[]",
+        "CLENOKFNDOM",
+        "KONAHFEPEMP",
+        "LEAFFKPKEBC"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/HomeWorldFurnitureExcelConfigData.json"
+      ],
+      "primary_physical_rows": 2577,
+      "provider_contract": "homeworld-furniture-evidence-v1",
+      "relations": [
+        {
+          "condition": null,
+          "evidence_basis": "explicit furniture type slots; zero is retained as a raw locator and exact lookup may resolve target 0",
+          "field": "furnType[]",
+          "target_locator_field": "typeID",
+          "target_source_file": "ExcelBinOutput/HomeWorldFurnitureTypeExcelConfigData.json"
+        },
+        {
+          "condition": null,
+          "evidence_basis": "explicit gadget slots; zero is retained as a raw locator and exact lookup may resolve target 0",
+          "field": "furnitureGadgetID[]",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/GadgetExcelConfigData.json"
+        },
+        {
+          "condition": null,
+          "evidence_basis": "exact named PushTipsConfig key",
+          "field": "pushTipsId",
+          "target_locator_field": "pushTipsId",
+          "target_source_file": "ExcelBinOutput/PushTipsConfigData.json"
+        },
+        {
+          "condition": null,
+          "evidence_basis": "explicit room scene identifier; unmatched values remain dangling",
+          "field": "roomSceneID",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/SceneExcelConfigData.json"
+        }
+      ],
+      "selected": null,
+      "text_owner_fields": [
+        "nameTextMapHash",
+        "descTextMapHash"
+      ]
+    },
+    {
+      "asset_raw_only_paths": [
+        "tabIcon"
+      ],
+      "component_key": "schema20:homeworld_furniture_type_archive:homeworld-furniture-type-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "typeID": 81
+        },
+        "relation_slots": {},
+        "selected_rows": 81,
+        "text_owner_present": {
+          "typeName2TextMapHash": 81,
+          "typeNameTextMapHash": 81
+        },
+        "text_owner_types": {
+          "typeName2TextMapHash": [
+            "int"
+          ],
+          "typeNameTextMapHash": [
+            "int"
+          ]
+        }
+      },
+      "family": "homeworld_furniture_type_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 81,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "typeID"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [],
+      "opaque_unresolved_paths": [
+        "PBIOMJGIMAK"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/HomeWorldFurnitureTypeExcelConfigData.json"
+      ],
+      "primary_physical_rows": 81,
+      "provider_contract": "homeworld-furniture-type-evidence-v1",
+      "relations": [],
+      "selected": null,
+      "text_owner_fields": [
+        "typeNameTextMapHash",
+        "typeName2TextMapHash"
+      ]
+    },
+    {
+      "asset_raw_only_paths": [
+        "iconPathHash"
+      ],
+      "component_key": "schema20:profile_frame_archive:profile-frame-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "id": 12
+        },
+        "relation_slots": {},
+        "selected_rows": 12,
+        "text_owner_present": {
+          "nameTextMapHash": 12,
+          "unlockDescTextMapHash": 12
+        },
+        "text_owner_types": {
+          "nameTextMapHash": [
+            "int"
+          ],
+          "unlockDescTextMapHash": [
+            "int"
+          ]
+        }
+      },
+      "family": "profile_frame_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 12,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "id"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [],
+      "opaque_unresolved_paths": [
+        "KNEHHMFJLFD",
+        "iconPathHash"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/ProfileFrameExcelConfigData.json"
+      ],
+      "primary_physical_rows": 12,
+      "provider_contract": "profile-frame-evidence-v1",
+      "relations": [],
+      "selected": null,
+      "text_owner_fields": [
+        "nameTextMapHash",
+        "unlockDescTextMapHash"
+      ]
+    },
+    {
+      "asset_raw_only_paths": [
+        "iconPath"
+      ],
+      "component_key": "schema20:profile_picture_archive:profile-picture-evidence-v1",
+      "consumed_shape": {
+        "identity_field_present": {
+          "id": 5
+        },
+        "relation_slots": {
+          "unlockParam": 5
+        },
+        "selected_rows": 5,
+        "text_owner_present": {
+          "nameTextMapHash": 5,
+          "unlockDescTextMapHash": 5
+        },
+        "text_owner_types": {
+          "nameTextMapHash": [
+            "int"
+          ],
+          "unlockDescTextMapHash": [
+            "int"
+          ]
+        }
+      },
+      "family": "profile_picture_archive",
+      "historical_parser": "pb-batch-m5c-wave02:eb58675d6e35d894ed588be362c08fc60b23a635",
+      "historical_primary_rows": 5,
+      "historical_run": "ir-batch-m5c-wave02:b033d33c48801376269ecd4e8e9b7c347e71e379",
+      "identity_fields": [
+        "id"
+      ],
+      "kind": "M5C_WAVE02",
+      "lookup_paths": [
+        "ExcelBinOutput/AvatarExcelConfigData.json"
+      ],
+      "opaque_unresolved_paths": [
+        "GNOGOJPAFCJ",
+        "JJPFBBOGPMN",
+        "KNEHHMFJLFD",
+        "unlockParam"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/ProfilePictureExcelConfigData.json"
+      ],
+      "primary_physical_rows": 193,
+      "provider_contract": "profile-picture-evidence-v1",
+      "relations": [
+        {
+          "condition": {
+            "equals": "PROFILE_PICTURE_UNLOCK_BY_AVATAR",
+            "path": "NLAPNBMECDF"
+          },
+          "evidence_basis": "only the explicit AVATAR unlock variant is an Avatar relation; costume/item/quest parameters remain unresolved",
+          "field": "unlockParam",
+          "target_locator_field": "id",
+          "target_source_file": "ExcelBinOutput/AvatarExcelConfigData.json"
+        }
+      ],
+      "selected": {
+        "coverage": "bounded_canary",
+        "native_field": "id",
+        "native_values": [
+          1,
+          11,
+          99999,
+          100010,
+          900003
+        ]
+      },
+      "text_owner_fields": [
+        "nameTextMapHash",
+        "unlockDescTextMapHash"
+      ],
+      "versioned_decoder_basis": {
+        "accepted_foundation_manifest": "manifests/character-7.1-physical-foundation/immutable-runtime.json",
+        "consumption_contract": "manifests/character-7.1-physical-foundation/consumption-contract.json",
+        "new_field": "NLAPNBMECDF",
+        "old_field": "AHJHBENMGFK"
+      }
+    },
+    {
+      "component_key": "schema20:quest_codex_archive:quest-codex-archive-evidence-v1",
+      "family": "quest_codex_archive",
+      "historical_contract_path": "src/genshin_lore/quest_codex_phase4f3_contract.py",
+      "historical_parser": "pb-quest-codex-phase4f3:e8d8afa205bc1a56dcff5143b49fbbc04f648260",
+      "historical_run": "ir-quest-codex-phase4f3:08e7bde9c88f353bc1358d9287e154326b92c36c",
+      "kind": "HISTORICAL_SPECIAL",
+      "lookup_paths": [
+        "ExcelBinOutput/ChapterExcelConfigData.json",
+        "ExcelBinOutput/QuestExcelConfigData.json"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/QuestCodexExcelConfigData.json"
+      ],
+      "primary_physical_rows": 512,
+      "provider_contract": "quest-codex-archive-evidence-v1"
+    },
+    {
+      "component_key": "schema20:world_archive:world-archive-evidence-v1",
+      "family": "world_archive",
+      "historical_contract_path": "src/genshin_lore/world_archive_phase4e3_contract.py",
+      "historical_parser": "pb-world-archive-phase4e3:d20c3b83bf0b838972d3b4ac7f71d3794c999692",
+      "historical_run": "ir-world-archive-phase4e3:2d800a2a6c8b3a60ac5ac9d06d27fd5757c6dbd3",
+      "kind": "HISTORICAL_SPECIAL",
+      "lookup_paths": [
+        "ExcelBinOutput/MonsterDescribeExcelConfigData.json",
+        "ExcelBinOutput/MonsterExcelConfigData.json",
+        "ExcelBinOutput/PushTipsCodexExcelConfigData.json",
+        "ExcelBinOutput/GadgetExcelConfigData.json",
+        "ExcelBinOutput/SceneExcelConfigData.json",
+        "ExcelBinOutput/CityConfigData.json",
+        "ExcelBinOutput/WorldAreaConfigData.json"
+      ],
+      "primary_paths": [
+        "ExcelBinOutput/AnimalCodexExcelConfigData.json",
+        "ExcelBinOutput/ViewCodexExcelConfigData.json"
+      ],
+      "primary_physical_rows": 872,
+      "provider_contract": "world-archive-evidence-v1"
+    }
+  ],
+  "identity_policy": "snapshot+parser+run+physical coordinate; no cross-snapshot or logical merge",
+  "inherited_rule_contract": {
+    "path": "manifests/special-core-7.1/input-contract-v1.json",
+    "sha256": "8c568121c83689760a35ca392cbbeef4bdc93328b41d72c5b9c2848b2efa8f07"
+  },
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_family_count": 13,
+  "source_files": {
+    "ExcelBinOutput/AnimalCodexExcelConfigData.json": {
+      "git_blob_oid": "c323f64c62ddb9ffd6b1704e274bc60942f20907",
+      "physical_rows": 593,
+      "sha256": "d87bab95fc43c6e0ba7881144367f8976ae5a2929db6350e36156810860cafde",
+      "size_bytes": 255749
+    },
+    "ExcelBinOutput/AvatarCodexExcelConfigData.json": {
+      "git_blob_oid": "4d786ad9559fea74a55d02caef098d65cc93e561",
+      "physical_rows": 126,
+      "sha256": "0138b663f846d41da2a96e6c593e4890e04e500d18db7155ddddfe6f445298d5",
+      "size_bytes": 14482
+    },
+    "ExcelBinOutput/AvatarExcelConfigData.json": {
+      "git_blob_oid": "2815eb849ed80c8b80fbf72be650c02dd0dcaf7c",
+      "physical_rows": 171,
+      "sha256": "f4dc5e642ebc12e67521d37545c2269cda847b2c3db81c1609f2a9129f603b02",
+      "size_bytes": 362258
+    },
+    "ExcelBinOutput/ChapterExcelConfigData.json": {
+      "git_blob_oid": "464044c6fe8eb0d7044901d49840afca641d269b",
+      "physical_rows": 447,
+      "sha256": "1059f3ce1aac778e22a339b299a3c5cbf4b0a50ee472db7bc368892049f97eee",
+      "size_bytes": 206957
+    },
+    "ExcelBinOutput/CityConfigData.json": {
+      "git_blob_oid": "f9c0921a10b583613f31ffc3bb3f4c62907eed08",
+      "physical_rows": 16,
+      "sha256": "665965f324953fe6822b6396a6b9f3819a70eba9f6536a0fb5e913a88b7ec0b9",
+      "size_bytes": 7971
+    },
+    "ExcelBinOutput/CookBonusExcelConfigData.json": {
+      "git_blob_oid": "3a1bd6b466593411a8f262d79db4f0e5a7868815",
+      "physical_rows": 123,
+      "sha256": "f13e0c3b492fa9b777136bf19768cfe56749c8ce0f3b169c57655925c81b2fc9",
+      "size_bytes": 24892
+    },
+    "ExcelBinOutput/CookRecipeExcelConfigData.json": {
+      "git_blob_oid": "b12b3f2deb78ef37e72cc3b16161b2905241c4af",
+      "physical_rows": 290,
+      "sha256": "3dda15265398c2c7d41ddf30ac22b04574f0f00066e38f5e0a9497a7a254e09a",
+      "size_bytes": 255667
+    },
+    "ExcelBinOutput/FurnitureMakeExcelConfigData.json": {
+      "git_blob_oid": "31db1fecf4a58317d8c9588fd8f27972a95a8402",
+      "physical_rows": 1451,
+      "sha256": "71a98b7af7ce5ec66cf7ee2e71f6cbc5fd9b60895078905984071ba1c1f50363",
+      "size_bytes": 476359
+    },
+    "ExcelBinOutput/FurnitureSuiteExcelConfigData.json": {
+      "git_blob_oid": "e06cbea5d4c015c7a029767328e8a5169e5643ef",
+      "physical_rows": 120,
+      "sha256": "576c242528063c7f04d068989e4f974fb3d5ddd4a379459c9568b017b2ca1047",
+      "size_bytes": 53018
+    },
+    "ExcelBinOutput/GadgetExcelConfigData.json": {
+      "git_blob_oid": "7e0bdc81b5eb6d68956dc9650d56308abf798acb",
+      "physical_rows": 32646,
+      "sha256": "55f03b60b8319d122297f4176a9f4295324e014fd20909c12843d76f343aca00",
+      "size_bytes": 10714455
+    },
+    "ExcelBinOutput/GadgetTitleExcelConfigData.json": {
+      "git_blob_oid": "553a77b6e6f61b3830a5045bd6df3894c94855dc",
+      "physical_rows": 54,
+      "sha256": "b65cd926512951d961dfd7b442b4c455b6b9bacc8a09eb7f96d3c0c51b280dfd",
+      "size_bytes": 5647
+    },
+    "ExcelBinOutput/HomeWorldBgmExcelConfigData.json": {
+      "git_blob_oid": "9659e4ab9e41e1d8925998aa5759c3c0edc978b8",
+      "physical_rows": 233,
+      "sha256": "99315b8a24a4f80ec58263c6e1629826ad2f459c6ef3b4ceee6da15f94415aa4",
+      "size_bytes": 68165
+    },
+    "ExcelBinOutput/HomeWorldFurnitureExcelConfigData.json": {
+      "git_blob_oid": "e66c9ac5380e5e34891cb42267799df58ded4d24",
+      "physical_rows": 2577,
+      "sha256": "09d749d1fef01e22f19e8816a4dedbfe8624814b866156ef6fda68403295bd44",
+      "size_bytes": 1698768
+    },
+    "ExcelBinOutput/HomeWorldFurnitureTypeExcelConfigData.json": {
+      "git_blob_oid": "22382a9755f3be3eca70ea55b574c1c9e171354c",
+      "physical_rows": 81,
+      "sha256": "2cbc1606a339f5caadcc56a29e2ec9a42991914c0147ffe4555524edb0f8636e",
+      "size_bytes": 19660
+    },
+    "ExcelBinOutput/HomeWorldNPCExcelConfigData.json": {
+      "git_blob_oid": "c983be45c6977e599c6c4917a4c6fceacb8ec21b",
+      "physical_rows": 125,
+      "sha256": "65c438175422f96115d6c065ef59b54e12c489e6b99d782bfd177d82389f4d28",
+      "size_bytes": 27785
+    },
+    "ExcelBinOutput/MaterialExcelConfigData.json": {
+      "git_blob_oid": "88d02f912924eaa61adc5845d93cf4ab33f55558",
+      "physical_rows": 10781,
+      "sha256": "8dead080fbf022741031a0533da5b99dcff376c716de80303b99333f32308fb2",
+      "size_bytes": 9102955
+    },
+    "ExcelBinOutput/MonsterDescribeExcelConfigData.json": {
+      "git_blob_oid": "12e947672d4930aea35220efddb4a91fd6570c33",
+      "physical_rows": 599,
+      "sha256": "bf0094f3f2d184ebb87ac986417212bd362166a75f3e4c58ca6fbd5fe5f0bd44",
+      "size_bytes": 95536
+    },
+    "ExcelBinOutput/MonsterExcelConfigData.json": {
+      "git_blob_oid": "6f67dd7f0eb587508389bac75548e3afa23089be",
+      "physical_rows": 3574,
+      "sha256": "bae9ba69adbc93f03ff9e38bc8252dcad75bd90536072d8b4dbfd43269fb0380",
+      "size_bytes": 5345692
+    },
+    "ExcelBinOutput/ProfileFrameExcelConfigData.json": {
+      "git_blob_oid": "125970f151457f2061714d55f9d805f20f4ddffd",
+      "physical_rows": 12,
+      "sha256": "534010ad4ad318ece0ee012ccd42b65c7a6f2b643ba7e3c53121d2a4bc71affb",
+      "size_bytes": 2426
+    },
+    "ExcelBinOutput/ProfilePictureExcelConfigData.json": {
+      "git_blob_oid": "3ae8cca5af1a19a53316c5cac59426878d5c1e09",
+      "physical_rows": 193,
+      "sha256": "6e8566ddf667596c064d1391670e7672dcca6e57c5e4b086d7a82754f21b97b1",
+      "size_bytes": 50264
+    },
+    "ExcelBinOutput/PushTipsCodexExcelConfigData.json": {
+      "git_blob_oid": "dc97fd85258e2a9118373637750890f519067071",
+      "physical_rows": 809,
+      "sha256": "15968b43aa027d59d31b82993ec3d2200a76ae6f615fd3eb8537c33e684f309e",
+      "size_bytes": 114295
+    },
+    "ExcelBinOutput/PushTipsConfigData.json": {
+      "git_blob_oid": "cd461ecfd1cbdc75014d3372cf35e75ca5b5e629",
+      "physical_rows": 1868,
+      "sha256": "e029de780175b9e0ff5e7b99c0562fb7f442c2fc7eaf925b582b2f08560cd503",
+      "size_bytes": 592437
+    },
+    "ExcelBinOutput/QuestCodexExcelConfigData.json": {
+      "git_blob_oid": "0a4098b972ba0b2d99229e2899077f27b083e56b",
+      "physical_rows": 512,
+      "sha256": "59da7f69b1e2b33159b6f690f73a351fc19fda14e5ec6258f4e28b9ef9210830",
+      "size_bytes": 53477
+    },
+    "ExcelBinOutput/QuestExcelConfigData.json": {
+      "git_blob_oid": "0788265f3a267a22abf2c7e33f04705704a04b0d",
+      "physical_rows": 17814,
+      "sha256": "c8561299f543456573b0fa16404e210bcd2ecf84ce5006eb63dd4b2845137a87",
+      "size_bytes": 7903186
+    },
+    "ExcelBinOutput/SceneExcelConfigData.json": {
+      "git_blob_oid": "7f725a2b518de10face3d2ff0b72970bf5564016",
+      "physical_rows": 2488,
+      "sha256": "61974e74039335e3805446fdabc158e3179ac6425dbfa487cafd0048fa0f0033",
+      "size_bytes": 606705
+    },
+    "ExcelBinOutput/ViewCodexExcelConfigData.json": {
+      "git_blob_oid": "23ab6c096dd942f4b66f52b65f1520dfbf701a51",
+      "physical_rows": 279,
+      "sha256": "0a6f946b37fc210448b71abf7075718be28208585afe0417df46a771d810e5b4",
+      "size_bytes": 88433
+    },
+    "ExcelBinOutput/WorldAreaConfigData.json": {
+      "git_blob_oid": "90eae27b70760c239e749ae91389a7d9389bdfd9",
+      "physical_rows": 597,
+      "sha256": "a9cfcf0717ed5c3eb6cd002d91c43056b055bd361cfd1794f88568aabfbfc3a6",
+      "size_bytes": 183768
+    },
+    "TextMap/TextMapCHS.json": {
+      "git_blob_oid": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    "TextMap/TextMapEN.json": {
+      "git_blob_oid": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    "TextMap/TextMapJP.json": {
+      "git_blob_oid": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    "TextMap/TextMap_MediumCHS.json": {
+      "git_blob_oid": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    "TextMap/TextMap_MediumEN.json": {
+      "git_blob_oid": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    "TextMap/TextMap_MediumJP.json": {
+      "git_blob_oid": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  },
+  "source_snapshot": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "status": "source_contract_generated_not_qualified",
+  "textmap_paths": [
+    "TextMap/TextMapCHS.json",
+    "TextMap/TextMapEN.json",
+    "TextMap/TextMapJP.json",
+    "TextMap/TextMap_MediumCHS.json",
+    "TextMap/TextMap_MediumEN.json",
+    "TextMap/TextMap_MediumJP.json"
+  ]
+}

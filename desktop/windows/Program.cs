@@ -20,7 +20,7 @@ namespace Lore
                     demo.root=@"C:\Apps\Genshin Lore Research";
                     demo.opt.project=@"D:\Research";
                     demo.opt.dataDir=@"D:\Lore";
-                    demo.opt.config=@"D:\Lore\rebuilt-7.2\runtime-config.json";
+                    demo.opt.config=@"D:\Lore\rebuilt-7.3\runtime-config.json";
                     demo.ShowStep(0);
                     demo.Snapshot(args[1],"mode");
                     demo.opt.mode="both";
@@ -33,20 +33,20 @@ namespace Lore
                     demo.opt.dataMode="quick";
                     demo.accessPath=Path.Combine(@"D:\Research", AccessName);
                     demo.sampleTicket=Utf8.GetBytes(Json.Serialize(new {
-                        format="glr-quick-7.2-v1", key=new string('0',64),
-                        @base="https://files.example.com/library/7.2", basicBytes=3135358015L, extraBytes=428712369L
+                        format="glr-quick-7.3-v1", key=new string('0',64),
+                        @base="https://files.example.com/library/7.3", basicBytes=3135358015L, extraBytes=428712369L
                     }));
                     demo.ShowStep(1);
                     Require(demo.opt.semantic && demo.accessHash.Length==64,"Quick access preview");
                     demo.Snapshot(args[1],"quick");
                     demo.Validate(1);
-                    Require(demo.opt.config.EndsWith(@"quick-7.2\runtime-config.json"), "Complete quick config");
+                    Require(demo.opt.config.EndsWith(@"quick-7.3\runtime-config.json"), "Complete quick config");
                     demo.ShowStep(3);demo.Snapshot(args[1],"quick-review");
                     demo.quickSemantic=false;
                     demo.ShowStep(1);demo.Validate(1);
-                    Require(!demo.opt.semantic && demo.opt.config.EndsWith(@"quick-7.2-basic\runtime-config.json"), "Basic quick config");
+                    Require(!demo.opt.semantic && demo.opt.config.EndsWith(@"quick-7.3-basic\runtime-config.json"), "Basic quick config");
                     demo.sampleTicket=null;
-                    demo.opt.config=@"D:\Lore\rebuilt-7.2\runtime-config.json";
+                    demo.opt.config=@"D:\Lore\rebuilt-7.3\runtime-config.json";
                     demo.LogPage("正在安装", "可以最小化窗口，程序会继续准备数据。", out var update);
                     demo.pauseDownload.Visibility=Visibility.Visible;
                     update("GLR_PROGRESS=42 下载加密资料  ·  1.50 / 3.56 GB");

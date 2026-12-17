@@ -79,7 +79,7 @@ def verify(root: Path, scope_path: Path, artifact: Path, *, metadata_root=None):
     derived = json.loads((metadata / tuple(p.replace('7.1',scope['snapshot_id'].split(':')[1]) for p in SOURCES)[1]).read_text())['components']['quest_narrative_archive']
     npc = json.loads((metadata / tuple(p.replace('7.1',scope['snapshot_id'].split(':')[1]) for p in SOURCES)[2]).read_text())['families']['npc']
     talk = json.loads((metadata / tuple(p.replace('7.1',scope['snapshot_id'].split(':')[1]) for p in SOURCES)[3]).read_text())
-    if scope['snapshot_id'].split(':')[1]=='7.2' and any(v != scope['snapshot_id'] for v in (event.get('source_snapshot'), derived.get('source_snapshot'), npc['release'].get('snapshot'), talk.get('source_snapshot'))):
+    if scope['snapshot_id'].split(':')[1]!='7.1' and any(v != scope['snapshot_id'] for v in (event.get('source_snapshot'), derived.get('source_snapshot'), npc['release'].get('snapshot'), talk.get('source_snapshot'))):
         raise ValueError('Native21 oracle cross-snapshot dependency')
     artifacts = ((Path(event['artifact']['path_machine_local']), event['artifact']),
                  (Path(derived['artifact']['path_machine_local']), derived['artifact']),

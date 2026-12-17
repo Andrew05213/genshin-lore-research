@@ -1,0 +1,96 @@
+{
+  "contract": "quest-talk-7.3-standalone-physical-v1",
+  "decoder_contract": {
+    "identity_policy": "physical coordinates only; unresolved registered shapes remain partial",
+    "source_authored_fields": [
+      "id",
+      "subQuests",
+      "talks",
+      "initDialog",
+      "dialogList",
+      "talkId",
+      "nextDialogs",
+      "talkContentTextMapHash"
+    ],
+    "version": "quest-talk-7.3-physical-v1"
+  },
+  "main_quest_source": {
+    "path": "ExcelBinOutput/MainQuestExcelConfigData.json",
+    "physical_rows": 4572,
+    "sha256": "11c8b439012b056b70e125c0cc1d1485fe07e8dc1360b60d155ea7d3926da0ae",
+    "size_bytes": 2135840
+  },
+  "physical_scope": {
+    "quest": {
+      "file_count": 4572,
+      "path_set_sha256": "5d8e4cc9e486a9cc356c2378b975f37a3bbb94a618202617d2c0e6622358a4e4",
+      "source_root": "BinOutput/Quest"
+    },
+    "talk": {
+      "file_count": 58188,
+      "path_set_sha256": "3f4cdca8969fcabbd75f38d0a9cf9ade29f2b6cc383203cf68106101dd4de391",
+      "source_root": "BinOutput/Talk"
+    }
+  },
+  "product_accepted": false,
+  "root_signature_manifest": {
+    "path": "manifests/quest-talk-7.3/root-signature-digests.json",
+    "quest_distinct_signatures": 1422,
+    "sha256": "1926d1854bc0149482c594ced9c9df6ae1caadf2dc0f1944cc5cc75dbb336bf3",
+    "talk_distinct_signatures": 36
+  },
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "status": "source_contract_generated_not_qualified",
+  "textmap_shards": [
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "locale": "CHS",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111,
+      "tier": "main"
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "locale": "CHS",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201,
+      "tier": "medium"
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "locale": "EN",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976,
+      "tier": "main"
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "locale": "EN",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863,
+      "tier": "medium"
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "locale": "JP",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307,
+      "tier": "main"
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "locale": "JP",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253,
+      "tier": "medium"
+    }
+  ]
+}

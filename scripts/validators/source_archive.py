@@ -142,7 +142,7 @@ def source_paths(source: Path) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", type=Path, required=True)
-    ap.add_argument("--source-version", choices=("7.1","7.2"), default="7.1")
+    ap.add_argument("--source-version", choices=("7.1","7.2","7.3"), default="7.1")
     ap.add_argument("--artifact", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()

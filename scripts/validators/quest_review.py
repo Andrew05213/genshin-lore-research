@@ -42,8 +42,8 @@ def verify(source,artifact,report,qt_manifest='manifests/quest-talk-7.1/standalo
  source=Path(source);artifact=Path(artifact);manifest=json.loads(Path(report).read_text());release=manifest['release']
  from genshin_lore.source_versions import source_pin
  version,SOURCE_COMMIT,SOURCE_TREE=source_pin(release["snapshot"])
- member_field="MLELFKLKKLN" if version=="7.2" else "GJHKONEAHPC"
- text_field="PKGOFBIHNPD" if version=="7.2" else "CCIHLEICLMF"
+ member_field="MJKNPEEEKLK" if version=="7.3" else "MLELFKLKKLN" if version=="7.2" else "GJHKONEAHPC"
+ text_field="MHJGCIGFNIE" if version=="7.3" else "PKGOFBIHNPD" if version=="7.2" else "CCIHLEICLMF"
  require(subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD','HEAD^{tree}'],text=True).splitlines()==[SOURCE_COMMIT,SOURCE_TREE],'source pin')
  require(release['source_commit']==SOURCE_COMMIT and release['source_tree']==SOURCE_TREE,'release pin')
  require(release['contract']==f'quest-review-archive-{version}-evidence-v1' and release['status']=='candidate' and release['product_accepted'] is False,'release authority boundary')

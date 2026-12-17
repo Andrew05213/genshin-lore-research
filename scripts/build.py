@@ -418,7 +418,7 @@ class Rebuild:
             m["independent_verifier_reports"] = [
                 {"path": str(proof), "sha256": sha(proof)}
             ]
-            if version == "7.2":
+            if version in ("7.2", "7.3"):
                 m["status"] = "SOURCE_ORACLE_VERIFIED_LOCAL_MAPPING"
         self.bind(f"manifests/m3-{version}-provider/accepted-exact-mappings-v1.json", recipe)
         special = load(ROOT / f"recipes/special-core-{version}-mappings.json")
@@ -1241,7 +1241,7 @@ class Rebuild:
                 name = "event_" + cid.rsplit("_", 1)[1]
             r = release(self.path(name))
             contract = cap["contract"] if self.version == "7.1" else r.get("family_contract_version", r.get("contract"))
-            if self.version == "7.2" and cid == "event_narrative_15":
+            if self.version in ("7.2", "7.3") and cid == "event_narrative_15":
                 cap["limitations"] = [*cap["limitations"], "Photograph root/page selectors disagree: 24 source-selected physical positions are a bounded union, not proven logical activity/order equivalence"]
             if cid.startswith("event_physical_"):
                 contract = r["contract"]
@@ -1823,7 +1823,7 @@ def run_stages(job, selected, cache_mib, jobs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
-    parser.add_argument("--source-version", choices=("7.1", "7.2"), default="7.1")
+    parser.add_argument("--source-version", choices=("7.1", "7.2", "7.3"), default="7.1")
     parser.add_argument(
         "--historical-source",
         type=Path,

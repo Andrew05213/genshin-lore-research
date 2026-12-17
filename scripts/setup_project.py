@@ -16,12 +16,12 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = 'https://github.com/DimbreathBot/AnimeGameData.git'
-SOURCE_VERSION = '7.2'
-SOURCE = 'd54f6f0d423ded9d055bb740a3e5f3aa8f2667f1'
-TREE = '5b334e711319726c504da95dbfe6ebb26baaa7d3'
+SOURCE_VERSION = '7.3'
+SOURCE = '663f2f3ea151be236d223b7fc3860df101edfac4'
+TREE = 'd1878ccdd3c4d233ba80303be258e77050cf0f79'
 HISTORY = '26df1dfbdf05a82bbb1d97506859f3e1c40718d8'
 HISTORY_TREE = 'd891ef1d95fdd6c27a1da8a32ea7a61b483647a6'
-HISTORY_PLAN = 'desktop/backend/history-7.2.json'
+HISTORY_PLAN = 'desktop/backend/history-7.3.json'
 SERVER = 'genshin-lore-research71'
 PEAK = 22_000_000_000
 
@@ -75,6 +75,10 @@ def checkout(path, commit, tree=None, *, workers=None, history=None):
         path.mkdir(parents=True)
         run(['git', 'init', path])
         run(['git', '-C', path, 'config', 'core.autocrlf', 'false'])
+        if sys.platform == 'win32':
+            # Parallel status scans of this large checkout can crash Git for Windows.
+            # Limit the workaround to newly created source directories.
+            run(['git', '-C', path, 'config', 'core.fscache', 'false'])
         run(['git', '-C', path, 'remote', 'add', 'origin', UPSTREAM])
         filters = []
         if history is not None:

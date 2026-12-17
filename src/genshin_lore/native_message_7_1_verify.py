@@ -48,7 +48,7 @@ def verify(source: Path, scope_path: Path, artifact: Path, report: dict) -> dict
             owners = [x for x in declaration['text_owners'] if x['field'] == 'GLPIOOHJNFF']
             if len(owners) != 1 or owners[0]['owner_role_status'] != 'mapping_unresolved':
                 raise ValueError('Native Message old mapping-unresolved owner')
-            owners[0].update({'historical_field': 'GLPIOOHJNFF', 'field': ('DDBKODKACJA' if scope['snapshot_id'].split(':')[1]=='7.1' else 'DNIFECBKEJB'),
+            owners[0].update({'historical_field': 'GLPIOOHJNFF', 'field': {'7.1':'DDBKODKACJA','7.2':'DNIFECBKEJB','7.3':'IBJDNIIPIKK'}[scope['snapshot_id'].split(':')[1]],
                               'field_continuity_status': 'full_20_row_raw_value_alignment;semantic_role_unresolved'})
     selected = {item['path'] for item in declarations}
     selected.update(old['textmaps'][loc][tier] for loc in old['languages'] for tier in ('main', 'medium'))

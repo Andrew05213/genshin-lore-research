@@ -73,7 +73,7 @@ def check_source(source: Path, scope: dict) -> None:
 
 
 def _field_role(basename: str, name: str, *, source_version="7.1") -> str:
-    profile_field = {"7.1": "NLAPNBMECDF", "7.2": "FBFBNKHLFAO"}[source_version]
+    profile_field = {"7.1": "NLAPNBMECDF", "7.2": "FBFBNKHLFAO", "7.3": "LHMGICJPIBI"}[source_version]
     if name in TEXT_HASH_FIELDS.get(basename, ()):
         return "source_textmap_locator"
     if name in CONDITION_FIELDS.get(basename, ()):
@@ -108,10 +108,10 @@ def build(source_root: str | Path, scope_path: str | Path, output_path: str | Pa
     from .source_versions import source_pin
     SNAPSHOT = scope["snapshot_id"]
     game_version, COMMIT, TREE = source_pin(SNAPSHOT)
-    profile_field = {"7.1": "NLAPNBMECDF", "7.2": "FBFBNKHLFAO"}[game_version]
-    variants_field = {"7.1": "GLDBLKKLJHP", "7.2": "sourceNames"}[game_version]
+    profile_field = {"7.1": "NLAPNBMECDF", "7.2": "FBFBNKHLFAO", "7.3": "LHMGICJPIBI"}[game_version]
+    variants_field = {"7.1": "GLDBLKKLJHP", "7.2": "sourceNames", "7.3": "sourceNames"}[game_version]
     native_fields = dict(NATIVE)
-    if game_version == "7.2":
+    if game_version in ("7.2", "7.3"):
         native_fields["AvatarRenameExcelConfigData.json"] = "relatedAvatarID"
     check_source(source, scope)
     implementation = {relative: sha(ROOT / relative) for relative in IMPLEMENTATION}

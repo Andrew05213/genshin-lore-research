@@ -24,7 +24,7 @@ namespace Lore
         readonly ScrollViewer scroll;
 
         string root, sessionKey = "", packPath = "";
-        const string PackName = "Genshin-Lore-Research-7.2.glrpack";
+        const string PackName = "Genshin-Lore-Research-7.3.glrpack";
         Options opt = new Options();
         bool installed, busy, editing;
         int step;
@@ -325,7 +325,7 @@ namespace Lore
             group.Margin = new Thickness(-5, -5, -5, 11);
             void DataChoice(string id, string title, string desc, string glyph) =>
                 Choice(title, desc, opt.dataMode == id, glyph, () => { opt.dataMode = id; ShowStep(1); }, group: group);
-            DataChoice("build", "本机构建 7.2", "按清单下载，在本机建库。",
+            DataChoice("build", "本机构建 7.3", "按清单下载，在本机建库。",
                 "M3,7 L12,3 21,7 12,11 Z M3,12 L12,16 21,12 M3,17 L12,21 21,17");
             DataChoice("existing", "使用已有数据库", "核验并连接本机资料。",
                 "M4,6 A8,3 0 1 0 20,6 A8,3 0 1 0 4,6 V18 A8,3 0 0 0 20,18 V6 M4,12 A8,3 0 0 0 20,12");
@@ -342,7 +342,7 @@ namespace Lore
             {
                 Field("个人离线包  ·  仅选择自己制作的可信文件", packPath, s => packPath = s, "pack");
                 Field("资料存放目录", opt.dataDir, s => opt.dataDir = s, "folder");
-                Hint("将在所选目录中新建 offline-7.2 文件夹，已有资料不会被覆盖。");
+                Hint("将在所选目录中新建 offline-7.3 文件夹，已有资料不会被覆盖。");
             }
             if (opt.dataMode == "existing")
             {
@@ -480,7 +480,7 @@ namespace Lore
                 {
                     Require(Detected("git"), "请先安装 Git for Windows，或选择稍后准备。");
                     Require(Absolute(opt.dataDir), "请指定本地数据目录。");
-                    opt.config = Path.Combine(opt.dataDir, @"rebuilt-7.2\runtime-config.json");
+                    opt.config = Path.Combine(opt.dataDir, @"rebuilt-7.3\runtime-config.json");
                 }
                 else if (opt.dataMode == "quick") ValidateQuick();
                 else if (opt.dataMode == "pack")
@@ -489,7 +489,7 @@ namespace Lore
                         String.Equals(Path.GetExtension(packPath), ".glrpack", StringComparison.OrdinalIgnoreCase),
                         "请选择自己导出的 .glrpack 文件。");
                     Require(Absolute(opt.dataDir), "请指定本地资料目录。");
-                    var location = Path.Combine(opt.dataDir, "offline-7.2");
+                    var location = Path.Combine(opt.dataDir, "offline-7.3");
                     Require(!Directory.Exists(location) && !File.Exists(location),
                         "此目录已有离线资料，请直接连接已有数据库或另选目录。");
                     opt.config = Path.Combine(location, "runtime-config.json");

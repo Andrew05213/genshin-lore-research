@@ -49,7 +49,7 @@ class DecodedPrimaryRow:
 
 
 def decode_primary_row(source_path: str, ordinal: int, row: dict, raw_json: str, *, source_version="7.1") -> DecodedPrimaryRow:
-    profile_field = {"7.1": "NLAPNBMECDF", "7.2": "FBFBNKHLFAO"}[source_version]
+    profile_field = {"7.1": "NLAPNBMECDF", "7.2": "FBFBNKHLFAO", "7.3": "LHMGICJPIBI"}[source_version]
     basename = source_path.rsplit("/", 1)[-1]
     if basename not in REQUIRED_INTEGER_FIELDS or source_path != "ExcelBinOutput/" + basename:
         raise ValueError("unsupported 7.1 Character source path")
@@ -57,7 +57,7 @@ def decode_primary_row(source_path: str, ordinal: int, row: dict, raw_json: str,
         raise ValueError("invalid 7.1 Character physical row")
     fields = []
     integer_fields = REQUIRED_INTEGER_FIELDS[basename]
-    if source_version == "7.2" and basename == "AvatarRenameExcelConfigData.json":
+    if source_version in ("7.2", "7.3") and basename == "AvatarRenameExcelConfigData.json":
         integer_fields = ("relatedAvatarID",)
     for name in integer_fields:
         value = row.get(name)

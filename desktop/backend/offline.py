@@ -1,4 +1,4 @@
-"""Private, relocatable copies of one locally verified Windows 7.2 runtime.
+"""Private, relocatable copies of one locally verified Windows 7.3 runtime.
 
 This is a runtime transfer, never a source-stage cache or a release receipt.
 Only open archives from a trusted local build. Hashes detect corruption and
@@ -30,14 +30,14 @@ from scripts.build_support import (  # noqa: E402
     file_seal, load_object, pipeline_identity, qualify_stage_dependency, require_success,
 )
 
-FORMAT = "glr-private-runtime-7.2-v1"
-SNAPSHOT = "anime-game-data:7.2:" + setup_project.SOURCE
+FORMAT = "glr-private-runtime-7.3-v1"
+SNAPSHOT = "anime-game-data:7.3:" + setup_project.SOURCE
 CATALOG = "glrpack.json"
 PREFIX = "metadata/manifests/"
-CORPUS = PREFIX + "research/candidate-7.2-complete-v1.json"
-BUNDLE = PREFIX + "product/candidate-7.2-complete-bundle-v1.json"
-LITERAL = PREFIX + "research/candidate-7.2-complete-profile-v1.json"
-SEMANTIC = PREFIX + "research/candidate-7.2-semantic-profile-v1.json"
+CORPUS = PREFIX + "research/candidate-7.3-complete-v1.json"
+BUNDLE = PREFIX + "product/candidate-7.3-complete-bundle-v1.json"
+LITERAL = PREFIX + "research/candidate-7.3-complete-profile-v1.json"
+SEMANTIC = PREFIX + "research/candidate-7.3-semantic-profile-v1.json"
 INDEX = "research_index/artifact.sqlite"
 PROVENANCE = "r0/artifact.sqlite"
 SEMANTIC_FILES = {"metadata": "metadata.sqlite", "hnsw": "index.hnsw", "lexicon": "lexicon.sqlite"}
@@ -59,13 +59,13 @@ def members(semantic):
     """Only these exact regular files may enter a new runtime directory."""
     names = {
         CORPUS, BUNDLE, LITERAL, INDEX, PROVENANCE,
-        PREFIX + "research/candidate-7.2-agent-runtime-v2.json",
-        PREFIX + "research-7.2/7.2-capability-registry-v1.json",
+        PREFIX + "research/candidate-7.3-agent-runtime-v2.json",
+        PREFIX + "research-7.3/7.3-capability-registry-v1.json",
     }
     for stage in COMPONENTS:
         names.update((stage + "/artifact.sqlite", stage + "/verified.json"))
     if semantic:
-        names.update((SEMANTIC, PREFIX + "research/candidate-7.2-semantic-agent-runtime-v1.json"))
+        names.update((SEMANTIC, PREFIX + "research/candidate-7.3-semantic-agent-runtime-v1.json"))
         names.update("semantic/" + name for name in SEMANTIC_FILES.values())
         names.update("model-cache/model/" + name for name in model_files())
     return names
@@ -85,8 +85,8 @@ def runtime_config(semantic):
 
 def layout(root, semantic):
     corpus = load_object(root / CORPUS)
-    require(corpus["snapshot"] == {"id": SNAPSHOT, "version": "7.2"}
-            and corpus["corpus_ref"] == "candidate-7.2-high-value-v1"
+    require(corpus["snapshot"] == {"id": SNAPSHOT, "version": "7.3"}
+            and corpus["corpus_ref"] == "candidate-7.3-high-value-v1"
             and Path(corpus["product_bundle"]["path"]).as_posix() == BUNDLE.removeprefix("metadata/"),
             "离线包的来源版本或资料清单不匹配。")
     adapters = {p.name for p in (ROOT / "src/genshin_lore").glob("research71_candidate_*.py")
@@ -178,7 +178,7 @@ def qualified_sources(config):
     root = config.parent
     values = {k: Path(v).as_posix() for k, v in load_object(config).items()}
     semantic = values.get("profile") == SEMANTIC
-    require(values == runtime_config(semantic), "只支持本机生成的 7.2 运行配置。")
+    require(values == runtime_config(semantic), "只支持本机生成的 7.3 运行配置。")
     stages = layout(root, semantic)
     bindings = load_object(root / values["bindings"])
     cache = Path(bindings["semantic_discovery"]["model_cache"]) if semantic else None
@@ -337,7 +337,7 @@ def extract_files(archive, stage, files, total):
 def install(package, data):
     """Publish only an intact, newly staged runtime. Leave failed staging for diagnosis."""
     data = Path(data).resolve()
-    destination = data / "offline-7.2"
+    destination = data / "offline-7.3"
     require(not os.path.lexists(destination), "此目录已有离线资料。请直接连接或另选新的目录。")
     try:
         with zipfile.ZipFile(package) as archive:

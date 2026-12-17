@@ -40,7 +40,7 @@ def core_binding(path,artifact, snapshot_id=SNAPSHOT):
  from genshin_lore.source_versions import source_pin
  SNAPSHOT=snapshot_id
  version,_,_=source_pin(SNAPSHOT)
- primary,support={"7.1":(499,142),"7.2":(507,144)}[version]
+ primary,support={"7.1":(499,142),"7.2":(507,144),"7.3":(512,146)}[version]
  expected_status="ACCEPTED_EXACT_7_1_MAPPING" if version=="7.1" else "SOURCE_ORACLE_VERIFIED_LOCAL_MAPPING"
  manifest=json.loads(Path(path).read_text());entries=[x for x in manifest.get('components',manifest.get('mappings',[])) if x.get('family')=='quest_codex_archive']
  if len(entries)!=1:raise ValueError('accepted QuestCodex mapping missing')
@@ -61,7 +61,7 @@ def wrappers(value,pointer,old=None,source_version="7.1"):
   if old and set(value)=={old[4],old[5]}:
    label=value[old[4]]
    if label:yield pointer or '/',str(label),value[old[5]],'historical_exact'
-  elif old is None and source_version=='7.2' and 'textType' in value:
+  elif old is None and source_version in ('7.2','7.3') and 'textType' in value:
    if type(value['textType']) is not str:raise ValueError('Codex authored textType must be string')
    if value['textType']:yield pointer or '/',value['textType'],value.get('textId'),'source_authored_text_type'
   elif old is None and 'DFKLAEHPOBE' in value:
@@ -83,7 +83,7 @@ def build(source,output,core_manifest,core_artifact):
  signatures=SIGNATURES if version=="7.1" else {tuple(sorted(('chapterNum','chapterTitle','mainQuestDesp','mainQuestId','mainQuestTitle','subQuests'))):'new_without_type',tuple(sorted(('chapterNum','chapterTitle','mainQuestDesp','mainQuestId','mainQuestTitle','subQuests','questType'))):'new_with_type',tuple(sorted(('chapterNum','chapterTitle','mainQuestDesp','mainQuestId','mainQuestTitle','questType'))):'new_metadata_only'}
  if subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD','HEAD^{tree}'],text=True).splitlines()!=[COMMIT,TREE]:raise ValueError('7.1 source pin')
  files=inventory(source,commit=COMMIT)
- if len(files)!={"7.1":522,"7.2":507}[version]:raise ValueError('CodexQuest root denominator')
+ if len(files)!={"7.1":522,"7.2":507,"7.3":512}[version]:raise ValueError('CodexQuest root denominator')
  core,quest_codex_targets=core_binding(core_manifest,core_artifact,SNAPSHOT)
  main_by_id=defaultdict(list)
  for ordinal,record,_ in array_records(source/MAIN):
@@ -114,10 +114,10 @@ def build(source,output,core_manifest,core_artifact):
   signature=tuple(sorted(value));shape=signatures.get(signature)
   if shape is None:raise ValueError('unknown 7.1 Codex root signature '+path)
   shapes[shape]+=1;old=OLD.get(shape)
-  native=value[old[0]] if old else value['mainQuestId' if version=='7.2' else 'MFANMBMKKLC']
+  native=value[old[0]] if old else value['mainQuestId' if version in ('7.2','7.3') else 'MFANMBMKKLC']
   if type(native) is not int:raise ValueError('Codex native locator type '+path)
   quest_type=str(value[old[1]]) if old else None if 'questType' not in value else str(value['questType'])
-  array_key=old[2] if old else 'subQuests' if version=='7.2' else 'JIJKODHIEED';section_values=value.get(array_key)
+  array_key=old[2] if old else 'subQuests' if version in ('7.2','7.3') else 'JIJKODHIEED';section_values=value.get(array_key)
   if section_values is None and shape!='new_metadata_only':raise ValueError('missing section field '+path)
   if section_values is not None and not isinstance(section_values,list):raise ValueError('section array shape '+path)
   cid=ident('root',run,path);state='absent_in_source' if section_values is None else 'present'
@@ -126,13 +126,13 @@ def build(source,output,core_manifest,core_artifact):
    if not isinstance(section,dict):raise ValueError('section object '+path)
    section_ptr=f'/{array_key}/{section_ordinal}';section_raw=canonical(section)
    children.append((ident('child',cid,section_ptr),cid,'section_like',section_ptr,section_ordinal,section_raw,hash_bytes(section_raw.encode())))
-   node_key=old[3] if old else 'items' if version=='7.2' else 'DCBDMJAPBOK';nodes=section.get(node_key)
+   node_key=old[3] if old else 'items' if version in ('7.2','7.3') else 'DCBDMJAPBOK';nodes=section.get(node_key)
    if nodes is None and not old:continue
    if not isinstance(nodes,list):raise ValueError('node array shape '+path+section_ptr)
    for node_ordinal,node in enumerate(nodes):
     pointer=f'{section_ptr}/{node_key}/{node_ordinal}';node_raw=canonical(node)
     children.append((ident('child',cid,pointer),cid,'node_like',pointer,node_ordinal,node_raw,hash_bytes(node_raw.encode())))
-  source_id_pointer='/'+(old[0] if old else 'mainQuestId' if version=='7.2' else 'MFANMBMKKLC')
+  source_id_pointer='/'+(old[0] if old else 'mainQuestId' if version in ('7.2','7.3') else 'MFANMBMKKLC')
   for kind,matches,complete in (('mainquest_equality',main_by_id[native],0),('questcodex_reverse_equality',quest_codex_targets[native],1)):
    nid=ident('navigation',cid,kind)
    status='mapping_unresolved' if not complete else 'missing' if not matches else 'resolved_unique' if len(matches)==1 else 'resolved_candidate_set'

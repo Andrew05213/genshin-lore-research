@@ -37,7 +37,7 @@ def _dependencies(metadata_root=None, source_version="7.1"):
     event, derived, npc, talk = [json.loads(path.read_text()) for path in dependency_manifests(metadata_root,source_version)]
     quest = derived['components']['quest_narrative_archive'] if 'components' in derived else derived['quest_narrative_archive']
     n = npc['families']['npc']
-    if source_version == '7.2':
+    if source_version != '7.1':
         from .source_versions import PINS
         snapshot = f'anime-game-data:{source_version}:{PINS[source_version][0]}'
         if any(value != snapshot for value in (event.get('source_snapshot'), quest.get('source_snapshot'), n['release'].get('snapshot'), talk.get('source_snapshot'))):

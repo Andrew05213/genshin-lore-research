@@ -49,8 +49,9 @@ def verify(source, artifact, report, *, scope_path=None):
     from .source_versions import source_pin
     SNAPSHOT = scope["snapshot"]
     game_version, COMMIT, TREE = source_pin(SNAPSHOT)
-    specs = {family:(value[0],scope["families"][family]["physical_rows"],value[2],value[3])
+    specs = {family:(value[0],scope["families"][family]["physical_rows"],('LAJGDDBHHPP' if game_version == '7.3' and family == 'reminder' else value[2]),value[3])
              for family,value in SPECS.items()}
+    next_field = 'NPKOHNMICFD' if game_version == '7.3' else 'nextReminderId'
     check_source(source, scope)
     no_sidecars(artifact)
     if {"size_bytes": artifact.stat().st_size, "sha256": sha(artifact)} != report["artifact"]:
@@ -108,7 +109,7 @@ def verify(source, artifact, report, *, scope_path=None):
             expected_row = (n, expected_ref, path, f"/{n}", str(row[key_field]), raw_json, hashlib.sha256(raw_json.encode()).hexdigest())
             if c.execute("SELECT * FROM physical_row WHERE ordinal=?", (n,)).fetchone() != expected_row:
                 raise ValueError(f"physical source row {n}")
-            selected = fields if family != "reminder" else {field: "uninterpreted_numeric_candidate_observation" for field, value in row.items() if type(value) is int and field not in ("id", "nextReminderId")}
+            selected = fields if family != "reminder" else {field: "uninterpreted_numeric_candidate_observation" for field, value in row.items() if type(value) is int and field not in (key_field, next_field)}
             expected_owners = sorted((n, f, str(row[f]), role) for f, role in selected.items())
             if c.execute("SELECT * FROM text_owner WHERE row_ordinal=? ORDER BY field", (n,)).fetchall() != expected_owners:
                 raise ValueError(f"text owner denominator {n}")
@@ -152,14 +153,14 @@ def verify(source, artifact, report, *, scope_path=None):
                         outcome = state(matches)
                 expect("talkRole", 0, role, "npc", outcome, matches)
             elif family == "reminder":
-                value = row.get("nextReminderId")
-                if "nextReminderId" not in row:
-                    expect("nextReminderId", 0, None, family, "terminal_omitted", [])
+                value = row.get(next_field)
+                if next_field not in row:
+                    expect(next_field, 0, None, family, "terminal_omitted", [])
                 elif value == 0:
-                    expect("nextReminderId", 0, value, family, "terminal_zero", [])
+                    expect(next_field, 0, value, family, "terminal_zero", [])
                 else:
                     matches = lookup[str(value)]
-                    expect("nextReminderId", 0, value, family, state(matches), matches)
+                    expect(next_field, 0, value, family, state(matches), matches)
             if sorted(c.execute("SELECT * FROM locator WHERE row_ordinal=?", (n,)).fetchall()) != sorted(locators):
                 raise ValueError(f"locator states {n}")
             if sorted(c.execute("SELECT * FROM physical_candidate WHERE row_ordinal=?", (n,)).fetchall()) != sorted(candidates):

@@ -1,0 +1,542 @@
+{
+  "contract": "event-native-text-wave-7.3-exact-scope-v1",
+  "family_contract_version": "event-narrative-evidence-v3",
+  "files": [
+    {
+      "blob": "1641b5b37093b92b16960bd73aa83f729366f867",
+      "path": "ExcelBinOutput/ActivityArchonBannerExcelConfigData.json",
+      "sha256": "431e3280c542b23198b516ffbc694687f0ae380d20a4a4a4a48887f12c1d675c",
+      "size_bytes": 13547
+    },
+    {
+      "blob": "7e0cebf27dfb90874a5f3744cac086f5246517a8",
+      "path": "ExcelBinOutput/AkaFesReasoningLevelExcelConfigData.json",
+      "sha256": "541ef51dd02d79ddea48936f9da755a8d51468277f30f25c1d951cc090abcba6",
+      "size_bytes": 1123
+    },
+    {
+      "blob": "f67b8fabf939e90570099a53021f293bb4ef33f9",
+      "path": "ExcelBinOutput/AkaFesReasoningQuestionExcelConfigData.json",
+      "sha256": "9ed79d50866f8a6714116900b074c13045bfff0226da38180607670b6602ceb4",
+      "size_bytes": 10506
+    },
+    {
+      "blob": "74dc218637f1457b7b8c97228ace71e136c02f25",
+      "path": "ExcelBinOutput/AkaFesReasoningWordExcelConfigData.json",
+      "sha256": "b430cfb8758fce7eaa7457ec1861c1202528b1c2ea8cf9de379f407626061e66",
+      "size_bytes": 1751
+    },
+    {
+      "blob": "313d6e20e60d258cd0424c4a5b168b7eb274c238",
+      "path": "ExcelBinOutput/BubbleTalkDataExcelConfigData.json",
+      "sha256": "25e06f19cfc9a816d49534d56b624d543d8f88cfd087a31bd78f486ad8e4627e",
+      "size_bytes": 244793
+    },
+    {
+      "blob": "00b0d322ce329f41e94b94ea4a4298f256c01f7b",
+      "path": "ExcelBinOutput/CoopActivityExcelConfigData.json",
+      "sha256": "e9b14635e774ddaefbad64c7750b27f78eb32b4c6228ffbfaf07242812766106",
+      "size_bytes": 2371
+    },
+    {
+      "blob": "c766ae34b13525cfdfb0e3b2c6a39d2b748a346c",
+      "path": "ExcelBinOutput/CoopChapterExcelConfigData.json",
+      "sha256": "a19f53afa64b5994a8b5987a540ef88b2ced23df50d3257e0eeef03d6ea4800e",
+      "size_bytes": 15166
+    },
+    {
+      "blob": "7a2d2add02d0c826e7f59793a548208d121c21d8",
+      "path": "ExcelBinOutput/IrodoriPoetryExcelConfigData.json",
+      "sha256": "10fe93879846d79240f8718a616371a3548ec34c4ffef8d6741eea08c0b9d78b",
+      "size_bytes": 3574
+    },
+    {
+      "blob": "fce5fd622a439542c93999ce67ad7b95dc9c7b89",
+      "path": "ExcelBinOutput/IrodoriPoetryLineExcelConfigData.json",
+      "sha256": "dd6d80aa69132846b4817cce0e1a04953429dd1869d97bbc77f239413ae1af85",
+      "size_bytes": 1582
+    },
+    {
+      "blob": "6e2b31141cb989acee75f1fd2479c817f51f1cc4",
+      "path": "ExcelBinOutput/NewActivityMainQuestDataExcelConfigData.json",
+      "sha256": "5fcaa470c361fbd3fb4396d82383a60df64f7b88d6c03904a3cc242a37f8d553",
+      "size_bytes": 31860
+    },
+    {
+      "blob": "90cce189fb7aea73ca300b701988c7b410c2d408",
+      "path": "ExcelBinOutput/PersonalLineActivityExcelConfigData.json",
+      "sha256": "f8d5dcd24acce43e623c62f978c4984b9e3d6f77ff290354a362c3c4274c60ca",
+      "size_bytes": 9054
+    },
+    {
+      "blob": "f347bce4e190ec8143b108fadf9a442b7ad96b84",
+      "path": "ExcelBinOutput/PersonalLineExcelConfigData.json",
+      "sha256": "41539d01ec83c53d80a70c9e43e349fe6b175900ce79edc20eca41949db9c67c",
+      "size_bytes": 18533
+    },
+    {
+      "blob": "a02ee79459388a31126ed1461133474b99631a47",
+      "path": "ExcelBinOutput/PersonalLineGuideExcelConfigData.json",
+      "sha256": "b8e9e4202b2301124de2bd3e1d9ef5579bcf1cd131bc87e050888c677adfce6c",
+      "size_bytes": 265
+    },
+    {
+      "blob": "f6fb7c6574f46d3156fa2da8fe69b857260101d4",
+      "path": "ExcelBinOutput/QuestCatalogExcelConfigData.json",
+      "sha256": "6a4cbf24f65061d5b6e642ec77ebe9c1ab0e58b54e2ea4a5cc4bdc15c0347122",
+      "size_bytes": 5024
+    },
+    {
+      "blob": "784c6e21abedc0138a20ad93cc33db98634f41a5",
+      "path": "ExcelBinOutput/QuestCatalogGuideExcelConfigData.json",
+      "sha256": "d81de286367d89ea637a1c61317ea4bc1afd349ee49c50f7f3ce0e639d20e5f3",
+      "size_bytes": 5958
+    },
+    {
+      "blob": "720000450f8eb4997ace90409b16d3b6052d20d4",
+      "path": "ExcelBinOutput/SubQuestCatalogExcelConfigData.json",
+      "sha256": "ffde08785d8c9dc57e541c978900d699e16b6e0a9ce0f4ef7801c8cff3abd39f",
+      "size_bytes": 31926
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "historical_scope": "manifests/event-narrative/native-text-archive-wave-scope.json",
+  "historical_scope_sha256": "ed2b34a6732d635b2f946641f09b40e3b35e91d4bfe7caa3838f49e98da82bc5",
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "path_delta": {
+    "inherited_paths": [
+      "ExcelBinOutput/ActivityArchonBannerExcelConfigData.json",
+      "ExcelBinOutput/AkaFesReasoningLevelExcelConfigData.json",
+      "ExcelBinOutput/AkaFesReasoningQuestionExcelConfigData.json",
+      "ExcelBinOutput/AkaFesReasoningWordExcelConfigData.json",
+      "ExcelBinOutput/BubbleTalkDataExcelConfigData.json",
+      "ExcelBinOutput/CoopActivityExcelConfigData.json",
+      "ExcelBinOutput/CoopChapterExcelConfigData.json",
+      "ExcelBinOutput/IrodoriPoetryExcelConfigData.json",
+      "ExcelBinOutput/IrodoriPoetryLineExcelConfigData.json",
+      "ExcelBinOutput/NewActivityMainQuestDataExcelConfigData.json",
+      "ExcelBinOutput/PersonalLineActivityExcelConfigData.json",
+      "ExcelBinOutput/PersonalLineExcelConfigData.json",
+      "ExcelBinOutput/PersonalLineGuideExcelConfigData.json",
+      "ExcelBinOutput/QuestCatalogExcelConfigData.json",
+      "ExcelBinOutput/QuestCatalogGuideExcelConfigData.json",
+      "ExcelBinOutput/SubQuestCatalogExcelConfigData.json",
+      "TextMap/TextMapCHS.json",
+      "TextMap/TextMapEN.json",
+      "TextMap/TextMapJP.json",
+      "TextMap/TextMap_MediumCHS.json",
+      "TextMap/TextMap_MediumEN.json",
+      "TextMap/TextMap_MediumJP.json"
+    ],
+    "modified_paths": [
+      "ExcelBinOutput/ActivityArchonBannerExcelConfigData.json",
+      "ExcelBinOutput/AkaFesReasoningLevelExcelConfigData.json",
+      "ExcelBinOutput/AkaFesReasoningQuestionExcelConfigData.json",
+      "ExcelBinOutput/AkaFesReasoningWordExcelConfigData.json",
+      "ExcelBinOutput/BubbleTalkDataExcelConfigData.json",
+      "ExcelBinOutput/CoopActivityExcelConfigData.json",
+      "ExcelBinOutput/CoopChapterExcelConfigData.json",
+      "ExcelBinOutput/NewActivityMainQuestDataExcelConfigData.json",
+      "ExcelBinOutput/PersonalLineActivityExcelConfigData.json",
+      "ExcelBinOutput/PersonalLineExcelConfigData.json",
+      "ExcelBinOutput/PersonalLineGuideExcelConfigData.json",
+      "ExcelBinOutput/QuestCatalogExcelConfigData.json",
+      "ExcelBinOutput/QuestCatalogGuideExcelConfigData.json",
+      "ExcelBinOutput/SubQuestCatalogExcelConfigData.json",
+      "TextMap/TextMapCHS.json",
+      "TextMap/TextMapEN.json",
+      "TextMap/TextMapJP.json",
+      "TextMap/TextMap_MediumCHS.json",
+      "TextMap/TextMap_MediumEN.json",
+      "TextMap/TextMap_MediumJP.json"
+    ],
+    "newly_selected_paths": [],
+    "no_longer_selected_paths": [],
+    "unchanged_paths": [
+      "ExcelBinOutput/IrodoriPoetryExcelConfigData.json",
+      "ExcelBinOutput/IrodoriPoetryLineExcelConfigData.json"
+    ]
+  },
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {},
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "product_accepted": false,
+  "row_denominator": {
+    "activity_archon_banner": 25,
+    "aka_fes_reasoning_level": 3,
+    "aka_fes_reasoning_question": 55,
+    "aka_fes_reasoning_word": 16,
+    "bubble_talk_message": 1828,
+    "coop_activity": 12,
+    "coop_chapter": 19,
+    "irodori_poetry": 3,
+    "irodori_poetry_line": 23,
+    "new_activity_main_quest": 101,
+    "personal_line": 49,
+    "personal_line_activity": 46,
+    "personal_line_guide": 1,
+    "quest_catalog": 13,
+    "quest_catalog_guide": 71,
+    "subquest_catalog": 116
+  },
+  "selection_rule": "all physical rows in each of the 16 historically declared Excel arrays; no native-ID filter",
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "sources": [
+    {
+      "boundary": "bubble_talk_archive",
+      "internal_relations": [],
+      "kind": "bubble_talk_message",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/BubbleTalkDataExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "contentTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "quest_catalog_archive",
+      "internal_relations": [
+        {
+          "field": "guideId",
+          "relation_kind": "source_authored_catalog_guide_reference",
+          "shape": "array_scalar",
+          "target_kind": "quest_catalog_guide"
+        },
+        {
+          "field": "subIdList",
+          "relation_kind": "source_authored_catalog_subentry_reference",
+          "shape": "array_scalar",
+          "target_kind": "subquest_catalog"
+        }
+      ],
+      "kind": "quest_catalog",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/QuestCatalogExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "quest_catalog_archive",
+      "internal_relations": [],
+      "kind": "quest_catalog_guide",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/QuestCatalogGuideExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "quest_catalog_archive",
+      "internal_relations": [],
+      "kind": "subquest_catalog",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/SubQuestCatalogExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "activity_main_quest_archive",
+      "internal_relations": [],
+      "kind": "new_activity_main_quest",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/NewActivityMainQuestDataExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "chapterTitleTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "questTitleTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "questDescTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "personal_line_archive",
+      "internal_relations": [],
+      "kind": "personal_line",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/PersonalLineExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "descTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "personal_line_archive",
+      "internal_relations": [],
+      "kind": "personal_line_activity",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/PersonalLineActivityExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "personal_line_archive",
+      "internal_relations": [],
+      "kind": "personal_line_guide",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/PersonalLineGuideExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": []
+    },
+    {
+      "boundary": "coop_archive",
+      "internal_relations": [],
+      "kind": "coop_activity",
+      "native_id_field": "activityId",
+      "path": "ExcelBinOutput/CoopActivityExcelConfigData.json",
+      "relation_lookup_field": "activityId",
+      "text_owners": [
+        {
+          "field": "activityNameTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "activityDesTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "coop_archive",
+      "internal_relations": [],
+      "kind": "coop_chapter",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/CoopChapterExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "chapterNameTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "coopPageTitleTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "archon_banner_archive",
+      "internal_relations": [],
+      "kind": "activity_archon_banner",
+      "native_id_field": "activityId",
+      "path": "ExcelBinOutput/ActivityArchonBannerExcelConfigData.json",
+      "relation_lookup_field": "activityId",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "descTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "aka_fes_reasoning_archive",
+      "internal_relations": [],
+      "kind": "aka_fes_reasoning_level",
+      "native_id_field": "levelId",
+      "path": "ExcelBinOutput/AkaFesReasoningLevelExcelConfigData.json",
+      "relation_lookup_field": "levelId",
+      "text_owners": [
+        {
+          "field": "levelNameTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "questDescTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "finishDescTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "unfinishDescTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "aka_fes_reasoning_archive",
+      "internal_relations": [],
+      "kind": "aka_fes_reasoning_question",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/AkaFesReasoningQuestionExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "tipTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "aka_fes_reasoning_archive",
+      "internal_relations": [],
+      "kind": "aka_fes_reasoning_word",
+      "native_id_field": "wordId",
+      "path": "ExcelBinOutput/AkaFesReasoningWordExcelConfigData.json",
+      "relation_lookup_field": "wordId",
+      "text_owners": [
+        {
+          "field": "keywordTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "irodori_poetry_archive",
+      "internal_relations": [],
+      "kind": "irodori_poetry",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/IrodoriPoetryExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "cameraHintTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "themeTitleTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "themeDescTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "poetryTitleTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "boundary": "irodori_poetry_archive",
+      "internal_relations": [],
+      "kind": "irodori_poetry_line",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/IrodoriPoetryLineExcelConfigData.json",
+      "relation_lookup_field": "id",
+      "text_owners": [
+        {
+          "field": "contentTextMapHash",
+          "role_status": "resolved",
+          "shape": "scalar"
+        }
+      ]
+    }
+  ]
+}

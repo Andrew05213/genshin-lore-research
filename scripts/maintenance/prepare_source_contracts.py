@@ -69,7 +69,7 @@ def prepare(source, version, output):
             for key in sorted(expected)}
     result['textmap_sources'] = {path:seal(path) for path in template['textmap_sources']}
     output.parent.mkdir(parents=True,exist_ok=True)
-    with output.open('x') as stream:
+    with output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result,stream,ensure_ascii=False,sort_keys=True,indent=2);stream.write('\n')
     return {'status':'SOURCE_CONTRACT_GENERATED_NOT_QUALIFIED','version':version,
             'families':len(result['families']),'snapshot':result['source_snapshot']}
@@ -92,7 +92,7 @@ def prepare_special(source, version, output):
     result.update(contract=f'special-core-{version}-provider-input-v1',source_commit=commit,
         source_tree=tree,source_snapshot=f'anime-game-data:{version}:{commit}',
         status='source_contract_generated_not_qualified',
-        inherited_rule_contract={'path':str(template_path.relative_to(ROOT)),
+        inherited_rule_contract={'path':template_path.relative_to(ROOT).as_posix(),
             'sha256':hashlib.sha256(template_path.read_bytes()).hexdigest()})
     rows = {}
     for path,entry in result['source_files'].items():
@@ -129,7 +129,7 @@ def prepare_special(source, version, output):
             ('field','condition','target_source_file','target_locator_field','evidence_basis')}
             for rel in rule['relations']]
     output.parent.mkdir(parents=True,exist_ok=True)
-    with output.open('x') as stream:
+    with output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result,stream,ensure_ascii=False,sort_keys=True,indent=2);stream.write('\n')
     return {'status':'SOURCE_CONTRACT_GENERATED_NOT_QUALIFIED','version':version,'contracts':len(result['contracts'])}
 
@@ -156,7 +156,7 @@ def prepare_character(source, version, output):
         primary[path] = rows
     result['primary_rows'] = {path:len(rows) for path,rows in primary.items()}
     result['primary_row_total'] = sum(result['primary_rows'].values())
-    if version == '7.2':
+    if version in ('7.2', '7.3'):
         result['consumed_integer_fields']['AvatarRenameExcelConfigData.json'] = ['relatedAvatarID']
         result['rename_locator_policy'] = 'renameID is absent; relatedAvatarID retained under its own source-authored role, not renamed or unique'
     lut = json.loads((source/LUT_PATH).read_bytes())
@@ -183,7 +183,10 @@ def prepare_character(source, version, output):
     paths = sorted(set(primary) | {LUT_PATH} | set(item_paths) |
         {f'TextMap/TextMap{tier}{locale}.json' for tier in ('','_Medium') for locale in ('CHS','EN','JP')})
     old_blobs = {}
-    for line in subprocess.check_output(['git','-C',str(source),'ls-tree','-r',PINS['7.1'][0]],text=True).splitlines():
+    previous = '7.2' if version == '7.3' else '7.1'
+    if version == '7.3':
+        result['physical_delta_base_commit'] = PINS[previous][0]
+    for line in subprocess.check_output(['git','-C',str(source),'ls-tree','-r',PINS[previous][0]],text=True).splitlines():
         meta,path=line.split('\t');old_blobs[path]=meta.split()[2]
     result['files']=[]
     deltas=Counter()
@@ -195,7 +198,7 @@ def prepare_character(source, version, output):
         deltas[delta]+=1
     result['physical_delta_counts']=dict(deltas)
     output.parent.mkdir(parents=True,exist_ok=True)
-    with output.open('x') as stream:
+    with output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result,stream,ensure_ascii=False,sort_keys=True,indent=2);stream.write('\n')
     return {'status':'SOURCE_CONTRACT_GENERATED_NOT_QUALIFIED','version':version,
             'primary_rows':result['primary_row_total'],'voice_lut_records':len(records),'audio_variants':audio}
@@ -209,6 +212,8 @@ def prepare_narrative(source, version, output):
     dirty = subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=all'],text=True)
     if pin != [commit,tree] or dirty.strip():raise ValueError('clean exact source required')
     result = json.loads((ROOT/'manifests/narrative-7.1/physical-scope.json').read_text())
+    if version == '7.3':
+        result['families']['reminder']['local_key'] = 'LAJGDDBHHPP'
     result.update(contract=f'npc-dialog-reminder-{version}-physical-scope-v1',
                   snapshot=f'anime-game-data:{version}:{commit}',source_tree=tree)
     for family,spec in result['families'].items():
@@ -225,7 +230,7 @@ def prepare_narrative(source, version, output):
         seal=pinned_file_seal(source,commit,entry['path'])
         entry.update(size_bytes=seal['size_bytes'],sha256=seal['sha256'],git_blob=seal['blob'])
     output.parent.mkdir(parents=True,exist_ok=True)
-    with output.open('x') as stream:
+    with output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result,stream,ensure_ascii=False,sort_keys=True,indent=2);stream.write('\n')
     return {'status':'SOURCE_CONTRACT_GENERATED_NOT_QUALIFIED','version':version,
             'rows':{f:s['physical_rows'] for f,s in result['families'].items()}}
@@ -272,13 +277,13 @@ def prepare_quest(source, version, output):
                 'path':main,'size_bytes':main_seal['size_bytes'],'sha256':main_seal['sha256'],
                 'physical_rows':len(json.loads((source/main).read_bytes()))},
             'textmap_shards':shards,'root_signature_manifest':{
-                'path':str(signature_path.relative_to(ROOT)),
+                'path':signature_path.relative_to(ROOT).as_posix(),
                 'sha256':hashlib.sha256(raw).hexdigest(),
                 **{kind+'_distinct_signatures':len(signature[kind]['signature_digests']) for kind in ('quest','talk')}},
             'decoder_contract':{'version':f'quest-talk-{version}-physical-v1',
                 'source_authored_fields':['id','subQuests','talks','initDialog','dialogList','talkId','nextDialogs','talkContentTextMapHash'],
                 'identity_policy':'physical coordinates only; unresolved registered shapes remain partial'}}
-    with output.open('x') as stream:
+    with output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result,stream,ensure_ascii=False,sort_keys=True,indent=2);stream.write('\n')
     return {'status':'SOURCE_CONTRACT_GENERATED_NOT_QUALIFIED','version':version,
             'files':{kind:physical[kind]['file_count'] for kind in physical}}
@@ -317,11 +322,11 @@ def prepare_text_scope(source, version, output, kind):
         result['readable']={'file_count':len(paths),'path_blob_set_sha256':hashlib.sha256(
             (json.dumps(sorted(paths.items()),ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()).hexdigest()}
         result.pop('locator_fields_7_1',None);result.pop('old_chs_locator_fields_absent',None)
-        result['locator_fields']=['BFDDHOKGBOH','OKIHBKFCDND','enPath','jpPath'] if version=='7.2' else ['MBOPLLJEHCJ','FCNGPFLCLFA','enPath','jpPath']
+        result['locator_fields']={'7.1':['MBOPLLJEHCJ','FCNGPFLCLFA','enPath','jpPath'], '7.2':['BFDDHOKGBOH','OKIHBKFCDND','enPath','jpPath'], '7.3':['GALHMLJLDIN','PHOLGGFMEGI','enPath','jpPath']}[version]
         result['r0_dependency']={'ingest_run_id':None,'sha256':None,'size_bytes':None,'status':'unbound_until_fresh_r0_qualification'}
         result['opaque_document_array_policy']=(
             'PLOJOMIPJGH and questIDList are physical Localization candidates only; exported Readable paths may be delivered as candidates, never confirmed title/file ownership'
-            if version == '7.2' else 'contentLocalizedId is an equality observation; its namespace remains unresolved')
+            if version == '7.2' else ('BFJIJPBGAHO and questIDList are physical Localization candidates only; exported Readable paths may be delivered as candidates, never confirmed title/file ownership' if version == '7.3' else 'contentLocalizedId is an equality observation; its namespace remains unresolved'))
     elif kind=='gcg':
         result['primary_rows']=[len(physical['ExcelBinOutput/'+name+'ExcelConfigData.json']) for name in ('GCGDeckCard','GCGCardFace')]
         result['corpus_complete']='two declared primary files and six pinned TextMaps only'
@@ -346,7 +351,7 @@ def prepare_text_scope(source, version, output, kind):
             'unique_full_raw_value_correspondence':True,'semantic_role_inferred':False,
             'logical_identity_created':False,'limitation':'physical locator alignment is not cross-snapshot logical identity or a title/body role'}
     output.parent.mkdir(parents=True,exist_ok=True)
-    with output.open('x') as stream:
+    with output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result,stream,ensure_ascii=False,sort_keys=True,indent=2);stream.write('\n')
     return {'status':'SOURCE_CONTRACT_GENERATED_NOT_QUALIFIED','version':version,'scope':kind}
 
@@ -358,6 +363,9 @@ def prepare_subtitle(source, version, output):
     commit, tree = PINS[version]
     if subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD','HEAD^{tree}'],text=True).splitlines()!=[commit,tree]:
         raise ValueError('Subtitle exact source required')
+    dirty = subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=all'],text=True)
+    if dirty.strip():
+        raise ValueError('clean exact source required')
     result=json.loads((ROOT/'manifests/direct-text-7.1/subtitle-scope.json').read_text())
     result.update(snapshot_id=f'anime-game-data:{version}:{commit}', source_commit=commit, source_tree=tree,
                   completeness=f'all pinned {version} Subtitle physical files; not full product')
@@ -368,7 +376,7 @@ def prepare_subtitle(source, version, output):
         entry.update(blob=item['blob'],size_bytes=item['size_bytes'],sha256=item['sha256'])
     result['r0_dependency'].update(run=None,artifact_size_bytes=None,artifact_sha256=None)
     output.parent.mkdir(parents=True,exist_ok=True)
-    with output.open('x') as stream:
+    with output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result,stream,ensure_ascii=False,sort_keys=True,indent=2);stream.write('\n')
     return {'status':'SOURCE_CONTRACT_GENERATED_NOT_QUALIFIED','version':version,'files':result['file_denominator']}
 

@@ -1,0 +1,5855 @@
+{
+  "contract": "native26-7.3-physical-projection-scope-v1",
+  "event16_artifact": null,
+  "event16_contract": "event16-18-7.3-physical-selection-v1",
+  "event16_manifest_sha256": null,
+  "event16_parser": null,
+  "event16_reuse_targets": [],
+  "event16_run": null,
+  "files": [
+    {
+      "blob": "0490dd691ca62c6f150c16119d0b37173a735359",
+      "path": "ExcelBinOutput/ActivityBubbleDramaPhotoQuestTargetExcelConfigData.json",
+      "sha256": "117e9f4ddf462847659a6094f2d0fad048805425076da04de4336850f866401c",
+      "size_bytes": 510
+    },
+    {
+      "blob": "c5722e9f0fec5194b38afffb30e343ef51daeb96",
+      "path": "ExcelBinOutput/ActivityLanternRiteV6LanternNPCExcelConfigData.json",
+      "sha256": "6c261aeb6dcc3dc71373945bf62c28dd3581d3ebd2d6c80aee3f805400c9334b",
+      "size_bytes": 2726
+    },
+    {
+      "blob": "c9a60faf6ddb22b013c71c63bd25471b619ce398",
+      "path": "ExcelBinOutput/ActivityLanternRiteV6PhotoNPCExcelConfigData.json",
+      "sha256": "e0fcf784cda4aec509af3ded2d1e00b9109f6fdd30e35ac7f91bc71f39c0fc20",
+      "size_bytes": 2236
+    },
+    {
+      "blob": "7bd76f490ac33a9943db2126a3a693d6c79b374a",
+      "path": "ExcelBinOutput/ActivityNatlanRaceAlbumExcelConfigData.json",
+      "sha256": "1a8f8d48952a7fe90a186617d7301c00aaa040187f63b90c7a0231ea7109c627",
+      "size_bytes": 353
+    },
+    {
+      "blob": "33b306c8faf2f81eec4474d11a196beb2e0bb249",
+      "path": "ExcelBinOutput/ActivityRockBoardExploreQuestExcelConfigData.json",
+      "sha256": "8840d6dd2bff72617513740a409ad27c2ee3896e33ddb243560dc19687cd42af",
+      "size_bytes": 193
+    },
+    {
+      "blob": "fb202065251bc6a008c968be49f59de43773c5d9",
+      "path": "ExcelBinOutput/ActivitySnowRaceHideTutorialExcelConfigData.json",
+      "sha256": "c56ec2c93f67d466bf95afc2f0d142aa4f71fd487e3ef946b547d99d38c0435d",
+      "size_bytes": 1338
+    },
+    {
+      "blob": "45b613510b9a834fc77b658342a75b1828c61b87",
+      "path": "ExcelBinOutput/ActivityVideoSheetExcelConfigData.json",
+      "sha256": "9c25b3cc3f9b1b141b41c1b3e5a3e4a429d2c47222f6b9629b59d8232289a5aa",
+      "size_bytes": 1039
+    },
+    {
+      "blob": "832be47445aca53306606404463d3c9430e6e9ea",
+      "path": "ExcelBinOutput/ActivityVintageQuestDataExcelConfigData.json",
+      "sha256": "39621224d6bc1b9ce5624e2d6b7aee37b93d89a5568bbb4133055d99f0b1705e",
+      "size_bytes": 610
+    },
+    {
+      "blob": "706f41a34549c91af7c75a4619b54b05f5c4d1a2",
+      "path": "ExcelBinOutput/AnimalDescribeExcelConfigData.json",
+      "sha256": "9cdeb6f359f0d7f7fec9786d61a7c2923e22afd98a537d755b7bc750a4163699",
+      "size_bytes": 49052
+    },
+    {
+      "blob": "7a53c6fadc37d1e06370d92978caf96a4f2bcf6e",
+      "path": "ExcelBinOutput/AvatarSkillExcelConfigData.json",
+      "sha256": "26f6e5eca715e074cdbac89e04a8173bdb78397ec97eb04e00f2b8568d520648",
+      "size_bytes": 549595
+    },
+    {
+      "blob": "8aa203fb4eba14d584fdf91859eeccfd5cb6f2a0",
+      "path": "ExcelBinOutput/AvatarTalentExcelConfigData.json",
+      "sha256": "2052a82c3fad5b5caad07bde5fd26ec7212c6ddcc435ce8cc33bd103ba2e0fa6",
+      "size_bytes": 366108
+    },
+    {
+      "blob": "df17eb13d2d4dc5eab8fe457f3eae1a268cf28ba",
+      "path": "ExcelBinOutput/AvatarVideoSheetExcelConfigData.json",
+      "sha256": "99b9e55477fb66a5809625d98d878964e3123decc6927f8a999937f666c86843",
+      "size_bytes": 23126
+    },
+    {
+      "blob": "bd775b474e2cdb3ea27490c88d6f6bd266680e92",
+      "path": "ExcelBinOutput/AvatarWeaponSkinExcelConfigData.json",
+      "sha256": "cdcf92d5e42e2eaab3d2380693f70249cda49f7fa0f9389d77c04af14e5d9e5f",
+      "size_bytes": 21100
+    },
+    {
+      "blob": "6b373cea0195cebf2ec6e36cebadae004dbacccd",
+      "path": "ExcelBinOutput/AvatarWeaponSkinGroupExcelConfigData.json",
+      "sha256": "86cba8c776975a679d426238dbc39d3456dcff22353314b30a553b7cef60083d",
+      "size_bytes": 721
+    },
+    {
+      "blob": "04256ccaaa95a55b167e34d677cc83ecafc724a6",
+      "path": "ExcelBinOutput/BattlePassStoryExcelConfigData.json",
+      "sha256": "8b3a78ec25b382c4a006a529a4cf608d8e53521ef7b2c3f79b362ee2cd2a0e82",
+      "size_bytes": 233
+    },
+    {
+      "blob": "94677abfa4e9e3b4740da02e11940aecb79061f0",
+      "path": "ExcelBinOutput/BeyondAvatarVoiceExcelConfigData.json",
+      "sha256": "c9855e459a70e655877edf22d6a199bc8f20a369db510e8335a7891c931db215",
+      "size_bytes": 749
+    },
+    {
+      "blob": "e74b5c171ea4ffdd6af04483290b657396b57d18",
+      "path": "ExcelBinOutput/BeyondCostumeDrawingExcelConfigData.json",
+      "sha256": "ebf6b05768d0fd2897a5362d026c90473fc36826479dde34cd8940faa316aee2",
+      "size_bytes": 102112
+    },
+    {
+      "blob": "4c65948747f50a1b76f712c8e845ee08bf976701",
+      "path": "ExcelBinOutput/BeyondCostumeExcelConfigData.json",
+      "sha256": "b84d5faf9dce08b2b9f33abeb4124a5d45067dfbf34f67906391a438e8847b23",
+      "size_bytes": 2034729
+    },
+    {
+      "blob": "645ca24720215d38ca2feaf75ad2dcf958f11041",
+      "path": "ExcelBinOutput/BeyondCostumePostExcelConfigData.json",
+      "sha256": "2473a4a2cc75da63b8fa2fcaf7cf3b51607999c3482f3ddb25b1bf8d736565c3",
+      "size_bytes": 5321
+    },
+    {
+      "blob": "8c649c3fa6ac61d65d7ce947d88446e9651b7e06",
+      "path": "ExcelBinOutput/BeyondCostumeSuitExcelConfigData.json",
+      "sha256": "608e44ad2186a8ab492694db4f8d4852daae008952fce535b853b4c2404c66f7",
+      "size_bytes": 284196
+    },
+    {
+      "blob": "c2fc13af3418d01c820afeb72cc1c2ed6c7e401f",
+      "path": "ExcelBinOutput/BeyondCostumeUIEntryExcelConfigData.json",
+      "sha256": "e4cd5ac5758aa56861ec17da2c0fd6eec144fc31614c3923b85dabcade19026f",
+      "size_bytes": 297
+    },
+    {
+      "blob": "b058bc77ea7a54d476f01bebe36a64d9f4514370",
+      "path": "ExcelBinOutput/BeyondCostumeUISlotEntryExcelConfigData.json",
+      "sha256": "d6dc8e3a9de0c6923ad630c694b02d371e6f18f8b1fd2b25b0bab00a4dd27b26",
+      "size_bytes": 6546
+    },
+    {
+      "blob": "9b38ba426f3a619ea0e71f01949557450532bd6d",
+      "path": "ExcelBinOutput/BeyondHandbookWatcherExcelConfigData.json",
+      "sha256": "b8a2a5d32570c74d204c766a209b7dc4820edc8a20c96fcb87b5d8e71b349d4c",
+      "size_bytes": 4781
+    },
+    {
+      "blob": "b749f2267f7455fb8edf149331e3c3df81753c84",
+      "path": "ExcelBinOutput/BeyondOfficialEntityExcelConfigData.json",
+      "sha256": "c171e890efb389fe7795609ce5322a4e3161220ee08e4e89cfa69b662d55622f",
+      "size_bytes": 827479
+    },
+    {
+      "blob": "4acd06912b4a740ae866f9c6bb2e86594210e9c5",
+      "path": "ExcelBinOutput/BlossomTalkExcelConfigData.json",
+      "sha256": "1d5b861a0f010b443f8bfcc463d75c499e0a8086f100ece1ab486a5b5e51aad5",
+      "size_bytes": 33935
+    },
+    {
+      "blob": "2bbbeb196e4d6df39b8a4b72afef5223690f8c87",
+      "path": "ExcelBinOutput/BounceConjuringChapterExcelConfigData.json",
+      "sha256": "b3b9c8cb6305c5a678ca0c4fdfddc237611737ac90142aea74acfe88973a9788",
+      "size_bytes": 1649
+    },
+    {
+      "blob": "a2825bbd6c4a3b2a9ade8f989a89e9c8cb8510ba",
+      "path": "ExcelBinOutput/BrickBreakerQuestExcelConfigData.json",
+      "sha256": "b3cb77b4dd0e29bd477f5834a2b5488755451962f15f4c111ff1e52a531f7f27",
+      "size_bytes": 1081
+    },
+    {
+      "blob": "f83a9e3ed72ee31a31800a34c82307f41413dd14",
+      "path": "ExcelBinOutput/BydMaterialExcelConfigData.json",
+      "sha256": "ba2de2c61d540553e210f052e1aa98c7aee5274339ea0e0b0d514769e85733cf",
+      "size_bytes": 1192927
+    },
+    {
+      "blob": "734235b457d6f4a702691beed8d6fd666a8d1f82",
+      "path": "ExcelBinOutput/ChannellerSlabChapterExcelConfigData.json",
+      "sha256": "6171efcf2fb42ffae3fd190e93ec3c78dc4c2a101d67e385b2d926c60c7269ea",
+      "size_bytes": 450
+    },
+    {
+      "blob": "119080d67871698c887b160a6b93049ce6ed5ac8",
+      "path": "ExcelBinOutput/ChapterChangeExcelConfigData.json",
+      "sha256": "990359bec6ff19c0039a13cd8763c256000dbb86ca55ab7b0d2189218832e8b3",
+      "size_bytes": 652
+    },
+    {
+      "blob": "88ea2679f4e7eb035cbdc182aa1c2ade49f511b0",
+      "path": "ExcelBinOutput/CoopCGExcelConfigData.json",
+      "sha256": "79d5be67db8c5a59bab8dd2393f996e68eeddd47691a871e7244360d77c22396",
+      "size_bytes": 104725
+    },
+    {
+      "blob": "06f04475c1ffeb9627e1f32697629e18afb6c921",
+      "path": "ExcelBinOutput/CoopPointExcelConfigData.json",
+      "sha256": "4dc278f61d4c373c104cc296361c1a29e5e44d0836bb0f24b1239202277c6fe6",
+      "size_bytes": 120761
+    },
+    {
+      "blob": "f3fdbf370914d11e6e109c310c5e0bb7c100d3e7",
+      "path": "ExcelBinOutput/CustomGalleryProgressExcelConfigData.json",
+      "sha256": "df6a5bf3607dc77c2db64c29af7f8305016c9fe7830b3514a4ff6ca3d3117127",
+      "size_bytes": 154154
+    },
+    {
+      "blob": "ddf30539a770c3f8ddd9c477b0213a0ef16c3292",
+      "path": "ExcelBinOutput/CustomGalleryTargetExcelConfigData.json",
+      "sha256": "f971018e483c011f66179b77e92c154a7bafbf35f8a6ca47d6b98d8c3897c4a8",
+      "size_bytes": 63096
+    },
+    {
+      "blob": "24a77841f2dbefcaa0882ba7675f7746c4e2a8f6",
+      "path": "ExcelBinOutput/DisplayItemExcelConfigData.json",
+      "sha256": "d6e71090991c777d4b011e286b991b7743fe3751c07428706b0894329e9eeeda",
+      "size_bytes": 85065
+    },
+    {
+      "blob": "a5e0152946ad87d4bfc3539e8dcc76c246056607",
+      "path": "ExcelBinOutput/DynamicBookDetailsExcelConfigData.json",
+      "sha256": "4d6f981fe29bd10fef202146cf5519bbf4eb3ded932cd655a60efabf050f849b",
+      "size_bytes": 1913
+    },
+    {
+      "blob": "c1795f34bbc4ba395272ca90688eee104f4938b1",
+      "path": "ExcelBinOutput/DynamicBookExcelConfigData.json",
+      "sha256": "20bfcb28ba481f284ab098d2af1dbd816101276feebbc8e3aeeb3fcaa814ea73",
+      "size_bytes": 243
+    },
+    {
+      "blob": "903b3b46bb07d564f3995dd9eb5d8dac1a5f54de",
+      "path": "ExcelBinOutput/FleurFairChapterExcelConfigData.json",
+      "sha256": "430ef7927424c323b5e7a8841bd355bdf389a2b4f6c7c13f1c55d748104ea5f6",
+      "size_bytes": 1053
+    },
+    {
+      "blob": "351eee4e668c068cad6fc9d227d071cde6eae957",
+      "path": "ExcelBinOutput/GCGCardExcelConfigData.json",
+      "sha256": "29f0a2d9eaef0c25eba4ac91d7327b9e6f1c58814c9f5cea9d0d6fd822899395",
+      "size_bytes": 1660016
+    },
+    {
+      "blob": "99b175d3c0ec0a9bbdf21176deef7c939517f910",
+      "path": "ExcelBinOutput/GCGCardFilterExcelConfigData.json",
+      "sha256": "ae2900a202c03b7b1e9488915c87b5d242bf00cdc43c56274466b5fd65b6156c",
+      "size_bytes": 2520
+    },
+    {
+      "blob": "06251bda55c9bd773b867f3c2f4b0be4777259de",
+      "path": "ExcelBinOutput/GCGGameExcelConfigData.json",
+      "sha256": "00d5445c90cc6428dc398b813900c72695b3c2aaeee41973e07b1b2347c7d31c",
+      "size_bytes": 246014
+    },
+    {
+      "blob": "6391222af6c4b622d054be8eb3223215d63f8868",
+      "path": "ExcelBinOutput/GCGTalkDetailExcelConfigData.json",
+      "sha256": "53cfde9b35afa7d5a00dd14969f6c4512ff11afacd776f70bc142cec84c6b0a3",
+      "size_bytes": 856796
+    },
+    {
+      "blob": "d48c01d6fb53e8097bc69a0242a97ac4161a1d35",
+      "path": "ExcelBinOutput/GCGTalkDetailIconExcelConfigData.json",
+      "sha256": "b408e87249c91e2fc52aace5724b4ec6f44b54be62a11b34d7a2e02cdb4fd3f0",
+      "size_bytes": 33350
+    },
+    {
+      "blob": "1ffa960c3ba91ad4b68361a3880c10cce4bed54f",
+      "path": "ExcelBinOutput/GCGTalkExcelConfigData.json",
+      "sha256": "5d70bed1179bd4083f143d4b3b2ccf65e16506dfd6c4340d03632dddfef33f4a",
+      "size_bytes": 134505
+    },
+    {
+      "blob": "7cab7ec58c1d8cfdee54c9e8d0bd853bc84bd437",
+      "path": "ExcelBinOutput/GCGWorldLevelExcelConfigData.json",
+      "sha256": "3dee041d4b47f130313be7f72e8b083a10c206e03643c0e94b6e2c333059bcd5",
+      "size_bytes": 19742
+    },
+    {
+      "blob": "7e0bdc81b5eb6d68956dc9650d56308abf798acb",
+      "path": "ExcelBinOutput/GadgetExcelConfigData.json",
+      "sha256": "55f03b60b8319d122297f4176a9f4295324e014fd20909c12843d76f343aca00",
+      "size_bytes": 10714455
+    },
+    {
+      "blob": "d307cb2571bfd7ca2d9211706bc53929aea6fe6f",
+      "path": "ExcelBinOutput/GalleryExcelConfigData.json",
+      "sha256": "a45584ef701f9a6f9e3c8320d88a804622c59c4c6244eaf669e143ed3db1dd2c",
+      "size_bytes": 961023
+    },
+    {
+      "blob": "df260f1cd0951eef2bc1219f592b928e4efb7e32",
+      "path": "ExcelBinOutput/HandbookMainQuestGuideExcelConfigData.json",
+      "sha256": "5a882c3128a54f9684623d158dd883e49491caf3c4e953d4c5c3247b4469a120",
+      "size_bytes": 7686
+    },
+    {
+      "blob": "8fe7b5d6d70f09649123899a7dac355ec07003f2",
+      "path": "ExcelBinOutput/HomeWorldAreaComfortExcelConfigData.json",
+      "sha256": "d6aaa72721a95880eb8e49c8ba373e5efb762fdf7edcbefd34b7536e4b272aae",
+      "size_bytes": 52262
+    },
+    {
+      "blob": "c983be45c6977e599c6c4917a4c6fceacb8ec21b",
+      "path": "ExcelBinOutput/HomeWorldNPCExcelConfigData.json",
+      "sha256": "65c438175422f96115d6c065ef59b54e12c489e6b99d782bfd177d82389f4d28",
+      "size_bytes": 27785
+    },
+    {
+      "blob": "14a5e4ad6c040dac241aec982010e2131f8c2b5c",
+      "path": "ExcelBinOutput/HuntingMonsterExcelConfigData.json",
+      "sha256": "2946ff042fcf2d2afe5cf01e808d015e6b3c977b0390273a6988e8f80a2cec45",
+      "size_bytes": 93983
+    },
+    {
+      "blob": "3fda8e630e06b47e2bfc3e857134f68db2772ca9",
+      "path": "ExcelBinOutput/IceCreatureBuffExcelConfigData.json",
+      "sha256": "39ebbf57e05fd9a1caab5db0d00a40b301aeb64a1d18b55aafbe5a9f4056fcd1",
+      "size_bytes": 467
+    },
+    {
+      "blob": "e2a212c866c6b3f6b0f70e93ce8b50851429e4ee",
+      "path": "ExcelBinOutput/IceCreatureCodexExcelConfigData.json",
+      "sha256": "fdb7b80335a29157b60cd8ee32899ae3b753c7effb6c24ac33081e2493e75e7f",
+      "size_bytes": 61
+    },
+    {
+      "blob": "8a06b4cca22a48f1814e9dfedba8e4db87136b7b",
+      "path": "ExcelBinOutput/IceCreatureExcelConfigData.json",
+      "sha256": "0f0691eed4c341d364ae0f9d58b4c1fa34d576bd342f46256dfbdc4b823154a8",
+      "size_bytes": 16965
+    },
+    {
+      "blob": "951e86a723d29e249a9f543f701644a14d13e6e8",
+      "path": "ExcelBinOutput/IceCreatureIconExcelConfigData.json",
+      "sha256": "1c564ebf161e49a4832abda11ef25234f788f9e158f64d524f1c1faa12d6c7ef",
+      "size_bytes": 5012
+    },
+    {
+      "blob": "9ba56c59b41beba69888e4917774a638caf11854",
+      "path": "ExcelBinOutput/IceCreatureSkinExcelConfigData.json",
+      "sha256": "419da5d66c9032ed09585975fb0f7ce7484fcadb403e3eafd61ce87f3eadc58f",
+      "size_bytes": 1949
+    },
+    {
+      "blob": "c9d31edd8197b20c99c451d1ecc8521a0cce9dfd",
+      "path": "ExcelBinOutput/IrodoriQuestExcelConfigData.json",
+      "sha256": "a35fdf65b7e4514f6d681f1eddacd6cd1649c6da30f149d9722815ee57da5e21",
+      "size_bytes": 2318
+    },
+    {
+      "blob": "f1e0833559ed0f71734d003f5fd52feb5b90bfe8",
+      "path": "ExcelBinOutput/LanV5GreetingCardNpcExcelConfigData.json",
+      "sha256": "f3d92a6187077852087d2327fa16dd0265f0d6f47e286e1ae28a7c48133488ae",
+      "size_bytes": 4820
+    },
+    {
+      "blob": "e35550c94d292aadf44f65bc02c17fcbedf7c684",
+      "path": "ExcelBinOutput/LunaRiteQuestExcelConfigData.json",
+      "sha256": "b13e2d1da346baba5a2cebf6ab8c4cc300c846f11ce7c3ad1e8890bfa9de99ca",
+      "size_bytes": 1369
+    },
+    {
+      "blob": "512f74b0dc94ab5bc28da605b4061f977cb0e7f0",
+      "path": "ExcelBinOutput/MaterialCodexExcelConfigData.json",
+      "sha256": "859fa4e6b5501467262c425c06a5a88581523766e06d77c8a02d6085f0ddcbf9",
+      "size_bytes": 446649
+    },
+    {
+      "blob": "12e947672d4930aea35220efddb4a91fd6570c33",
+      "path": "ExcelBinOutput/MonsterDescribeExcelConfigData.json",
+      "sha256": "bf0094f3f2d184ebb87ac986417212bd362166a75f3e4c58ca6fbd5fe5f0bd44",
+      "size_bytes": 95536
+    },
+    {
+      "blob": "7baac938a1da17d604c58f3c8ebb55f13c1b0f4a",
+      "path": "ExcelBinOutput/MonsterSpecialNameExcelConfigData.json",
+      "sha256": "b608f9108d49ce3039938ddb59305a8f5a7cdf8f3e8ed314de8ea124f1f12fae",
+      "size_bytes": 155220
+    },
+    {
+      "blob": "eacbf094889d12328b9492d8c4cc13af523386b3",
+      "path": "ExcelBinOutput/MonsterTitleExcelConfigData.json",
+      "sha256": "8f36c1d937b2ff056b0c6160ec9a81d95b8deb90ab159aac989673658b1803c3",
+      "size_bytes": 68031
+    },
+    {
+      "blob": "2d47d6b7f70f22d9c3516153ed152dfaa8571a10",
+      "path": "ExcelBinOutput/MusicInfoConfigData.json",
+      "sha256": "f676abb4c0bdfa3d5ba3f671c78874c887f9721cb8903d9c81149e7b769870ff",
+      "size_bytes": 8759
+    },
+    {
+      "blob": "10fef6221e1ef19241a3aa2056d347587a4f5408",
+      "path": "ExcelBinOutput/NatlanTribalQuestActivityExcelConfigData.json",
+      "sha256": "6fe100cbd4946411f067af3c9da7df4a4d273c6ffcd67900dd80489b26403335",
+      "size_bytes": 1034
+    },
+    {
+      "blob": "e6fb76442afc51153c3398f0eef2f6a1405b5c7f",
+      "path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "sha256": "97eaf71f8a7d8249874b4e7558237b53ed57b00b3e1481d885187884443089b3",
+      "size_bytes": 4158
+    },
+    {
+      "blob": "4ff76403e359db4f22ad146c3305dc5e9c94c0b7",
+      "path": "ExcelBinOutput/NpcFirstMetExcelConfigData.json",
+      "sha256": "6fad0af5159ead7bd3646f5418adddf4eee20af6b96267387402e728346ae394",
+      "size_bytes": 36156
+    },
+    {
+      "blob": "28de5c5dea14325cfc350b5a495f12ef90dfa1cd",
+      "path": "ExcelBinOutput/ProudSkillExcelConfigData.json",
+      "sha256": "5521f21eac9c5660596a7422503a4dcc4bae7e1361bf01505475aaade911f593",
+      "size_bytes": 9663426
+    },
+    {
+      "blob": "666ef9fefd898e2fd7d597cb73edcbd9195c3576",
+      "path": "ExcelBinOutput/QuestAbyssWarAccountIndexExcelConfigData.json",
+      "sha256": "7f6bc4bed34515c570829ad33709801cee13e90fbe09f745887ab14a89d4947b",
+      "size_bytes": 1070
+    },
+    {
+      "blob": "848c38fe58122d50969e323437edec56d1cbe8f2",
+      "path": "ExcelBinOutput/QuestAlchemySimExamExcelConfigData.json",
+      "sha256": "287a3fd925cfb9c3387814c3cbe5a1761de335faf6492467ae70ec7de6d464f5",
+      "size_bytes": 5180
+    },
+    {
+      "blob": "f5e79ba025bcafff4941442fa3836e17cd68e4a8",
+      "path": "ExcelBinOutput/QuestAlchemySimPotionRankExcelConfigData.json",
+      "sha256": "7155a3925d2a92116dc887a2c4c830bff15d66f836493c331560267d1dc3b8ae",
+      "size_bytes": 462
+    },
+    {
+      "blob": "7be01da87502f07e54dd50d95f4d5316a29d4434",
+      "path": "ExcelBinOutput/QuestAlchemySimTypeExcelConfigData.json",
+      "sha256": "75f7452c85476f9616f05220e5ecd25858c1ee55019e49549fa869aa62485731",
+      "size_bytes": 784
+    },
+    {
+      "blob": "5f0c5ac06e293461757bde99ba017e2041305973",
+      "path": "ExcelBinOutput/QuestBomberUnitExcelConfigData.json",
+      "sha256": "8ff0bd78dee5590ef327786a4c6114ad9b5ea76d036d067b300af9c13d3754ec",
+      "size_bytes": 2653
+    },
+    {
+      "blob": "f436648d5fa472bb33f95de998394ded4f1e223f",
+      "path": "ExcelBinOutput/QuestEventsConfigData.json",
+      "sha256": "fb7a06806271f496fd5922ab585addfbe2eab27725c512c67cfcd8cc5d9b71d0",
+      "size_bytes": 840
+    },
+    {
+      "blob": "3347172ea58a60ad470fc9797134ed1c222f9c52",
+      "path": "ExcelBinOutput/QuestScheduleStoryExcelConfigData.json",
+      "sha256": "4d1c4d2f140affe74b9585a4e560655447ef7dd9820163e32cfa355f6f650cc2",
+      "size_bytes": 6525
+    },
+    {
+      "blob": "04ccf6324f1beca5a08e7d3639b7406a3371df67",
+      "path": "ExcelBinOutput/QuestScheduleTalkExcelConfigData.json",
+      "sha256": "4d78b8f2e6c190d6c7c79e4d33711c071eb8dbf8090b6e1552aed7f535af2064",
+      "size_bytes": 4772
+    },
+    {
+      "blob": "207a268e62a76cdeda230da631a11ebdf6219eb1",
+      "path": "ExcelBinOutput/QuestSpecialShowConfigData.json",
+      "sha256": "c320297a9480e7aa3722e47268d895a8d31b83dc527cfaeb5e514107b32f01fc",
+      "size_bytes": 2012
+    },
+    {
+      "blob": "fc12dda91c58bfa50fc722dfd3da0a46f86fb2a3",
+      "path": "ExcelBinOutput/ReliquarySetSchemeExcelConfigData.json",
+      "sha256": "af20fae0f98e120d18ad9ca518876105e05b06edd6c23cd8de32924a9ea42359",
+      "size_bytes": 170
+    },
+    {
+      "blob": "69140cb7f90f7c78ffaa1cbd65caf594cff500ad",
+      "path": "ExcelBinOutput/RqTalkExcelConfigData.json",
+      "sha256": "23e384c0b79a494f3e038610a055045d5d11399c16aebce4e8b14ef5534b86d3",
+      "size_bytes": 104159
+    },
+    {
+      "blob": "e6a755a39ea240b73596dbdc2890c2bf9207deef",
+      "path": "ExcelBinOutput/SorushTrialHitmanGalleryExcelConfigData.json",
+      "sha256": "cf860e438dd78acff5fba5627c7782c549649a189d73ab48da7f3509248b0343",
+      "size_bytes": 1986
+    },
+    {
+      "blob": "0f09352c39eed7eb860be06e2e3adde91a7ed1b0",
+      "path": "ExcelBinOutput/SorushTrialPhotoMatchGalleryExcelConfigData.json",
+      "sha256": "c65554084e3d1c07371efc8fb216abdd6b4483c91e6ba1c9ce84e580733d1149",
+      "size_bytes": 2729
+    },
+    {
+      "blob": "6b63fdd645def95f48b993d17a8c22e01874a413",
+      "path": "ExcelBinOutput/SorushTrialQuestExcelConfigData.json",
+      "sha256": "92c43bb813489b25ebe359608aea5cfce8a82f83d01aa43b1adaee2bf98b6be1",
+      "size_bytes": 1778
+    },
+    {
+      "blob": "7c5ecb2ed5fe8fee935c45f1a846218c81a3a561",
+      "path": "ExcelBinOutput/SorushTrialRaceGalleryExcelConfigData.json",
+      "sha256": "efe7853b9cf13ebc5a54eaf088a20f65bfb5cf573ae08bf81000b0717b50a46b",
+      "size_bytes": 917
+    },
+    {
+      "blob": "18cc7b35aa2d4c047721b2158553326834215436",
+      "path": "ExcelBinOutput/TalkExcelConfigData_0.json",
+      "sha256": "86689844cd396b09bcc236039372a8920111e1b41e129a3fe7524122fb25823d",
+      "size_bytes": 42302065
+    },
+    {
+      "blob": "46f8bac6f2cf84d4be1c88c1b60ade42fe06d68c",
+      "path": "ExcelBinOutput/TalkExcelConfigData_1.json",
+      "sha256": "a50e9adaf7773c1f8ab6dd5c2dd77c3f31cf45d150454a79a24b02df1523e7ce",
+      "size_bytes": 48602942
+    },
+    {
+      "blob": "60a5196767b2d9aa8675b547347509fa0a4006c3",
+      "path": "ExcelBinOutput/TpsWeaponAccessoryExcelConfigData.json",
+      "sha256": "5466e3793592fa07f0273798e831813504913ec0d0c88f8c90df21646bd34d3c",
+      "size_bytes": 17710
+    },
+    {
+      "blob": "1d7c12f7633f1a6a88c6b988cc09cbe28c403c90",
+      "path": "ExcelBinOutput/TpsWeaponExcelConfigData.json",
+      "sha256": "bda9ebef300b981d6430cbf0901e03ae8c50822cf561c3cf8051197536f536d4",
+      "size_bytes": 7210
+    },
+    {
+      "blob": "eee81b6da30dcf52fcd3a63b389b6b5aa4d1af23",
+      "path": "ExcelBinOutput/UgcTutorialExcelConfigData.json",
+      "sha256": "95fc8b5d47595e666ef6b24b5e574dba2849f37e2e30fec76fdde7b9b4a23200",
+      "size_bytes": 392
+    },
+    {
+      "blob": "77e03c374e9317625dd181d7facf43a74f0c9536",
+      "path": "ExcelBinOutput/VintageMarketNpcEventExcelConfigData.json",
+      "sha256": "9a614fd84bc5a668ac55e98ecf271ca32617a21d1e6d86919f769dca4d33ce28",
+      "size_bytes": 2114
+    },
+    {
+      "blob": "90eae27b70760c239e749ae91389a7d9389bdfd9",
+      "path": "ExcelBinOutput/WorldAreaConfigData.json",
+      "sha256": "a9cfcf0717ed5c3eb6cd002d91c43056b055bd361cfd1794f88568aabfbfc3a6",
+      "size_bytes": 183768
+    },
+    {
+      "blob": "d3eb5488b08798b575f7a18f480d846577b8983e",
+      "path": "ExcelBinOutput/WorldVideoSheetExcelConfigData.json",
+      "sha256": "85ffb6eec20213143346d24572f7094cf22229ac8f2afd8e389d118861254c8b",
+      "size_bytes": 4961
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "historical_exact_replacement": false,
+  "historical_selection_manifest": "manifests/native-archive/high-value-open-selection.json",
+  "historical_selection_sha256": "c3f9c0abefe7ebde9db3ca8b99c3a4f38d0beb1e10a5d9821359d79ca7681f22",
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "missing_historical_owner_specs": [
+    {
+      "historical_owner_path": "KGHHEJOKLOO",
+      "source_path": "ExcelBinOutput/BattlePassStoryExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "DECLKPJBIKO",
+      "source_path": "ExcelBinOutput/BeyondHandbookWatcherExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "BABKFBNIGIM",
+      "source_path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "DBKLIKDEAFJ",
+      "source_path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "GKKOMOBPOMN",
+      "source_path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "GNMMOGLHHGE",
+      "source_path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "INBIOJMLEIF",
+      "source_path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "JFBCIBAECHP",
+      "source_path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "KHHLAJKAPAC",
+      "source_path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "MIFMLKNJCAN",
+      "source_path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "OJHLGBILFBG",
+      "source_path": "ExcelBinOutput/QuestScheduleStoryExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "EJOPBEIFBCO",
+      "source_path": "ExcelBinOutput/QuestScheduleTalkExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    },
+    {
+      "historical_owner_path": "FGIOEJLEBOA",
+      "source_path": "ExcelBinOutput/QuestScheduleTalkExcelConfigData.json",
+      "status": "UNRESOLVED_7_3_FIELD_ROLE"
+    }
+  ],
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {},
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "raw_physical_row_denominator": 113118,
+  "same_named_historical_owner_roles_carried_as_raw_locators_only": true,
+  "semantic_owner_mapping_unresolved": true,
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "sources": [
+    {
+      "absent_historical_field_names": [
+        "DGKOILDPJGN",
+        "FEPCCKPKJMB",
+        "HGKNNGEPEPB"
+      ],
+      "added_field_names": [
+        "GILOHKJIBEH",
+        "JLPGJBANPDJ",
+        "PEIMCPPHEKF"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DGKOILDPJGN",
+          "FEPCCKPKJMB",
+          "HGKNNGEPEPB",
+          "icon",
+          "id",
+          "questId"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ActivityBubbleDramaPhotoQuestTargetExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 2,
+        "nameTextMapHash": 2
+      },
+      "path": "ExcelBinOutput/ActivityBubbleDramaPhotoQuestTargetExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 2,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "ABMCDPOCHGG",
+        "DAOGFBKJMKM",
+        "FAAIDDHPDEB",
+        "GLBDMNBBOKJ",
+        "IHIEIFDFJFP",
+        "JHHHLNPCGAI"
+      ],
+      "added_field_names": [
+        "CECEEFODKCF",
+        "CMIEGKGJLIL",
+        "DDAOPDACECC",
+        "GOLOOIKLNKP",
+        "JMMGAOCEKKG",
+        "NKNKKDKNAEO"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "ABMCDPOCHGG",
+          "DAOGFBKJMKM",
+          "FAAIDDHPDEB",
+          "GLBDMNBBOKJ",
+          "IHIEIFDFJFP",
+          "JHHHLNPCGAI",
+          "gadgetId",
+          "groupLinkBundleId",
+          "id",
+          "markId",
+          "npcId",
+          "questId"
+        ],
+        "readable_owner_fields": [
+          "markDescTextMapHash",
+          "markNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ActivityLanternRiteV6LanternNPCExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "markDescTextMapHash": 6,
+        "markNameTextMapHash": 6
+      },
+      "path": "ExcelBinOutput/ActivityLanternRiteV6LanternNPCExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 6,
+      "text_owners": [
+        {
+          "field": "markDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "markNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "DAOGFBKJMKM",
+        "FAAIDDHPDEB",
+        "IHIEIFDFJFP",
+        "JHHHLNPCGAI"
+      ],
+      "added_field_names": [
+        "CMIEGKGJLIL",
+        "GOLOOIKLNKP",
+        "JMMGAOCEKKG",
+        "NKNKKDKNAEO"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DAOGFBKJMKM",
+          "FAAIDDHPDEB",
+          "IHIEIFDFJFP",
+          "JHHHLNPCGAI",
+          "groupLinkBundleId",
+          "id",
+          "markId",
+          "npcId",
+          "questId"
+        ],
+        "readable_owner_fields": [
+          "markDescTextMapHash",
+          "markNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ActivityLanternRiteV6PhotoNPCExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "markDescTextMapHash": 6,
+        "markNameTextMapHash": 6
+      },
+      "path": "ExcelBinOutput/ActivityLanternRiteV6PhotoNPCExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 6,
+      "text_owners": [
+        {
+          "field": "markDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "markNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "id",
+          "watcherIdList"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ActivityNatlanRaceAlbumExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 3
+      },
+      "path": "ExcelBinOutput/ActivityNatlanRaceAlbumExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "GBDOJAFDCGJ"
+      ],
+      "added_field_names": [
+        "MHAHJHAJMFD"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "GBDOJAFDCGJ",
+          "iconName",
+          "openDay",
+          "questID"
+        ],
+        "readable_owner_fields": [
+          "questDescTextMapHash",
+          "questTitleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ActivityRockBoardExploreQuestExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "questDescTextMapHash": 1,
+        "questTitleTextMapHash": 1
+      },
+      "path": "ExcelBinOutput/ActivityRockBoardExploreQuestExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1,
+      "text_owners": [
+        {
+          "field": "questDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_readable_tutorial_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "id",
+          "pic",
+          "showType"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "titleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ActivitySnowRaceHideTutorialExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 8,
+        "titleTextMapHash": 8
+      },
+      "path": "ExcelBinOutput/ActivitySnowRaceHideTutorialExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 8,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AGMEFJGPKOB",
+        "FDABBNOOKGE"
+      ],
+      "added_field_names": [
+        "CFMGKGCALAD",
+        "CPPGOMFOOJB"
+      ],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AGMEFJGPKOB",
+          "FDABBNOOKGE",
+          "iconHash",
+          "id",
+          "type"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "titleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ActivityVideoSheetExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 5,
+        "titleTextMapHash": 5
+      },
+      "path": "ExcelBinOutput/ActivityVideoSheetExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 5,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "id",
+          "openIndex",
+          "preQuestId",
+          "questId"
+        ],
+        "readable_owner_fields": [
+          "chapterTitleTextMapHash",
+          "questDescTextMapHash",
+          "questTitleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ActivityVintageQuestDataExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "chapterTitleTextMapHash": 3,
+        "questDescTextMapHash": 3,
+        "questTitleTextMapHash": 3
+      },
+      "path": "ExcelBinOutput/ActivityVintageQuestDataExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3,
+      "text_owners": [
+        {
+          "field": "chapterTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "icon",
+          "id"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "AnimalDescribeExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "nameTextMapHash": 482
+      },
+      "path": "ExcelBinOutput/AnimalDescribeExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 482,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "BGGGPPJLDMN",
+        "BNBJCJIHIGN",
+        "CKLJPHHHDOP",
+        "CMGEIEOLPPL",
+        "DABHNPPDKFE",
+        "DBAFPLPNCMH",
+        "DLJHAINIPJA",
+        "FKEFLMMBMGN",
+        "GOFJEIIJAGH",
+        "GPPPPLEHGHJ",
+        "HMOOBIBFLNP",
+        "ILOLFKPELNG",
+        "KLKCALFNLMG",
+        "MKHEDIPFFMI",
+        "PLBHFOJGOMM"
+      ],
+      "added_field_names": [
+        "AILNLGPMDIL",
+        "BGMLPHCEHOL",
+        "BKOGECMNPJP",
+        "CHFJHOOMPKM",
+        "CJJODEPIILB",
+        "IEBGELFLKJP",
+        "JPHOAKOCJNP",
+        "KOMGFAGBDFJ",
+        "MKBDMKMFLPN",
+        "MNHDMLMIBNJ",
+        "NHINPABHLGM",
+        "NIFEPGKKMAL",
+        "specialEnergyMax",
+        "specialEnergyMin",
+        "specialEnergyType"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "BGGGPPJLDMN",
+          "BNBJCJIHIGN",
+          "CKLJPHHHDOP",
+          "CMGEIEOLPPL",
+          "DABHNPPDKFE",
+          "DBAFPLPNCMH",
+          "DLJHAINIPJA",
+          "FKEFLMMBMGN",
+          "GOFJEIIJAGH",
+          "GPPPPLEHGHJ",
+          "HMOOBIBFLNP",
+          "ILOLFKPELNG",
+          "KLKCALFNLMG",
+          "MKHEDIPFFMI",
+          "PLBHFOJGOMM",
+          "abilityName",
+          "buffIcon",
+          "cdSlot",
+          "cdTime",
+          "costElemType",
+          "costElemVal",
+          "costStamina",
+          "dragType",
+          "energyMin",
+          "globalValueKey",
+          "id",
+          "isAttackCameraLock",
+          "lockShape",
+          "lockWeightParams",
+          "maxChargeNum",
+          "needMonitor",
+          "proudSkillGroupId",
+          "shareCDID",
+          "skillIcon",
+          "triggerID"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "extraDescTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "AvatarSkillExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 1194,
+        "extraDescTextMapHash": 1194,
+        "nameTextMapHash": 1194
+      },
+      "path": "ExcelBinOutput/AvatarSkillExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1194,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "extraDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CMGEIEOLPPL"
+      ],
+      "added_field_names": [
+        "CJJODEPIILB"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CMGEIEOLPPL",
+          "addProps",
+          "icon",
+          "mainCostItemCount",
+          "mainCostItemId",
+          "openConfig",
+          "paramList",
+          "prevTalent",
+          "talentId"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "AvatarTalentExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descTextMapHash": 786,
+        "nameTextMapHash": 786
+      },
+      "path": "ExcelBinOutput/AvatarTalentExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 786,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AGMEFJGPKOB",
+        "FDABBNOOKGE"
+      ],
+      "added_field_names": [
+        "CFMGKGCALAD",
+        "CPPGOMFOOJB"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AGMEFJGPKOB",
+          "FDABBNOOKGE",
+          "iconHash",
+          "id",
+          "type"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "titleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "AvatarVideoSheetExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 118,
+        "titleTextMapHash": 118
+      },
+      "path": "ExcelBinOutput/AvatarVideoSheetExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 118,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "BNJKPLHBPKM",
+        "DEBDBDBOJDJ",
+        "ELJAPHNLBAN",
+        "IAJKBKPCANA",
+        "JONDBMJKHDC",
+        "KALOICHDGDN",
+        "KHCJOIGACAA",
+        "MJHKNHNBHAH",
+        "NDLAFCPIKHC",
+        "NGPFHLHDNEE",
+        "OHCBDDGDHGH",
+        "PKNGFKJECLD"
+      ],
+      "added_field_names": [
+        "APAMJHIIFEH",
+        "CIENCEPGHBN",
+        "ENJLGCACBOH",
+        "GKOOBGJMPPB",
+        "ICOCOGJFMJB",
+        "IKAAEDLAACK",
+        "JEOFOLGLMDB",
+        "JGNFHDMPENP",
+        "KICNADHDDFM",
+        "MIHEENNNACK",
+        "NGFMENPGICN",
+        "ODLOAJCGJCA",
+        "PJIOFLLCLKA"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "BNJKPLHBPKM",
+          "DEBDBDBOJDJ",
+          "ELJAPHNLBAN",
+          "IAJKBKPCANA",
+          "JONDBMJKHDC",
+          "KALOICHDGDN",
+          "KHCJOIGACAA",
+          "MJHKNHNBHAH",
+          "NDLAFCPIKHC",
+          "NGPFHLHDNEE",
+          "OHCBDDGDHGH",
+          "PKNGFKJECLD",
+          "displayType",
+          "iconPath",
+          "imagePath",
+          "itemId",
+          "jsonName",
+          "prefabPathHash",
+          "quality",
+          "tagType",
+          "unRotate",
+          "weaponType"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "AvatarWeaponSkinExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descTextMapHash": 26,
+        "nameTextMapHash": 26
+      },
+      "path": "ExcelBinOutput/AvatarWeaponSkinExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 26,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "DDMKFBNMGND"
+      ],
+      "added_field_names": [
+        "CDGMLNDOODA"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DDMKFBNMGND",
+          "groupId",
+          "priority"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "AvatarWeaponSkinGroupExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "nameTextMapHash": 4
+      },
+      "path": "ExcelBinOutput/AvatarWeaponSkinGroupExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 4,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "KGHHEJOKLOO"
+      ],
+      "added_field_names": [
+        "IIDALEJDIHP"
+      ],
+      "boundary": "battle_pass_story_text",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "id",
+          "storyUnlockLevel"
+        ],
+        "readable_owner_fields": [
+          "KGHHEJOKLOO"
+        ],
+        "relation_fields": [
+          "storyId"
+        ]
+      },
+      "kind": "BattlePassStory",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "KGHHEJOKLOO": 0
+      },
+      "path": "ExcelBinOutput/BattlePassStoryExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "storyId",
+          "relation_kind": "battle_pass_story_observation",
+          "resolution": "unresolved",
+          "shape": "array"
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": [
+        {
+          "field": "KGHHEJOKLOO",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "array"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "KAHPDPBMDLC",
+        "LIJMDNMAEJD"
+      ],
+      "added_field_names": [
+        "ECOKINPPIPH",
+        "KJBBNGFMIBE"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "KAHPDPBMDLC",
+          "LIJMDNMAEJD",
+          "id"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondAvatarVoiceExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "nameTextMapHash": 6
+      },
+      "path": "ExcelBinOutput/BeyondAvatarVoiceExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 6,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "KDILJCBBPKG",
+        "KEBIAKKHGDC",
+        "OGGDJKDMBPI",
+        "OKFJOHDLCIA"
+      ],
+      "added_field_names": [
+        "BABILFMJJME",
+        "FHIDKAKGMFN",
+        "MDNHHNJIEOO",
+        "NGHBBIBFLBC"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "KDILJCBBPKG",
+          "KEBIAKKHGDC",
+          "OGGDJKDMBPI",
+          "OKFJOHDLCIA",
+          "iconHash"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondCostumeDrawingExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descTextMapHash": 413,
+        "nameTextMapHash": 413
+      },
+      "path": "ExcelBinOutput/BeyondCostumeDrawingExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 413,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AEHOMLFGHCC",
+        "CIOANBKFOGP",
+        "DCFGPOBILIL",
+        "FEAANHGFJLO",
+        "FKJGOCFMGAD",
+        "GOCCLKKDFNM",
+        "GPELHDHHAJD",
+        "HHDFIJOFBNC",
+        "IFFEEAHOMFH",
+        "KABEMKNALHJ",
+        "LGOHMGGHGPI",
+        "MHHGPDHJKFJ",
+        "NGMBIHNKBMC",
+        "OAIEIPDOAOF",
+        "OGDHIPLGMGG",
+        "OGGDJKDMBPI"
+      ],
+      "added_field_names": [
+        "AAFJPEDPGJE",
+        "CLCLNMHHHIH",
+        "CMEFDJHHIAI",
+        "CPFGDJLKFLF",
+        "DCJCBJKHEFN",
+        "DIPFJICOBLJ",
+        "EBHDLCEKGFI",
+        "IHOBABJCIOJ",
+        "JKOKOGCFAKF",
+        "JPDBAOOOFCC",
+        "MPFOEFGJKAE",
+        "NGHBBIBFLBC",
+        "NIHIONHKJFH",
+        "NMJEHOJJBGC",
+        "PFPMECIGJFC",
+        "PPCBPJGBFEF"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AEHOMLFGHCC",
+          "CIOANBKFOGP",
+          "DCFGPOBILIL",
+          "FEAANHGFJLO",
+          "FKJGOCFMGAD",
+          "GOCCLKKDFNM",
+          "GPELHDHHAJD",
+          "HHDFIJOFBNC",
+          "IFFEEAHOMFH",
+          "KABEMKNALHJ",
+          "LGOHMGGHGPI",
+          "MHHGPDHJKFJ",
+          "NGMBIHNKBMC",
+          "OAIEIPDOAOF",
+          "OGDHIPLGMGG",
+          "OGGDJKDMBPI",
+          "costumeId",
+          "sortId",
+          "suitId"
+        ],
+        "readable_owner_fields": [
+          "descriptionTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondCostumeExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descriptionTextMapHash": 3196,
+        "nameTextMapHash": 3196
+      },
+      "path": "ExcelBinOutput/BeyondCostumeExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3196,
+      "text_owners": [
+        {
+          "field": "descriptionTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CDIFKMHHNJH",
+        "CFGLEEADGHJ",
+        "KBIACIALNBD",
+        "NFDBMFHNDHE",
+        "OBEAICHOGCM"
+      ],
+      "added_field_names": [
+        "APBHIHPOHOH",
+        "HEKNCMDDIBK",
+        "LFCMNEMIFPN",
+        "MGOMAKEABOH",
+        "OPHJNAHCMLP",
+        "PMKDMIFMGOB"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CDIFKMHHNJH",
+          "CFGLEEADGHJ",
+          "KBIACIALNBD",
+          "NFDBMFHNDHE",
+          "OBEAICHOGCM",
+          "endTime",
+          "id",
+          "startTime"
+        ],
+        "readable_owner_fields": [
+          "displayNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondCostumePostExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "displayNameTextMapHash": 11
+      },
+      "path": "ExcelBinOutput/BeyondCostumePostExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 11,
+      "text_owners": [
+        {
+          "field": "displayNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AEHOMLFGHCC",
+        "DHFLLEANCKP",
+        "FKDJADHCJEC",
+        "FKJGOCFMGAD",
+        "GHCHIHFDEIG",
+        "GOCCLKKDFNM",
+        "HHDFIJOFBNC",
+        "JAAGKCPFFAH",
+        "JAELPCALOIG",
+        "LELKAEONPBI",
+        "LNNKOONIFEB",
+        "MAFODONFFEB",
+        "MGMIFONKAHA",
+        "NGIFNAHFBEB",
+        "NGMBIHNKBMC",
+        "OGGDJKDMBPI",
+        "OHFCBPJGFNJ",
+        "OOMGAIMICAC"
+      ],
+      "added_field_names": [
+        "AAFJPEDPGJE",
+        "AENKJPHOPNO",
+        "BNDLOECGIEO",
+        "BONBCELOAFJ",
+        "CLCLNMHHHIH",
+        "CPFGDJLKFLF",
+        "DCJCBJKHEFN",
+        "FKLBIDGKEJK",
+        "GJFOCINPKLM",
+        "JKOKOGCFAKF",
+        "LKBBIENCHAF",
+        "LLKGMIOIMGM",
+        "MGINANMHCJE",
+        "MIEBMBLJLJE",
+        "NGHBBIBFLBC",
+        "OLKBFAJMKNF",
+        "PICGKAEOKNC",
+        "PPGKBEKIILO"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AEHOMLFGHCC",
+          "DHFLLEANCKP",
+          "FKDJADHCJEC",
+          "FKJGOCFMGAD",
+          "GHCHIHFDEIG",
+          "GOCCLKKDFNM",
+          "HHDFIJOFBNC",
+          "JAAGKCPFFAH",
+          "JAELPCALOIG",
+          "LELKAEONPBI",
+          "LNNKOONIFEB",
+          "MAFODONFFEB",
+          "MGMIFONKAHA",
+          "NGIFNAHFBEB",
+          "NGMBIHNKBMC",
+          "OGGDJKDMBPI",
+          "OHFCBPJGFNJ",
+          "OOMGAIMICAC",
+          "iconHash",
+          "showType",
+          "sortId",
+          "suitId"
+        ],
+        "readable_owner_fields": [
+          "descriptionTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondCostumeSuitExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descriptionTextMapHash": 384,
+        "nameTextMapHash": 384
+      },
+      "path": "ExcelBinOutput/BeyondCostumeSuitExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 384,
+      "text_owners": [
+        {
+          "field": "descriptionTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "configID",
+          "iconHash"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondCostumeUIEntryExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "nameTextMapHash": 3
+      },
+      "path": "ExcelBinOutput/BeyondCostumeUIEntryExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "ENOFOCMDJON",
+        "FKLHGBHOINJ",
+        "JMBGAPBOLKH",
+        "LEMBDDGPDJD",
+        "OIJNPNHMIJC"
+      ],
+      "added_field_names": [
+        "EHMLJDLKJCJ",
+        "KHLFAOMPAHK",
+        "LOPKMKDOKMM",
+        "PGGIBPKLLEF",
+        "slotType"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "ENOFOCMDJON",
+          "FKLHGBHOINJ",
+          "JMBGAPBOLKH",
+          "LEMBDDGPDJD",
+          "OIJNPNHMIJC",
+          "configID",
+          "iconHash",
+          "order"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondCostumeUISlotEntryExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "nameTextMapHash": 29
+      },
+      "path": "ExcelBinOutput/BeyondCostumeUISlotEntryExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 29,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "DECLKPJBIKO"
+      ],
+      "added_field_names": [
+        "BHOHBOCBAEM"
+      ],
+      "boundary": "beyond_handbook_watcher_text",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "id",
+          "isDisuse",
+          "progress",
+          "triggerConfig"
+        ],
+        "readable_owner_fields": [
+          "DECLKPJBIKO"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondHandbookWatcher",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "DECLKPJBIKO": 0
+      },
+      "path": "ExcelBinOutput/BeyondHandbookWatcherExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 18,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": [
+        {
+          "field": "DECLKPJBIKO",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "HNGLJBLJEEJ",
+        "KIJPCLFKEMB",
+        "NMNFLFHDFKJ"
+      ],
+      "added_field_names": [
+        "BCFBDGMAHPK",
+        "HDDGJBCHHLA",
+        "KAENIAHKDEG"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "HNGLJBLJEEJ",
+          "KIJPCLFKEMB",
+          "NMNFLFHDFKJ",
+          "entityType",
+          "id",
+          "jsonName"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BeyondOfficialEntityExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 3341,
+        "nameTextMapHash": 3341
+      },
+      "path": "ExcelBinOutput/BeyondOfficialEntityExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3341,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "blossom_talk_relation_config",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "groupId",
+          "id",
+          "refreshId"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": [
+          "talkId"
+        ]
+      },
+      "kind": "BlossomTalk",
+      "native_id_field": "id",
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/BlossomTalkExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "talkId",
+          "relation_kind": "blossom_talk_target",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/TalkExcelConfigData_0.json",
+            "ExcelBinOutput/TalkExcelConfigData_1.json"
+          ],
+          "target_table": null
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 320,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DraftID",
+          "chapterId",
+          "galleryId",
+          "id",
+          "newBallList",
+          "openDay",
+          "otherBallList",
+          "otherItemList",
+          "pos",
+          "upItemList",
+          "watcherIdList"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "titleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BounceConjuringChapterExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 3,
+        "titleTextMapHash": 3
+      },
+      "path": "ExcelBinOutput/BounceConjuringChapterExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "finishSubQuestID",
+          "id",
+          "levelID",
+          "levelType",
+          "openDay",
+          "stageID",
+          "startSubQuestID"
+        ],
+        "readable_owner_fields": [
+          "questDescTextMapHash",
+          "questTitleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BrickBreakerQuestExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "questDescTextMapHash": 4,
+        "questTitleTextMapHash": 4
+      },
+      "path": "ExcelBinOutput/BrickBreakerQuestExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 4,
+      "text_owners": [
+        {
+          "field": "questDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "BECMAIDGPIM",
+        "CMIDFAKNEAP",
+        "GFGAALOAKLL",
+        "GHJMIKMLBBC"
+      ],
+      "added_field_names": [
+        "BLFCNNGIOEM",
+        "CPJIJMDHGML",
+        "EKBBNAHKGCB",
+        "JNEENOCJHMG"
+      ],
+      "boundary": "high_value_world_item_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "BECMAIDGPIM",
+          "CMIDFAKNEAP",
+          "GFGAALOAKLL",
+          "GHJMIKMLBBC",
+          "globalItemLimit",
+          "icon",
+          "id",
+          "isForceGetHint",
+          "itemType",
+          "itemUse",
+          "maxUseCount",
+          "rank",
+          "rankLevel",
+          "stackLimit",
+          "useOnGain"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "BydMaterialExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 1981,
+        "nameTextMapHash": 1981
+      },
+      "path": "ExcelBinOutput/BydMaterialExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1981,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "chapterId",
+          "id",
+          "openDay",
+          "preQuest"
+        ],
+        "readable_owner_fields": [
+          "titleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ChannellerSlabChapterExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "titleTextMapHash": 4
+      },
+      "path": "ExcelBinOutput/ChannellerSlabChapterExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 4,
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "FAHELAIFJFN",
+        "PAGANBPKANF"
+      ],
+      "added_field_names": [
+        "DABEODOFPPN",
+        "GGILIABCOJK"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "FAHELAIFJFN",
+          "PAGANBPKANF",
+          "chapterId",
+          "chapterImageHash",
+          "cityId",
+          "icon",
+          "id"
+        ],
+        "readable_owner_fields": [
+          "chapterImageTitleTextMapHash",
+          "chapterNumTextMapHash",
+          "chapterTitleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ChapterChangeExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "chapterImageTitleTextMapHash": 2,
+        "chapterNumTextMapHash": 2,
+        "chapterTitleTextMapHash": 2
+      },
+      "path": "ExcelBinOutput/ChapterChangeExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 2,
+      "text_owners": [
+        {
+          "field": "chapterImageTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "chapterNumTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "chapterTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "cgType",
+          "chapterId",
+          "id",
+          "showImageHash",
+          "showImageSmallHash",
+          "sortId",
+          "unlockCond",
+          "unlockPointId"
+        ],
+        "readable_owner_fields": [
+          "cgDesTextMapHash",
+          "cgNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "CoopCGExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "cgDesTextMapHash": 204,
+        "cgNameTextMapHash": 204
+      },
+      "path": "ExcelBinOutput/CoopCGExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 204,
+      "text_owners": [
+        {
+          "field": "cgDesTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "cgNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "DKHHCMONCFO"
+      ],
+      "added_field_names": [
+        "BHAFIAJJLHG"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DKHHCMONCFO",
+          "acceptQuest",
+          "chapterId",
+          "id",
+          "photoFemaleHash",
+          "photoMaleHash",
+          "pointPosId",
+          "postPointList",
+          "type"
+        ],
+        "readable_owner_fields": [
+          "pointDecTextMapHash",
+          "pointNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "CoopPointExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "pointDecTextMapHash": 415,
+        "pointNameTextMapHash": 415
+      },
+      "path": "ExcelBinOutput/CoopPointExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 415,
+      "text_owners": [
+        {
+          "field": "pointDecTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "pointNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AINCNODMIIA",
+        "NIPNGHEDHHK"
+      ],
+      "added_field_names": [
+        "DHMDOMMFJHP",
+        "NAELHGHHMLI"
+      ],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AINCNODMIIA",
+          "NIPNGHEDHHK",
+          "progressId",
+          "progressSubType",
+          "progressType",
+          "sortLevel"
+        ],
+        "readable_owner_fields": [
+          "progressTextTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "CustomGalleryProgressExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "progressTextTextMapHash": 1049
+      },
+      "path": "ExcelBinOutput/CustomGalleryProgressExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1049,
+      "text_owners": [
+        {
+          "field": "progressTextTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "targetId",
+          "targetSubType",
+          "targetType"
+        ],
+        "readable_owner_fields": [
+          "targetSubTextTextMapHash",
+          "targetTextTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "CustomGalleryTargetExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "targetSubTextTextMapHash": 357,
+        "targetTextTextMapHash": 357
+      },
+      "path": "ExcelBinOutput/CustomGalleryTargetExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 357,
+      "text_owners": [
+        {
+          "field": "targetSubTextTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "targetTextTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "displayType",
+          "icon",
+          "id",
+          "itemType",
+          "param",
+          "rankLevel"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash",
+          "typeDescTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "DisplayItemExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 340,
+        "nameTextMapHash": 340,
+        "typeDescTextMapHash": 340
+      },
+      "path": "ExcelBinOutput/DisplayItemExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 340,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "typeDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CNGJIPFNFIL",
+        "DLBBANHJNEH",
+        "GNKPDNBLFLE",
+        "JGBBDFHCEJP"
+      ],
+      "added_field_names": [
+        "BINPEABENOE",
+        "DDPGKCADCIE",
+        "JBJFLOBBDAE",
+        "JMLJFKILOEJ"
+      ],
+      "boundary": "dynamic_book_detail_config",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CNGJIPFNFIL",
+          "DLBBANHJNEH",
+          "GNKPDNBLFLE",
+          "JGBBDFHCEJP"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": [
+          "showId"
+        ]
+      },
+      "kind": "DynamicBookDetails",
+      "native_id_field": null,
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/DynamicBookDetailsExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "showId",
+          "relation_kind": "dynamic_book_show",
+          "resolution": "local",
+          "shape": "scalar",
+          "target_key": "showId",
+          "target_sources": [
+            "ExcelBinOutput/DynamicBookExcelConfigData.json"
+          ],
+          "target_table": null
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 15,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [
+        "AKGPBNDDCHP",
+        "MNDAOAOOIJD"
+      ],
+      "added_field_names": [
+        "KGCCKGADNDA",
+        "NJFDKPMFIKB"
+      ],
+      "boundary": "dynamic_book_config",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AKGPBNDDCHP",
+          "MNDAOAOOIJD",
+          "id",
+          "prefabName",
+          "showId"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": []
+      },
+      "kind": "DynamicBook",
+      "native_id_field": "id",
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/DynamicBookExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 2,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "chapterId",
+          "icon",
+          "id",
+          "mainQuest",
+          "miniQuest",
+          "openDay",
+          "preQuest"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "titleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "FleurFairChapterExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 4,
+        "titleTextMapHash": 4
+      },
+      "path": "ExcelBinOutput/FleurFairChapterExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 4,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "BMCNEIHDJKB",
+        "DKLDDBOPJFC",
+        "DLBKNBEKEKC",
+        "GCKLLPBAMLN",
+        "GPCOMDMOECH",
+        "HDMJCIGAEOP",
+        "HIPCDFHLBBH",
+        "HNALDDBICJF",
+        "HOLBMOEPNDC",
+        "JEPLCMGAMJJ",
+        "KKEBIONOJBG",
+        "KPOIKIJFAMM",
+        "MMKPGFLIFJM",
+        "NCMJGBDLBMK",
+        "OILFBKGLMJH",
+        "PJIEBJMKGDH"
+      ],
+      "added_field_names": [
+        "BDCGGKIENDE",
+        "CLPDFKKGJIH",
+        "EBHKPFKJFEN",
+        "EKDIJJNEIDO",
+        "FDEBDABMJFG",
+        "FHMAHLCPKGM",
+        "FJDBFMNFNBL",
+        "GAPEGGPIPLG",
+        "JIOJHLAJILC",
+        "JMBFAKODPDA",
+        "LALFHJBBGOK",
+        "LJNNAEHGFHD",
+        "LOFHFMGGNAI",
+        "MIBCOHLJCPO",
+        "OIOBIONNFNH",
+        "PACBFCDIOHE"
+      ],
+      "boundary": "high_value_gcg_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "BMCNEIHDJKB",
+          "DKLDDBOPJFC",
+          "DLBKNBEKEKC",
+          "GCKLLPBAMLN",
+          "GPCOMDMOECH",
+          "HDMJCIGAEOP",
+          "HIPCDFHLBBH",
+          "HNALDDBICJF",
+          "HOLBMOEPNDC",
+          "JEPLCMGAMJJ",
+          "KKEBIONOJBG",
+          "KPOIKIJFAMM",
+          "MMKPGFLIFJM",
+          "NCMJGBDLBMK",
+          "OILFBKGLMJH",
+          "PJIEBJMKGDH",
+          "buffIconHash",
+          "cardType",
+          "changeToWhichSpecialView",
+          "chooseTargetList",
+          "chooseTargetType",
+          "costList",
+          "dvAdjustJsonList",
+          "hintType",
+          "hintValue",
+          "id",
+          "isCanObtain",
+          "isHidden",
+          "persistEffectConstraintSkillIdList",
+          "persistEffectConstraintToken",
+          "persistEffectType",
+          "skillList",
+          "stateBuffType",
+          "tagList",
+          "tokenToShow",
+          "tokenToShowIconType",
+          "tokenToShowTextId",
+          "triggerSummonFullHintNum"
+        ],
+        "readable_owner_fields": [
+          "descOnTableTextMapHash",
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "GCGCardExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descOnTableTextMapHash": 2064,
+        "descTextMapHash": 2064,
+        "nameTextMapHash": 2064
+      },
+      "path": "ExcelBinOutput/GCGCardExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 2064,
+      "text_owners": [
+        {
+          "field": "descOnTableTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CKJPMGEGIOM"
+      ],
+      "added_field_names": [
+        "MMCPJKEHDPA"
+      ],
+      "boundary": "high_value_gcg_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CKJPMGEGIOM",
+          "filterType",
+          "id",
+          "isCard",
+          "isChar",
+          "paramList"
+        ],
+        "readable_owner_fields": [
+          "filterNameTextMapHash",
+          "otherOptionNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "GCGCardFilterExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "filterNameTextMapHash": 9,
+        "otherOptionNameTextMapHash": 9
+      },
+      "path": "ExcelBinOutput/GCGCardFilterExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 9,
+      "text_owners": [
+        {
+          "field": "filterNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "otherOptionNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AHPLEAPOBMA",
+        "FJDMMEKPJAF",
+        "PDOEGFLAGBJ"
+      ],
+      "added_field_names": [
+        "JLIJJAJBCCL",
+        "JNNNLLJFKEO",
+        "LCKJNEMAOCD"
+      ],
+      "boundary": "gcg_game_lookup_and_readable_name",
+      "carried_forward": false,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AHPLEAPOBMA",
+          "FJDMMEKPJAF",
+          "PDOEGFLAGBJ",
+          "cardGroupId",
+          "enemyCardGroupId",
+          "gameType",
+          "guideName",
+          "id",
+          "initHand",
+          "isIgnoreDicePhase",
+          "loadingSituationConfigId",
+          "modeType",
+          "ruleId"
+        ],
+        "readable_owner_fields": [
+          "oppoPlayerNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "GCGGame",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "oppoPlayerNameTextMapHash": 1483
+      },
+      "path": "ExcelBinOutput/GCGGameExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1483,
+      "terminal_unresolved_reason": null,
+      "text_owners": [
+        {
+          "field": "oppoPlayerNameTextMapHash",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "gcg_dialogue_text_detail",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "talkDetailId",
+          "talkEmoji"
+        ],
+        "readable_owner_fields": [
+          "talkContent"
+        ],
+        "relation_fields": [
+          "talkCharacterId",
+          "talkVoiceId"
+        ]
+      },
+      "kind": "GCGTalkDetail",
+      "native_id_field": "talkDetailId",
+      "owner_root_presence": {
+        "talkContent": 1272
+      },
+      "path": "ExcelBinOutput/GCGTalkDetailExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "complete GCGTalkDetailIcon physical namespace",
+          "field": "talkCharacterId",
+          "relation_kind": "gcg_talk_detail_icon",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/GCGTalkDetailIconExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "talkVoiceId",
+          "relation_kind": "gcg_talk_voice_observation",
+          "resolution": "unresolved",
+          "shape": "array"
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1272,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": [
+        {
+          "field": "talkContent",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "array"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "EFDPGGCNEJL"
+      ],
+      "added_field_names": [
+        "FLNKMCFIMKJ"
+      ],
+      "boundary": "gcg_talk_detail_icon_lookup",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "EFDPGGCNEJL",
+          "iconName",
+          "id",
+          "type"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": []
+      },
+      "kind": "GCGTalkDetailIcon",
+      "native_id_field": "id",
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/GCGTalkDetailIconExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 250,
+      "terminal_unresolved_reason": "complete physical lookup namespace retained icon resource fields without inferring global Character identity",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [
+        "BLBODEFEPAF",
+        "BMIMPCEHDOF",
+        "DHDIONLPPEK",
+        "HKBHECNDJFB",
+        "KBHIBIPCMAH",
+        "MELJCLMNFOD",
+        "MGIJADDONBM",
+        "NGONJPCDGLH"
+      ],
+      "added_field_names": [
+        "ANEHFCAGPBF",
+        "BMKPAMMCLCC",
+        "FHIDCCKFCKF",
+        "FKEFAMJLPAG",
+        "FPGANKBIJPJ",
+        "JIJAMPMOOKE",
+        "KBCMEKANHNK",
+        "KPNPAAGFJBH"
+      ],
+      "boundary": "gcg_dialogue_relation_config",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "BLBODEFEPAF",
+          "BMIMPCEHDOF",
+          "DHDIONLPPEK",
+          "HKBHECNDJFB",
+          "KBHIBIPCMAH",
+          "MELJCLMNFOD",
+          "MGIJADDONBM",
+          "NGONJPCDGLH",
+          "highHealthValue",
+          "lowHealthValue"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": [
+          "elementBrustTalkId",
+          "happyTalkId",
+          "sadTalkId",
+          "toughTalkId",
+          "lowHealthTalkId",
+          "highHealthTalkId",
+          "gameID"
+        ]
+      },
+      "kind": "GCGTalk",
+      "native_id_field": "gameID",
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/GCGTalkExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "elementBrustTalkId",
+          "relation_kind": "gcg_elementBrustTalkId_detail",
+          "resolution": "local",
+          "shape": "scalar",
+          "target_key": "talkDetailId",
+          "target_sources": [
+            "ExcelBinOutput/GCGTalkDetailExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "happyTalkId",
+          "relation_kind": "gcg_happyTalkId_detail",
+          "resolution": "local",
+          "shape": "scalar",
+          "target_key": "talkDetailId",
+          "target_sources": [
+            "ExcelBinOutput/GCGTalkDetailExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "sadTalkId",
+          "relation_kind": "gcg_sadTalkId_detail",
+          "resolution": "local",
+          "shape": "scalar",
+          "target_key": "talkDetailId",
+          "target_sources": [
+            "ExcelBinOutput/GCGTalkDetailExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "toughTalkId",
+          "relation_kind": "gcg_toughTalkId_detail",
+          "resolution": "local",
+          "shape": "scalar",
+          "target_key": "talkDetailId",
+          "target_sources": [
+            "ExcelBinOutput/GCGTalkDetailExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "lowHealthTalkId",
+          "relation_kind": "gcg_lowHealthTalkId_detail",
+          "resolution": "local",
+          "shape": "scalar",
+          "target_key": "talkDetailId",
+          "target_sources": [
+            "ExcelBinOutput/GCGTalkDetailExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "highHealthTalkId",
+          "relation_kind": "gcg_highHealthTalkId_detail",
+          "resolution": "local",
+          "shape": "scalar",
+          "target_key": "talkDetailId",
+          "target_sources": [
+            "ExcelBinOutput/GCGTalkDetailExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete GCGGame physical namespace",
+          "field": "gameID",
+          "relation_kind": "gcg_game",
+          "resolution": "local",
+          "shape": "scalar",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/GCGGameExcelConfigData.json"
+          ],
+          "target_table": null
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 547,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_gcg_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "id",
+          "levelId",
+          "markId",
+          "npcId",
+          "talkId",
+          "unlockCond",
+          "unlockParam"
+        ],
+        "readable_owner_fields": [
+          "levelDecTextMapHash",
+          "levelTitleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "GCGWorldLevelExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "levelDecTextMapHash": 113,
+        "levelTitleTextMapHash": 113
+      },
+      "path": "ExcelBinOutput/GCGWorldLevelExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 113,
+      "text_owners": [
+        {
+          "field": "levelDecTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "levelTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AOJAKGHDJEA",
+        "ELFPMCOFGNB",
+        "EMDDDPALHFL",
+        "FDFPGMIKJLP",
+        "PLIGIMNGAJA"
+      ],
+      "added_field_names": [
+        "MEAFFJCCKNE",
+        "MECPCDBEFBG",
+        "NGDGAAEHPHB",
+        "NMIAMBDOEJK",
+        "OLOLLKJCHHI"
+      ],
+      "boundary": "high_value_world_entity_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AOJAKGHDJEA",
+          "ELFPMCOFGNB",
+          "EMDDDPALHFL",
+          "FDFPGMIKJLP",
+          "PLIGIMNGAJA",
+          "campID",
+          "chainId",
+          "clientScriptHash",
+          "controllerPathHash",
+          "controllerPathRemoteHash",
+          "hasAudio",
+          "hasMove",
+          "id",
+          "inteeIconName",
+          "isEquip",
+          "isInteractive",
+          "itemJsonName",
+          "itemPrefabPathHash",
+          "jsonName",
+          "landSoundID",
+          "lodPatternName",
+          "mpPropID",
+          "prefabPathHash",
+          "prefabPathRemoteHash",
+          "radarHintID",
+          "tags",
+          "type",
+          "visionLevel"
+        ],
+        "readable_owner_fields": [
+          "interactNameTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "GadgetExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "interactNameTextMapHash": 32646,
+        "nameTextMapHash": 32646
+      },
+      "path": "ExcelBinOutput/GadgetExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 32646,
+      "text_owners": [
+        {
+          "field": "interactNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AHJJIONIDDC",
+        "AJHLCOKLLGO",
+        "BNDLKOLAONP",
+        "EODOGNCLIFK",
+        "FOOLMMLMKBI",
+        "GMMCMHCCGEA",
+        "GNAGIIGOPAD",
+        "ILLHIAJAHAG",
+        "KDEGFJGBMIA",
+        "LGMJJJOABFJ",
+        "LMAFJFPHLPE",
+        "LMEANGBOKDL",
+        "LPFFALDHLCG",
+        "NDJKDAHLACN",
+        "OEBEDDPLIHI",
+        "PNGKCFNODBI"
+      ],
+      "added_field_names": [
+        "AEBLMCBMLHA",
+        "CCNGGHMMDBG",
+        "FHNACHDKAGH",
+        "GJBGMPNFAAB",
+        "JHFBJJMEDKH",
+        "JNJKGKNEACA",
+        "LCJPFFELKGL",
+        "LNNPEHJDCKK",
+        "MIMDIEBLGGJ",
+        "MNKLEGDAJMC",
+        "NCFMFDIEBFP",
+        "NPFNKCODCBP",
+        "PCECOEPNKEP",
+        "PDGEIHBANLH",
+        "PEODDLNKKFN",
+        "POPMKEGBNEN"
+      ],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AHJJIONIDDC",
+          "AJHLCOKLLGO",
+          "BNDLKOLAONP",
+          "EODOGNCLIFK",
+          "FOOLMMLMKBI",
+          "GMMCMHCCGEA",
+          "GNAGIIGOPAD",
+          "ILLHIAJAHAG",
+          "KDEGFJGBMIA",
+          "LGMJJJOABFJ",
+          "LMAFJFPHLPE",
+          "LMEANGBOKDL",
+          "LPFFALDHLCG",
+          "NDJKDAHLACN",
+          "OEBEDDPLIHI",
+          "PNGKCFNODBI",
+          "abilityGroup",
+          "abilityGroupList",
+          "canInterruptByClient",
+          "centerPosList",
+          "centerRadius",
+          "controlGroupId",
+          "destroyGadgetPosition",
+          "destroyGadgetRadius",
+          "duration",
+          "endAudioValues",
+          "groupFurnitureId",
+          "groupId",
+          "id",
+          "isDisableGroupDefaultReviseLevel",
+          "isEnableMpPrepare",
+          "limitRegion",
+          "mpPrepareTime",
+          "param",
+          "pic",
+          "preStartAudioValues",
+          "revivePointConfigId",
+          "revivePointGroupId",
+          "sceneId",
+          "selectableAbilityGroups",
+          "selectableTeamAbilityGroupList",
+          "singlePrepareTime",
+          "startAudioValues",
+          "teamAbilityGroupList",
+          "type"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "galleryMSGTextMapHash",
+          "galleryNameTextMapHash",
+          "nameTextMapHash",
+          "targetTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "GalleryExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 1683,
+        "galleryMSGTextMapHash": 1683,
+        "galleryNameTextMapHash": 1683,
+        "nameTextMapHash": 1683,
+        "targetTextMapHash": 1683
+      },
+      "path": "ExcelBinOutput/GalleryExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1683,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "galleryMSGTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "galleryNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "targetTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AIBFLNDLFNJ",
+        "MHOBBAGJDNB",
+        "MLCPOKDPMMJ"
+      ],
+      "added_field_names": [
+        "BODBFOGGOKI",
+        "GFNEEFDKOLP",
+        "HMGLLAIEIDG"
+      ],
+      "boundary": "handbook_main_quest_guide_config",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AIBFLNDLFNJ",
+          "MHOBBAGJDNB",
+          "MLCPOKDPMMJ",
+          "mainQuestGuideID"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": [
+          "preMainQuestGuideIDList",
+          "investigationTargetID"
+        ]
+      },
+      "kind": "HandbookMainQuestGuide",
+      "native_id_field": "mainQuestGuideID",
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/HandbookMainQuestGuideExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "preMainQuestGuideIDList",
+          "relation_kind": "handbook_previous_guide",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "mainQuestGuideID",
+          "target_sources": [
+            "ExcelBinOutput/HandbookMainQuestGuideExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "investigationTargetID",
+          "relation_kind": "handbook_investigation_target",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 54,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [
+        "FMLOABICIJE",
+        "OPPBAKNOFPB"
+      ],
+      "added_field_names": [
+        "MEJENHOMDMA",
+        "MMLKIBLLOGP"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "FMLOABICIJE",
+          "OPPBAKNOFPB",
+          "areaCenterPos",
+          "areaCenterRot",
+          "areaID",
+          "areaType",
+          "blueprintImageAddr",
+          "blueprintSafePointStr",
+          "configID",
+          "highLoadLimit",
+          "lowLoadLimit",
+          "maxComfort",
+          "middleLoadLimit",
+          "playerSafePointStr",
+          "safePointStr",
+          "sceneID"
+        ],
+        "readable_owner_fields": [
+          "blueprintSlotNameTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "HomeWorldAreaComfortExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "blueprintSlotNameTextMapHash": 92,
+        "nameTextMapHash": 92
+      },
+      "path": "ExcelBinOutput/HomeWorldAreaComfortExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 92,
+      "text_owners": [
+        {
+          "field": "blueprintSlotNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "JMMKFLGCBCC",
+        "OBHAHKPJONP"
+      ],
+      "added_field_names": [
+        "GBFGCLOFHHK",
+        "MPEAAHPJEBF"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "JMMKFLGCBCC",
+          "OBHAHKPJONP",
+          "avatarID",
+          "frontIcon",
+          "furnitureID",
+          "isNPC",
+          "npcID",
+          "quality",
+          "talkIDs"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "showNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "HomeWorldNPCExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descTextMapHash": 125,
+        "showNameTextMapHash": 125
+      },
+      "path": "ExcelBinOutput/HomeWorldNPCExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 125,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "showNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_monster_npc_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "abilityGroup",
+          "affix",
+          "cityList",
+          "clueTextIdList",
+          "configId",
+          "createPosType",
+          "difficulty",
+          "initialPose",
+          "isDisableWandering",
+          "level",
+          "limitTime",
+          "monsterId",
+          "refreshCond",
+          "reviseLevelId",
+          "routeId",
+          "searchPointNum",
+          "suiteId"
+        ],
+        "readable_owner_fields": [
+          "mechanismDesc1TextMapHash",
+          "mechanismDesc2TextMapHash",
+          "mechanismTitle1TextMapHash",
+          "mechanismTitle2TextMapHash",
+          "newsTextTextMapHash",
+          "traitTextTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "HuntingMonsterExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "mechanismDesc1TextMapHash": 137,
+        "mechanismDesc2TextMapHash": 137,
+        "mechanismTitle1TextMapHash": 137,
+        "mechanismTitle2TextMapHash": 137,
+        "newsTextTextMapHash": 137,
+        "traitTextTextMapHash": 137
+      },
+      "path": "ExcelBinOutput/HuntingMonsterExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 137,
+      "text_owners": [
+        {
+          "field": "mechanismDesc1TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "mechanismDesc2TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "mechanismTitle1TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "mechanismTitle2TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "newsTextTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "traitTextTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "icon",
+          "id"
+        ],
+        "readable_owner_fields": [
+          "buffNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "IceCreatureBuffExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "buffNameTextMapHash": 5
+      },
+      "path": "ExcelBinOutput/IceCreatureBuffExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 5,
+      "text_owners": [
+        {
+          "field": "buffNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AMOABBELGKH",
+        "EPFLBCJDDOI"
+      ],
+      "added_field_names": [
+        "BDJJEBJDOHE",
+        "FPOONBOPLLI"
+      ],
+      "boundary": "ice_creature_codex_opaque",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AMOABBELGKH",
+          "EPFLBCJDDOI"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": []
+      },
+      "kind": "IceCreatureCodex",
+      "native_id_field": null,
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/IceCreatureCodexExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [
+        "COHEAHLKKDF",
+        "DBLFGAJHHHG",
+        "DLHADBAPBFI",
+        "DPKIJBOJKEJ",
+        "GEHOBMEIEKB",
+        "ICHBHDIDBDG",
+        "JGHODOOOADJ",
+        "MHOCCALGFIM",
+        "MKKOOIIABJK",
+        "NMAFFHGAMOA"
+      ],
+      "added_field_names": [
+        "CAHBBPFKENI",
+        "CDKPHFHNDFJ",
+        "EIJNPJAALDL",
+        "EOLKKKMHHPN",
+        "IDMFAGMEKKA",
+        "IHENHNNMNKA",
+        "NDJGFGGAEPB",
+        "NMFCEJGCBNP",
+        "PIHGOFJPKFC",
+        "POIANNGGFIF"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "COHEAHLKKDF",
+          "DBLFGAJHHHG",
+          "DLHADBAPBFI",
+          "DPKIJBOJKEJ",
+          "GEHOBMEIEKB",
+          "ICHBHDIDBDG",
+          "JGHODOOOADJ",
+          "MHOCCALGFIM",
+          "MKKOOIIABJK",
+          "NMAFFHGAMOA",
+          "gadgetIdList",
+          "icon",
+          "id",
+          "order",
+          "pushTipsId"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash",
+          "unlockDescTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "IceCreatureExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 36,
+        "nameTextMapHash": 36,
+        "unlockDescTextMapHash": 36
+      },
+      "path": "ExcelBinOutput/IceCreatureExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 36,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "unlockDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "DPKIJBOJKEJ",
+        "EDHDFKCMFJB",
+        "FAAIDDHPDEB",
+        "NBLJPJKFLLH"
+      ],
+      "added_field_names": [
+        "BJNDPBKKANH",
+        "DFGJGBLJKKO",
+        "GOLOOIKLNKP",
+        "PIHGOFJPKFC"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DPKIJBOJKEJ",
+          "EDHDFKCMFJB",
+          "FAAIDDHPDEB",
+          "NBLJPJKFLLH",
+          "id"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "IceCreatureIconExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "nameTextMapHash": 19
+      },
+      "path": "ExcelBinOutput/IceCreatureIconExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 19,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "LGHGOIPJPMB"
+      ],
+      "added_field_names": [
+        "AFLDPGPHHJN"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "LGHGOIPJPMB",
+          "gadgetId",
+          "icon"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash",
+          "unlockDescTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "IceCreatureSkinExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descTextMapHash": 8,
+        "nameTextMapHash": 8,
+        "unlockDescTextMapHash": 8
+      },
+      "path": "ExcelBinOutput/IceCreatureSkinExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 8,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "unlockDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "id",
+          "mainQuestIds",
+          "openDay",
+          "preOtherQuestIds",
+          "preQuestId",
+          "questId",
+          "questType"
+        ],
+        "readable_owner_fields": [
+          "chapterTextMapHash",
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "IrodoriQuestExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "chapterTextMapHash": 8,
+        "descTextMapHash": 8,
+        "nameTextMapHash": 8
+      },
+      "path": "ExcelBinOutput/IrodoriQuestExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 8,
+      "text_owners": [
+        {
+          "field": "chapterTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CMGBOLOAEOI",
+        "KAGFDDOAKFG",
+        "OEPEAAOBGPH",
+        "PPECPDLAPNJ"
+      ],
+      "added_field_names": [
+        "FHOALCANHFJ",
+        "FJOOKLKBODI",
+        "NILPIICMKJD",
+        "PPLDGODPDDP"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CMGBOLOAEOI",
+          "KAGFDDOAKFG",
+          "OEPEAAOBGPH",
+          "PPECPDLAPNJ",
+          "id",
+          "preQuestId"
+        ],
+        "readable_owner_fields": [
+          "markDescTextMapHash",
+          "markTitleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "LanV5GreetingCardNpcExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "markDescTextMapHash": 18,
+        "markTitleTextMapHash": 18
+      },
+      "path": "ExcelBinOutput/LanV5GreetingCardNpcExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 18,
+      "text_owners": [
+        {
+          "field": "markDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "markTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "atmosphereNeed",
+          "chapterIcon",
+          "id",
+          "openDay",
+          "preQuestId",
+          "questId",
+          "questType"
+        ],
+        "readable_owner_fields": [
+          "chapterTextMapHash",
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "LunaRiteQuestExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "chapterTextMapHash": 5,
+        "descTextMapHash": 5,
+        "nameTextMapHash": 5
+      },
+      "path": "ExcelBinOutput/LunaRiteQuestExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 5,
+      "text_owners": [
+        {
+          "field": "chapterTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "FAOOEMEDPOG"
+      ],
+      "added_field_names": [
+        "DOGDJGCEGPH"
+      ],
+      "boundary": "high_value_world_item_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "FAOOEMEDPOG",
+          "id",
+          "isDisuse",
+          "materialId",
+          "questID1",
+          "showOnlyUnlocked",
+          "sortOrder",
+          "type"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash",
+          "questReplaceDesc1TextMapHash",
+          "questReplaceDesc2TextMapHash",
+          "questReplaceName1TextMapHash",
+          "questReplaceName2TextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "MaterialCodexExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 1205,
+        "nameTextMapHash": 1205,
+        "questReplaceDesc1TextMapHash": 1205,
+        "questReplaceDesc2TextMapHash": 1205,
+        "questReplaceName1TextMapHash": 1205,
+        "questReplaceName2TextMapHash": 1205
+      },
+      "path": "ExcelBinOutput/MaterialCodexExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1205,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questReplaceDesc1TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questReplaceDesc2TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questReplaceName1TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questReplaceName2TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_world_item_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "icon",
+          "id",
+          "specialNameLabID",
+          "titleID"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "MonsterDescribeExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "nameTextMapHash": 599
+      },
+      "path": "ExcelBinOutput/MonsterDescribeExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 599,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_monster_npc_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "isInRandomList",
+          "specialNameID",
+          "specialNameLabID"
+        ],
+        "readable_owner_fields": [
+          "specialNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "MonsterSpecialNameExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "specialNameTextMapHash": 1276
+      },
+      "path": "ExcelBinOutput/MonsterSpecialNameExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 1276,
+      "text_owners": [
+        {
+          "field": "specialNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_monster_npc_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "isInverted",
+          "titleID"
+        ],
+        "readable_owner_fields": [
+          "titleNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "MonsterTitleExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "titleNameTextMapHash": 941
+      },
+      "path": "ExcelBinOutput/MonsterTitleExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 941,
+      "text_owners": [
+        {
+          "field": "titleNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "DEDEEIECFBB"
+      ],
+      "added_field_names": [
+        "LDOHCAOJELE"
+      ],
+      "boundary": "high_value_music_game_configuration_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DEDEEIECFBB",
+          "condID",
+          "instrumentID",
+          "levelId",
+          "musicID",
+          "musicTime",
+          "pointID",
+          "watcherList"
+        ],
+        "readable_owner_fields": [
+          "markDescTextMapHash",
+          "markNameTextMapHash",
+          "musicDescTextMapHash",
+          "musicNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "MusicInfoConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "markDescTextMapHash": 21,
+        "markNameTextMapHash": 21,
+        "musicDescTextMapHash": 21,
+        "musicNameTextMapHash": 21
+      },
+      "path": "ExcelBinOutput/MusicInfoConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 21,
+      "text_owners": [
+        {
+          "field": "markDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "markNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "musicDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "musicNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CANKKLPDNCH",
+        "KMHGBJNMJNA",
+        "NDGIOENPPJP"
+      ],
+      "added_field_names": [
+        "APNHPKLGLMP",
+        "FAICMBAJIDJ",
+        "IOCJFMMFKGE"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CANKKLPDNCH",
+          "KMHGBJNMJNA",
+          "NDGIOENPPJP",
+          "id",
+          "perfabPath"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "NatlanTribalQuestActivityExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 6
+      },
+      "path": "ExcelBinOutput/NatlanTribalQuestActivityExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 6,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "BABKFBNIGIM",
+        "BKFNHOPCDAF",
+        "CMGJAAIMNFD",
+        "DBKLIKDEAFJ",
+        "EBGALMCHNJN",
+        "GKKOMOBPOMN",
+        "GNMMOGLHHGE",
+        "IELMEDCIJOO",
+        "INBIOJMLEIF",
+        "JFBCIBAECHP",
+        "KDFHPAEEDPP",
+        "KHHLAJKAPAC",
+        "LLNNMKPHOIO",
+        "MIFMLKNJCAN"
+      ],
+      "added_field_names": [
+        "AAHCKLOPDBK",
+        "BCEDBAMEOFD",
+        "BEFLHFJPFEL",
+        "DEGMDBIMLNP",
+        "GLPCICDGLNO",
+        "HBKCLOHGCEJ",
+        "IEBGJOHPGGH",
+        "IEBMMDACCDP",
+        "JHIBJGJKDLJ",
+        "JMBEBFIAGNG",
+        "KHEAGMILLPC",
+        "LLJJOAEFMFH",
+        "OMDHDKNCIFO",
+        "PNACIOGIAMH"
+      ],
+      "boundary": "naturalist_handbook_text",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "BKFNHOPCDAF",
+          "CMGJAAIMNFD",
+          "IELMEDCIJOO",
+          "KDFHPAEEDPP",
+          "LLNNMKPHOIO",
+          "fetterLevel"
+        ],
+        "readable_owner_fields": [
+          "BABKFBNIGIM",
+          "DBKLIKDEAFJ",
+          "GKKOMOBPOMN",
+          "GNMMOGLHHGE",
+          "INBIOJMLEIF",
+          "JFBCIBAECHP",
+          "KHHLAJKAPAC",
+          "MIFMLKNJCAN"
+        ],
+        "relation_fields": [
+          "avatarId",
+          "EBGALMCHNJN/*/questId"
+        ]
+      },
+      "kind": "NaturalistHandBook",
+      "native_id_field": "avatarId",
+      "owner_root_presence": {
+        "BABKFBNIGIM": 0,
+        "DBKLIKDEAFJ": 0,
+        "GKKOMOBPOMN": 0,
+        "GNMMOGLHHGE": 0,
+        "INBIOJMLEIF": 0,
+        "JFBCIBAECHP": 0,
+        "KHHLAJKAPAC": 0,
+        "MIFMLKNJCAN": 0
+      },
+      "path": "ExcelBinOutput/NaturalistHandBookExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "avatarId",
+          "relation_kind": "naturalist_avatar_observation",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "EBGALMCHNJN/*/questId",
+          "relation_kind": "naturalist_quest_observation",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": [
+        {
+          "field": "BABKFBNIGIM",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "DBKLIKDEAFJ",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "array"
+        },
+        {
+          "field": "GKKOMOBPOMN",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "array"
+        },
+        {
+          "field": "GNMMOGLHHGE",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "array"
+        },
+        {
+          "field": "INBIOJMLEIF",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "array"
+        },
+        {
+          "field": "JFBCIBAECHP",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "KHHLAJKAPAC",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "MIFMLKNJCAN",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "array"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "avatarID",
+          "costElemType",
+          "iconName",
+          "id",
+          "npcType",
+          "subQuestIdList"
+        ],
+        "readable_owner_fields": [
+          "avatarDescriptionTextMapHash",
+          "avatarTitleTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "NpcFirstMetExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "avatarDescriptionTextMapHash": 171,
+        "avatarTitleTextMapHash": 171,
+        "nameTextMapHash": 171
+      },
+      "path": "ExcelBinOutput/NpcFirstMetExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 171,
+      "text_owners": [
+        {
+          "field": "avatarDescriptionTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "avatarTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CMGEIEOLPPL",
+        "ENDBNEAFELH",
+        "FADCOMADLOD",
+        "FCOIGJEDFMP",
+        "GOOHPHJPIKM",
+        "IDKICPJBKLA"
+      ],
+      "added_field_names": [
+        "ACFMCHPBDMG",
+        "CJJODEPIILB",
+        "CMILJGJDNAC",
+        "INIMKGCALEE",
+        "KHENPLCCPDP",
+        "NAOILGGDLNA"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CMGEIEOLPPL",
+          "ENDBNEAFELH",
+          "FADCOMADLOD",
+          "FCOIGJEDFMP",
+          "GOOHPHJPIKM",
+          "IDKICPJBKLA",
+          "addProps",
+          "breakLevel",
+          "coinCost",
+          "costItems",
+          "filterConds",
+          "icon",
+          "isHideLifeProudSkill",
+          "level",
+          "lifeEffectParams",
+          "lifeEffectType",
+          "openConfig",
+          "paramDescList",
+          "paramList",
+          "proudSkillGroupId",
+          "proudSkillId",
+          "proudSkillType"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash",
+          "unlockDescTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ProudSkillExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descTextMapHash": 6469,
+        "nameTextMapHash": 6469,
+        "unlockDescTextMapHash": 6469
+      },
+      "path": "ExcelBinOutput/ProudSkillExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 6469,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "unlockDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "DEILNLAFCFB",
+        "KCGMNLGOGJN"
+      ],
+      "added_field_names": [
+        "EPDLGEJIDPA",
+        "JOFHMOOJBGA"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DEILNLAFCFB",
+          "KCGMNLGOGJN",
+          "number"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "QuestAbyssWarAccountIndexExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descTextMapHash": 10
+      },
+      "path": "ExcelBinOutput/QuestAbyssWarAccountIndexExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 10,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "ANLEABGAEKC",
+        "CAFJNEJJNGF",
+        "CJDDCMOELLM",
+        "DEPDCIDHKFG",
+        "DLINELIJOAM",
+        "EDHPGBEAFNF",
+        "EHNGPOAONPK",
+        "EMPJBNNCDMD",
+        "FNOHHCPFHJH",
+        "GGALCLJOLPF",
+        "HNGIPMKJDKA",
+        "IDCIAEPPGFD",
+        "JAODEBHDIJL",
+        "JHKAOPKIBGE",
+        "NPKPFHMDPDA"
+      ],
+      "added_field_names": [
+        "APMODHMNDGD",
+        "CAFGMLCDPLI",
+        "CEHHCGCPBDG",
+        "DAMBCBFCGIM",
+        "EGOHCBPOBEC",
+        "GBJPLHDDOJM",
+        "IIFDMGPIABI",
+        "IJHPHOLCDFF",
+        "IKEHDAPPHBM",
+        "JIPAFKANGNJ",
+        "KMMLMDONLBC",
+        "MAGOFGNEBHN",
+        "MBBMPFGJEDE",
+        "MDDPOAHMOEL",
+        "MJCCHFKEOOP"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "ANLEABGAEKC",
+          "CAFJNEJJNGF",
+          "CJDDCMOELLM",
+          "DEPDCIDHKFG",
+          "DLINELIJOAM",
+          "EDHPGBEAFNF",
+          "EHNGPOAONPK",
+          "EMPJBNNCDMD",
+          "FNOHHCPFHJH",
+          "GGALCLJOLPF",
+          "HNGIPMKJDKA",
+          "IDCIAEPPGFD",
+          "JAODEBHDIJL",
+          "JHKAOPKIBGE",
+          "NPKPFHMDPDA",
+          "id",
+          "mainQuestId",
+          "pushTipsId"
+        ],
+        "readable_owner_fields": [
+          "titleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "QuestAlchemySimExamExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "titleTextMapHash": 5
+      },
+      "path": "ExcelBinOutput/QuestAlchemySimExamExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 5,
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "FEDCILENDKO",
+        "KMLPOBCABGH",
+        "NLBIEAEIIOG"
+      ],
+      "added_field_names": [
+        "CBPNCHFMIFH",
+        "ELIFAOHEPNF",
+        "HJCCCOBACAN"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "FEDCILENDKO",
+          "KMLPOBCABGH",
+          "NLBIEAEIIOG"
+        ],
+        "readable_owner_fields": [
+          "descriptionTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "QuestAlchemySimPotionRankExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descriptionTextMapHash": 4
+      },
+      "path": "ExcelBinOutput/QuestAlchemySimPotionRankExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 4,
+      "text_owners": [
+        {
+          "field": "descriptionTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "JFBAPAIICDG"
+      ],
+      "added_field_names": [
+        "JLDFAMFPDIC"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "JFBAPAIICDG",
+          "iconHash",
+          "typeId"
+        ],
+        "readable_owner_fields": [
+          "descriptionTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "QuestAlchemySimTypeExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descriptionTextMapHash": 6
+      },
+      "path": "ExcelBinOutput/QuestAlchemySimTypeExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 6,
+      "text_owners": [
+        {
+          "field": "descriptionTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CHNMPMJNCJC",
+        "FPCGKHADGGE"
+      ],
+      "added_field_names": [
+        "CNPDEIKGKMG",
+        "HHGDDADPBEL"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CHNMPMJNCJC",
+          "FPCGKHADGGE",
+          "iconHash",
+          "type"
+        ],
+        "readable_owner_fields": [
+          "descriptionTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "QuestBomberUnitExcelConfigData",
+      "native_id_field": null,
+      "owner_root_presence": {
+        "descriptionTextMapHash": 13,
+        "nameTextMapHash": 13
+      },
+      "path": "ExcelBinOutput/QuestBomberUnitExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 13,
+      "text_owners": [
+        {
+          "field": "descriptionTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "KICFKBEOPAE",
+        "LEHCPNIDKFN",
+        "MGCKKFLOJMM",
+        "NDFMMMPAPIJ"
+      ],
+      "added_field_names": [
+        "CHNFEMMEECM",
+        "CMFLJAJHIBE",
+        "GIAAEFNDJAM",
+        "MGKFNDLKBCI"
+      ],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "KICFKBEOPAE",
+          "LEHCPNIDKFN",
+          "MGCKKFLOJMM",
+          "NDFMMMPAPIJ",
+          "id"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "QuestEventsConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "nameTextMapHash": 5
+      },
+      "path": "ExcelBinOutput/QuestEventsConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 5,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "BEOOKGLNAJF",
+        "FJMFDAOPAPG",
+        "IECKLFDHNBP",
+        "KLCIIEMGBII",
+        "ODFBEAAPKID",
+        "OJHLGBILFBG"
+      ],
+      "added_field_names": [
+        "EBEHIAFHBCN",
+        "ENDPKPFFBGD",
+        "KHNFCJNGPEE",
+        "MCNAJAFFIKC",
+        "NHKIIKFMNPF",
+        "PEKFMOCBPON"
+      ],
+      "boundary": "quest_schedule_story_text",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "BEOOKGLNAJF",
+          "FJMFDAOPAPG",
+          "IECKLFDHNBP",
+          "KLCIIEMGBII",
+          "ODFBEAAPKID",
+          "priority",
+          "storyId"
+        ],
+        "readable_owner_fields": [
+          "OJHLGBILFBG"
+        ],
+        "relation_fields": [
+          "parentQuestId",
+          "startQuestId"
+        ]
+      },
+      "kind": "QuestScheduleStory",
+      "native_id_field": "storyId",
+      "owner_root_presence": {
+        "OJHLGBILFBG": 0
+      },
+      "path": "ExcelBinOutput/QuestScheduleStoryExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "parentQuestId",
+          "relation_kind": "quest_schedule_parent_quest",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "startQuestId",
+          "relation_kind": "quest_schedule_start_quest",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 12,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": [
+        {
+          "field": "OJHLGBILFBG",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "EJOPBEIFBCO",
+        "FGIOEJLEBOA"
+      ],
+      "added_field_names": [
+        "EMKHHCKILOP",
+        "FNAFBDGDBNO"
+      ],
+      "boundary": "quest_schedule_talk_text",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "icon"
+        ],
+        "readable_owner_fields": [
+          "EJOPBEIFBCO",
+          "FGIOEJLEBOA"
+        ],
+        "relation_fields": [
+          "talkId"
+        ]
+      },
+      "kind": "QuestScheduleTalk",
+      "native_id_field": "talkId",
+      "owner_root_presence": {
+        "EJOPBEIFBCO": 0,
+        "FGIOEJLEBOA": 0
+      },
+      "path": "ExcelBinOutput/QuestScheduleTalkExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "exact accepted quest-talk v7 mapped program roots with kind=talk_root",
+          "field": "talkId",
+          "relation_kind": "quest_schedule_talk_root",
+          "resolution": "quest_talk_v7",
+          "shape": "scalar",
+          "target_key": "native_id",
+          "target_sources": null,
+          "target_table": "quest_talk_physical_container"
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 31,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": [
+        {
+          "field": "EJOPBEIFBCO",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "scalar"
+        },
+        {
+          "field": "FGIOEJLEBOA",
+          "owner_role_status": "mapping_unresolved",
+          "shape": "scalar"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "condType",
+          "id",
+          "param1",
+          "param2"
+        ],
+        "readable_owner_fields": [
+          "showTipsTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "QuestSpecialShowConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "showTipsTextMapHash": 16
+      },
+      "path": "ExcelBinOutput/QuestSpecialShowConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 16,
+      "text_owners": [
+        {
+          "field": "showTipsTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "id"
+        ],
+        "readable_owner_fields": [
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "ReliquarySetSchemeExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "nameTextMapHash": 3
+      },
+      "path": "ExcelBinOutput/ReliquarySetSchemeExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3,
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "rq_talk_relation_config",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "beginCond",
+          "beginCondComb",
+          "beginWay",
+          "heroTalk",
+          "id",
+          "priority",
+          "showRandomTalkCount"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": [
+          "nextTalks",
+          "nextRandomTalks",
+          "initDialog",
+          "npcId",
+          "questId"
+        ]
+      },
+      "kind": "RqTalk",
+      "native_id_field": "id",
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/RqTalkExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "nextTalks",
+          "relation_kind": "rq_next_talk",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/RqTalkExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "nextRandomTalks",
+          "relation_kind": "rq_next_random_talk",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/RqTalkExcelConfigData.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "initDialog",
+          "relation_kind": "rq_initial_dialog",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "npcId",
+          "relation_kind": "rq_npc_observation",
+          "resolution": "unresolved",
+          "shape": "array"
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "questId",
+          "relation_kind": "rq_quest_observation",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 151,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [
+        "DFGEKCLDAIE",
+        "HDCDDKBCPIM"
+      ],
+      "added_field_names": [
+        "AEHIENCBOLK",
+        "OAIOFGBDPOG"
+      ],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DFGEKCLDAIE",
+          "HDCDDKBCPIM",
+          "endTransConfigId",
+          "galleryId",
+          "groupID",
+          "groupLinkID",
+          "id",
+          "previewList",
+          "startTransConfigId",
+          "targetWatcher3",
+          "watcher3DropCount",
+          "watcherList"
+        ],
+        "readable_owner_fields": [
+          "levelDescTextMapHash",
+          "levelTitleTextMapHash",
+          "target1TextMapHash",
+          "target2TextMapHash",
+          "target3TextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "SorushTrialHitmanGalleryExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "levelDescTextMapHash": 3,
+        "levelTitleTextMapHash": 3,
+        "target1TextMapHash": 3,
+        "target2TextMapHash": 3,
+        "target3TextMapHash": 3
+      },
+      "path": "ExcelBinOutput/SorushTrialHitmanGalleryExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3,
+      "text_owners": [
+        {
+          "field": "levelDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "levelTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "target1TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "target2TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "target3TextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "cameraPos",
+          "endTransConfigId",
+          "eulerAngle",
+          "galleryId",
+          "groupID",
+          "groupLinkID",
+          "id",
+          "startTransConfigId",
+          "watcherList"
+        ],
+        "readable_owner_fields": [
+          "levelDescTextMapHash",
+          "levelTitleTextMapHash",
+          "picNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "SorushTrialPhotoMatchGalleryExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "levelDescTextMapHash": 6,
+        "levelTitleTextMapHash": 6,
+        "picNameTextMapHash": 6
+      },
+      "path": "ExcelBinOutput/SorushTrialPhotoMatchGalleryExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 6,
+      "text_owners": [
+        {
+          "field": "levelDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "levelTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "picNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_quest_story_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "condID",
+          "id",
+          "questId"
+        ],
+        "readable_owner_fields": [
+          "questDescTextMapHash",
+          "questNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "SorushTrialQuestExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "questDescTextMapHash": 12,
+        "questNameTextMapHash": 12
+      },
+      "path": "ExcelBinOutput/SorushTrialQuestExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 12,
+      "text_owners": [
+        {
+          "field": "questDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "questNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "endTransConfigId",
+          "galleryId",
+          "groupID",
+          "groupLinkID",
+          "id",
+          "startTransConfigId",
+          "watcherList"
+        ],
+        "readable_owner_fields": [
+          "levelDescTextMapHash",
+          "levelTitleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "SorushTrialRaceGalleryExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "levelDescTextMapHash": 3,
+        "levelTitleTextMapHash": 3
+      },
+      "path": "ExcelBinOutput/SorushTrialRaceGalleryExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 3,
+      "text_owners": [
+        {
+          "field": "levelDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "levelTitleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "talk_excel_relation_config",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "activeMode",
+          "beginCond",
+          "beginCondComb",
+          "beginWay",
+          "checkActionAfter",
+          "crowdLOD0List",
+          "decoratorID",
+          "disableTalkReview",
+          "dontBlockDaily",
+          "enableCameraDisplacement",
+          "extraLoadMarkId",
+          "finishExec",
+          "forceNpcNotDestroy",
+          "heroRuleId",
+          "heroTalk",
+          "id",
+          "ignoreDragonTalkRule",
+          "isEnableNoBlackInter",
+          "isShowAdventureGlossary",
+          "linkBehaviorGrpId",
+          "loadType",
+          "lockGameTime",
+          "lowPriority",
+          "newTalkFinishTime",
+          "onlyQuestNpc",
+          "participantId",
+          "performCfg",
+          "prePerformCfg",
+          "priority",
+          "questIdleTalk",
+          "randomTalkPos",
+          "randomTalkPriorityList",
+          "removeDuplicatedRandomTalk",
+          "showRandomTalkCount",
+          "stayFreeStyle",
+          "talkMarkType"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": [
+          "nextTalks",
+          "nextRandomTalks",
+          "initDialog",
+          "npcId",
+          "questId"
+        ]
+      },
+      "kind": "TalkExcelConfigData_0.json",
+      "native_id_field": "id",
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/TalkExcelConfigData_0.json",
+      "relations": [
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "nextTalks",
+          "relation_kind": "talk_next",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/TalkExcelConfigData_0.json",
+            "ExcelBinOutput/TalkExcelConfigData_1.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "nextRandomTalks",
+          "relation_kind": "talk_next_random",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/TalkExcelConfigData_0.json",
+            "ExcelBinOutput/TalkExcelConfigData_1.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "initDialog",
+          "relation_kind": "talk_initial_dialog",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "npcId",
+          "relation_kind": "talk_npc_observation",
+          "resolution": "unresolved",
+          "shape": "array"
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "questId",
+          "relation_kind": "talk_quest_observation",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        }
+      ],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 23084,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [
+        "isShowAdventureGlossary"
+      ],
+      "boundary": "talk_excel_relation_config",
+      "carried_forward": false,
+      "completion_outcome": "terminal_unresolved_after_complete_processing",
+      "excluded_event16_ordinals": [
+        2887,
+        2888,
+        2889,
+        2890,
+        2891,
+        2892,
+        2893,
+        2894,
+        2895,
+        2896,
+        2897,
+        2898,
+        2899,
+        2900,
+        2901,
+        2902,
+        2903,
+        2904,
+        2905,
+        2906,
+        2907,
+        2908,
+        2909,
+        2910,
+        2911,
+        2912,
+        2913,
+        2914,
+        2915,
+        2916,
+        2917,
+        2918,
+        2936,
+        2937,
+        2938,
+        2939,
+        2940,
+        2941,
+        2942,
+        2943,
+        2944,
+        2945,
+        2946,
+        2947
+      ],
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "activeMode",
+          "beginCond",
+          "beginCondComb",
+          "beginWay",
+          "checkActionAfter",
+          "crowdLOD0List",
+          "decoratorID",
+          "disableTalkReview",
+          "dontBlockDaily",
+          "enableCameraDisplacement",
+          "extraLoadMarkId",
+          "finishExec",
+          "forceNpcNotDestroy",
+          "heroRuleId",
+          "heroTalk",
+          "id",
+          "ignoreDragonTalkRule",
+          "isEnableNoBlackInter",
+          "linkBehaviorGrpId",
+          "loadType",
+          "lockGameTime",
+          "lowPriority",
+          "newTalkFinishTime",
+          "onlyQuestNpc",
+          "participantId",
+          "performCfg",
+          "prePerformCfg",
+          "priority",
+          "questIdleTalk",
+          "randomTalkPos",
+          "randomTalkPriorityList",
+          "removeDuplicatedRandomTalk",
+          "showRandomTalkCount",
+          "stayFreeStyle",
+          "talkMarkHideList",
+          "talkMarkType"
+        ],
+        "readable_owner_fields": [],
+        "relation_fields": [
+          "nextTalks",
+          "nextRandomTalks",
+          "initDialog",
+          "npcId",
+          "questId"
+        ]
+      },
+      "kind": "TalkExcelConfigData_1.json",
+      "native_id_field": "id",
+      "owner_root_presence": {},
+      "path": "ExcelBinOutput/TalkExcelConfigData_1.json",
+      "relations": [
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "nextTalks",
+          "relation_kind": "talk_next",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/TalkExcelConfigData_0.json",
+            "ExcelBinOutput/TalkExcelConfigData_1.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "complete local physical namespace",
+          "field": "nextRandomTalks",
+          "relation_kind": "talk_next_random",
+          "resolution": "local",
+          "shape": "array",
+          "target_key": "id",
+          "target_sources": [
+            "ExcelBinOutput/TalkExcelConfigData_0.json",
+            "ExcelBinOutput/TalkExcelConfigData_1.json"
+          ],
+          "target_table": null
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "initDialog",
+          "relation_kind": "talk_initial_dialog",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "npcId",
+          "relation_kind": "talk_npc_observation",
+          "resolution": "unresolved",
+          "shape": "array"
+        },
+        {
+          "candidate_namespace": "namespace audited but semantic target identity not source-bound",
+          "field": "questId",
+          "relation_kind": "talk_quest_observation",
+          "resolution": "unresolved",
+          "shape": "scalar"
+        }
+      ],
+      "selection_rule": "complete 7.1 array minus 44 exact Event16 physical coordinates",
+      "source_row_count": 23084,
+      "source_row_denominator": 21973,
+      "terminal_unresolved_reason": "complete physical/owner/relation observation processing retains unresolved field roles or target namespaces without inference",
+      "text_owners": []
+    },
+    {
+      "absent_historical_field_names": [
+        "ACJKGGDHIMF",
+        "ADLKPPFNCCB",
+        "GPCOJHLAMLH",
+        "JKLPAGCNNHH",
+        "KKJDFJMLMBA",
+        "MFJCLHGDLBP",
+        "MPDICFKADOO",
+        "NDDFDHJNLFN",
+        "OAMNKLDMLDN",
+        "OKIHPPDEGNC",
+        "PBHHGDCCNDH"
+      ],
+      "added_field_names": [
+        "DJKLMIGBHIL",
+        "EGKBLLIFBCB",
+        "GIGABHHHIMF",
+        "HCEPKLEPJPD",
+        "IDFIALNFNMC",
+        "KLAJMNCOEIJ",
+        "KOHCBGDKMPG",
+        "NPABKPPDFPL",
+        "PAFGDGOCNHF",
+        "PHCGJCFENJP",
+        "PIHHHIMPCAM"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "ACJKGGDHIMF",
+          "ADLKPPFNCCB",
+          "GPCOJHLAMLH",
+          "JKLPAGCNNHH",
+          "KKJDFJMLMBA",
+          "MFJCLHGDLBP",
+          "MPDICFKADOO",
+          "NDDFDHJNLFN",
+          "OAMNKLDMLDN",
+          "OKIHPPDEGNC",
+          "PBHHGDCCNDH",
+          "id",
+          "prefabPath"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash",
+          "unlockDescTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "TpsWeaponAccessoryExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 20,
+        "nameTextMapHash": 20,
+        "unlockDescTextMapHash": 20
+      },
+      "path": "ExcelBinOutput/TpsWeaponAccessoryExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 20,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "unlockDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "CAHBCEHOEMD",
+        "CPFNONECDLA",
+        "FOOLPPAIJNP",
+        "GGIJOAEGKOF",
+        "GJHNINLLOCC",
+        "GNNJDMNPHKB",
+        "IGIFBOOLHIF",
+        "IPGJPNJJGBE",
+        "JKEDHMGKADO",
+        "JKLPAGCNNHH",
+        "KJIEOOOIDNC",
+        "MIMJOGOFHEI",
+        "NDDFDHJNLFN",
+        "NHKLELOIFHE"
+      ],
+      "added_field_names": [
+        "ANPKGOFBHLI",
+        "AOCDONCFKNA",
+        "BMPEDGJECGI",
+        "DJEFBHIOPOM",
+        "FNFHHMPAEJL",
+        "KHHMMJKEIOF",
+        "KOOADAKKIAK",
+        "MBEIANPDCHO",
+        "MMAHLBBNDCH",
+        "MNOEGOHMEMG",
+        "NNJGEAPMJFL",
+        "ODMHOIGDPEP",
+        "PHCGJCFENJP",
+        "PIHHHIMPCAM",
+        "globalItemLimit"
+      ],
+      "boundary": "high_value_character_readable_config",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "CAHBCEHOEMD",
+          "CPFNONECDLA",
+          "FOOLPPAIJNP",
+          "GGIJOAEGKOF",
+          "GJHNINLLOCC",
+          "GNNJDMNPHKB",
+          "IGIFBOOLHIF",
+          "IPGJPNJJGBE",
+          "JKEDHMGKADO",
+          "JKLPAGCNNHH",
+          "KJIEOOOIDNC",
+          "MIMJOGOFHEI",
+          "NDDFDHJNLFN",
+          "NHKLELOIFHE",
+          "gadgetId",
+          "icon",
+          "id",
+          "itemType",
+          "rank",
+          "rankLevel",
+          "skillId",
+          "weight"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "nameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "TpsWeaponExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 10,
+        "nameTextMapHash": 10
+      },
+      "path": "ExcelBinOutput/TpsWeaponExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 10,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "HFOAEJBMIPP"
+      ],
+      "added_field_names": [
+        "DFJDNJNLHDP"
+      ],
+      "boundary": "high_value_readable_tutorial_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "HFOAEJBMIPP",
+          "id"
+        ],
+        "readable_owner_fields": [
+          "typeNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "UgcTutorialExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "typeNameTextMapHash": 2
+      },
+      "path": "ExcelBinOutput/UgcTutorialExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 2,
+      "text_owners": [
+        {
+          "field": "typeNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [],
+      "added_field_names": [],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "branchList",
+          "duration",
+          "id",
+          "npcId",
+          "rewardSkillList",
+          "talkId"
+        ],
+        "readable_owner_fields": [
+          "talkDescTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "VintageMarketNpcEventExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "talkDescTextMapHash": 6
+      },
+      "path": "ExcelBinOutput/VintageMarketNpcEventExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 6,
+      "text_owners": [
+        {
+          "field": "talkDescTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "DGJIFMOFMLF",
+        "EHHCHPGPHEN",
+        "ENDJIAGANPH",
+        "LCCGHDEBJDK",
+        "PLAMGBIMBOH"
+      ],
+      "added_field_names": [
+        "EBOFNLMDEJC",
+        "GEBLJONICEL",
+        "HIBABOPPBMD",
+        "HJLEKOMJCCI",
+        "MLKKIHLMALF"
+      ],
+      "boundary": "high_value_world_npc_catalog_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "DGJIFMOFMLF",
+          "EHHCHPGPHEN",
+          "ENDJIAGANPH",
+          "LCCGHDEBJDK",
+          "PLAMGBIMBOH",
+          "areaID1",
+          "areaID2",
+          "areaOffset",
+          "areaType",
+          "elementType",
+          "guideEntrancePoint",
+          "guideExitPoint",
+          "id",
+          "isSpecialGuide",
+          "minimapScale",
+          "sceneID",
+          "showTips",
+          "teamAbilityGroupList",
+          "terrainType",
+          "towerPointId"
+        ],
+        "readable_owner_fields": [
+          "areaNameTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "WorldAreaConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "areaNameTextMapHash": 597
+      },
+      "path": "ExcelBinOutput/WorldAreaConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 597,
+      "text_owners": [
+        {
+          "field": "areaNameTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "absent_historical_field_names": [
+        "AGMEFJGPKOB",
+        "FDABBNOOKGE"
+      ],
+      "added_field_names": [
+        "CFMGKGCALAD",
+        "CPPGOMFOOJB"
+      ],
+      "boundary": "high_value_gallery_archive_text",
+      "carried_forward": true,
+      "completion_outcome": "fully_covered",
+      "historical_field_classification": {
+        "raw_or_opaque_fields": [
+          "AGMEFJGPKOB",
+          "FDABBNOOKGE",
+          "icon",
+          "id",
+          "type"
+        ],
+        "readable_owner_fields": [
+          "descTextMapHash",
+          "titleTextMapHash"
+        ],
+        "relation_fields": []
+      },
+      "kind": "WorldVideoSheetExcelConfigData",
+      "native_id_field": "id",
+      "owner_root_presence": {
+        "descTextMapHash": 23,
+        "titleTextMapHash": 23
+      },
+      "path": "ExcelBinOutput/WorldVideoSheetExcelConfigData.json",
+      "relations": [],
+      "selection_rule": "complete 7.1 top-level array",
+      "source_row_count": 23,
+      "text_owners": [
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        },
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    }
+  ],
+  "textmaps": {
+    "CHS": {
+      "main": "TextMap/TextMapCHS.json",
+      "medium": "TextMap/TextMap_MediumCHS.json"
+    },
+    "EN": {
+      "main": "TextMap/TextMapEN.json",
+      "medium": "TextMap/TextMap_MediumEN.json"
+    },
+    "JP": {
+      "main": "TextMap/TextMapJP.json",
+      "medium": "TextMap/TextMap_MediumJP.json"
+    }
+  }
+}

@@ -11,7 +11,7 @@ namespace Lore
 {
     partial class Wizard
     {
-        const string AccessName = "Genshin-Lore-Research-7.2.glrkey";
+        const string AccessName = "Genshin-Lore-Research-7.3.glrkey";
         string accessPath = "", accessHash = "", accessBase = "";
         long basicBytes, extraBytes;
         bool? quickSemantic;
@@ -40,7 +40,7 @@ namespace Lore
                     using (var reader = new BinaryReader(stream)) bytes = reader.ReadBytes((int)stream.Length);
                 }
                 var ticket = Json.Deserialize<Dictionary<string, object>>(Utf8.GetString(bytes).TrimStart('\uFEFF'));
-                if ((string)ticket["format"] != "glr-quick-7.2-v1" ||
+                if ((string)ticket["format"] != "glr-quick-7.3-v1" ||
                     !Regex.IsMatch((string)ticket["key"], @"\A[0-9a-f]{64}\z")) return false;
                 var origin = (string)ticket["base"];
                 if (origin.Length > 1024 || !Regex.IsMatch(origin, @"\A[A-Za-z0-9:/._~\[\]-]+\z") ||
@@ -102,7 +102,7 @@ namespace Lore
             Require(AccessPreview() && previous == accessHash, "请检查下载凭证。文件变更后需要重新选择。");
             Require(!opt.semantic || extraBytes > 0, "此凭证仅包含基础资料，请关闭语义检索。");
             Require(Absolute(opt.dataDir), "请指定本地资料目录。");
-            var location = Path.Combine(opt.dataDir, opt.semantic ? "quick-7.2" : "quick-7.2-basic");
+            var location = Path.Combine(opt.dataDir, opt.semantic ? "quick-7.3" : "quick-7.3-basic");
             Require(!Directory.Exists(location) && !File.Exists(location),
                 "此目录已有快速安装资料，请使用已有数据库或另选目录。");
             opt.config = Path.Combine(location, "runtime-config.json");

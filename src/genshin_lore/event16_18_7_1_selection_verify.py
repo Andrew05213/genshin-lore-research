@@ -149,11 +149,12 @@ def verify(root: Path, scope_path: Path, artifact: Path):
                     raise ValueError('Event selector EchoShell list shape')
                 namespace.update(values)
         wanted_dialog = {ordinal for ordinal, data, _ in dialog if data.get('GFLDJMJKIKE') in dialogs}
-        wanted_reminder = {ordinal for ordinal, data, _ in reminder if data.get('id') in reminders}
+        reminder_key = 'LAJGDDBHHPP' if scope['snapshot_id'].split(':')[1] == '7.3' else 'id'
+        wanted_reminder = {ordinal for ordinal, data, _ in reminder if data.get(reminder_key) in reminders}
         wanted_talk = {ordinal for ordinal, data, _ in talk if data.get('initDialog') in dialogs}
         if {dialog[i][1]['GFLDJMJKIKE'] for i in wanted_dialog} != dialogs:
             raise ValueError('Event selector Dialog target-space incomplete')
-        if {reminder[i][1]['id'] for i in wanted_reminder} != reminders:
+        if {reminder[i][1][reminder_key] for i in wanted_reminder} != reminders:
             raise ValueError('Event selector Reminder target-space incomplete')
         target_rows = {}
         for path, source_rows, target_db, target_release in (

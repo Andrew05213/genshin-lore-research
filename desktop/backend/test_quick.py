@@ -33,7 +33,7 @@ def make(tmp_path, monkeypatch, semantic=True):
     folder = tmp_path / "ciphertext"
     access = tmp_path / "private" / quick.KEY_NAME
     with patch.object(offline, "qualify") as qualify:
-        build_quick.create(config, folder, access, "https://storage.example/7.2", level=1)
+        build_quick.create(config, folder, access, "https://storage.example/7.3", level=1)
         qualify.assert_called_once()
     return config, folder, access
 

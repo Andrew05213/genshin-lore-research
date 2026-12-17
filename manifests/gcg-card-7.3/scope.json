@@ -1,0 +1,85 @@
+{
+  "contract": "gcg-card-source-7.3-v1",
+  "corpus_complete": "two declared primary files and six pinned TextMaps only",
+  "files": [
+    {
+      "blob": "58dd1e29640acf5e4534f851a2229e41554c4c20",
+      "path": "ExcelBinOutput/GCGDeckCardExcelConfigData.json",
+      "sha256": "e13af3d1d356f9f2744422ac0b8bee4974f0236fe651bb281e074be2fdf3c56b",
+      "size_bytes": 243280
+    },
+    {
+      "blob": "154e2c6180c3857689bd6809d04fbdd00e759303",
+      "path": "ExcelBinOutput/GCGCardFaceExcelConfigData.json",
+      "sha256": "326ecdfebe70be1806b1303a6064d8e43bd6efef58b86cc106147d97683ce5cf",
+      "size_bytes": 337453
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "primary_rows": [
+    642,
+    1284
+  ],
+  "product_accepted": false,
+  "relationships": {
+    "card_face.cardId": "all physical DeckCard rows with id equal to explicit cardId locator",
+    "deck_card.faceIdList": "all physical CardFace rows with id equal to each explicit face-list locator"
+  },
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "status": "source_contract_generated_not_qualified",
+  "text_fields": {
+    "card_face": [
+      "nameTextMapHash",
+      "descTextMapHash",
+      "lockTipTextMapHash"
+    ],
+    "deck_card": [
+      "storyTitleTextMapHash",
+      "storyDescTextMapHash",
+      "accessDescTextMapHash"
+    ]
+  },
+  "text_lookup": "all main physical pairs; Medium only if no main candidate"
+}
