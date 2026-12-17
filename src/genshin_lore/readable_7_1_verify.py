@@ -137,8 +137,9 @@ def verify(source_root, scope_path, artifact_path, r0_artifact, document_artifac
         if present:
             candidate_rows.append((identity("readable71-candidate", rid, target), rid, files[target], target, r0_map[target][0]))
 
+    localization_id = "LAJGDDBHHPP" if version == "7.3" else "id"
     for ordinal, row in enumerate(localization):
-        require(isinstance(row, dict) and type(row.get("id")) is int, "Localization row shape")
+        require(isinstance(row, dict) and type(row.get(localization_id)) is int, "Localization row shape")
         for key, value in row.items():
             if not isinstance(value, str) or not value.startswith("ART/UI/Readable/"):
                 continue

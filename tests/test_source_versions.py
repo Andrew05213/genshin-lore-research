@@ -150,6 +150,15 @@ def test_new_quest_shapes_do_not_guess_unknown_fields_or_speaker(version):
     assert "speaker" not in result
 
 
+@pytest.mark.parametrize("version", ["7.1", "7.2", "7.3"])
+def test_subtitle_scope_uses_exact_git_path_order(version):
+    root = Path(__file__).resolve().parents[1] / "manifests"
+    scope = json.loads((root / f"direct-text-{version}/subtitle-scope.json").read_bytes())
+    paths = [item["path"] for item in scope["files"]]
+    assert paths == sorted(set(paths))
+    assert len(paths) == scope["file_denominator"]
+
+
 def test_73_contract_cross_references_are_portable_and_sealed():
     root = Path(__file__).resolve().parents[1]
     manifests = root / "manifests"

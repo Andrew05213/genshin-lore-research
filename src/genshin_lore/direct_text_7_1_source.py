@@ -21,12 +21,13 @@ def pinned_tree(root:Path,commit=COMMIT)->dict[str,str]:
  return {line.split('\t',1)[1]:line.split()[2] for line in out.splitlines() if line}
 def inventory(root:Path,tree_name:str,commit=COMMIT)->list[dict]:
  pinned=pinned_tree(root,commit);rows=[]
- for path in sorted((root/tree_name).rglob('*')):
+ for path in (root/tree_name).rglob('*'):
   if not path.is_file():continue
   rel=path.relative_to(root).as_posix();raw=path.read_bytes();actual=blob_oid(raw)
   if pinned.get(rel)!=actual:raise ValueError('actual bytes do not match pinned Git blob: '+rel)
   rows.append({'path':rel,'size_bytes':len(raw),'sha256':sha_bytes(raw),'blob':actual})
- return rows
+ # Match the oracle's case-sensitive Git path order on Windows and POSIX.
+ return sorted(rows,key=lambda row:row['path'])
 def implementation_seals(repo:Path,paths)->dict[str,str]:return {p:sha_file(repo/p) for p in paths}
 def split_lines(raw:bytes):
  text=raw.decode('utf-8');offset=0
