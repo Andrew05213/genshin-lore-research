@@ -1,9 +1,60 @@
 """Operating-system primitives shared by source builds, not evidence logic."""
 from __future__ import annotations
 
+from collections import deque
+from collections.abc import Iterable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import time
+
+
+_PREFETCH_BYTES = 256 * 1024
+
+
+def _read_small_file(path: Path) -> bytes | None:
+    # Never queue a whole TextMap or rely on an earlier stat to bound memory.
+    with path.open("rb") as stream:
+        raw = stream.read(_PREFETCH_BYTES + 1)
+    return raw if len(raw) <= _PREFETCH_BYTES else None
+
+
+def ordered_file_bytes(
+    root: Path, names: Iterable[str], *, workers: int | None = None,
+) -> Iterator[tuple[str, bytes]]:
+    """Overlap Windows file-open latency for an already qualified inventory.
+
+    Each pass opens its own files. Deliver bytes and errors in inventory order,
+    with at most two requests per worker outstanding. Oversize files are read
+    in full only as the caller reaches them. No parsing or SQLite in workers.
+    """
+    if workers is None:
+        workers = min(16, (os.cpu_count() or 1) * 2) if os.name == "nt" else 1
+    if workers < 1:
+        raise ValueError("file reader count must be positive")
+    if workers == 1:
+        for name in names:
+            yield name, (root / name).read_bytes()
+        return
+
+    pending = deque()
+    iterator = iter(names)
+    with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="source-io") as pool:
+        try:
+            while True:
+                while len(pending) < 2 * workers:
+                    name = next(iterator, None)
+                    if name is None:
+                        break
+                    pending.append((name, pool.submit(_read_small_file, root / name)))
+                if not pending:
+                    break
+                name, future = pending.popleft()
+                raw = future.result()
+                yield name, raw if raw is not None else (root / name).read_bytes()
+        finally:
+            for _, future in pending:
+                future.cancel()
 
 
 def lock_exclusive(descriptor, *, blocking=True):

@@ -6,6 +6,7 @@ import sqlite3
 import subprocess
 from pathlib import Path
 
+from genshin_lore.platform_io import ordered_file_bytes
 from genshin_lore.research_index import sha256_file
 
 
@@ -46,6 +47,8 @@ def verify(source, artifact, dependency, expected_seal, *, snapshot_id='anime-ga
     before = sha256_file(artifact)
     db=sqlite3.connect(artifact.as_uri()+'?mode=ro&immutable=1',uri=True);db.row_factory=sqlite3.Row
     dep=sqlite3.connect(dependency.as_uri()+'?mode=ro&immutable=1',uri=True);dep.row_factory=sqlite3.Row
+    db.execute('PRAGMA cache_size=-65536')
+    dep.execute('PRAGMA cache_size=-65536')
     release=json.loads(db.execute('SELECT manifest_json FROM talk_physical_release').fetchone()[0]);qualified=release['dependency']['artifact']
     if sha256_file(dependency)!=qualified['sha256'] or dependency.stat().st_size!=qualified['size_bytes']:
         raise ValueError('Quest/Talk dependency drift')
@@ -56,8 +59,8 @@ def verify(source, artifact, dependency, expected_seal, *, snapshot_id='anime-ga
     rows=list(db.execute('SELECT * FROM talk_physical_file ORDER BY source_path'))
     if {r['source_path'] for r in rows}!=set(blobs):raise ValueError('full Talk path set mismatch')
     nr=nc=terminal=0
-    for r in rows:
-        raw=(source/r['source_path']).read_bytes()
+    contents = ordered_file_bytes(source, (row['source_path'] for row in rows))
+    for r, (_, raw) in zip(rows, contents, strict=True):
         if (r['source_blob_oid'],r['source_sha256'],r['size_bytes'])!=(blobs[r['source_path']],hashlib.sha256(raw).hexdigest(),len(raw)) or hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=blobs[r['source_path']]:
             raise ValueError('Talk source bytes/blob drift')
         old=dep.execute("SELECT * FROM physical_container WHERE source_path=? AND pointer='/'",(r['source_path'],)).fetchone()

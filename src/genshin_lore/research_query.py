@@ -169,7 +169,7 @@ class ResearchQuery:
         _sha_bound(
             prov, self.manifest["provenance_dependency"], "R0 provenance dependency"
         )
-        r0db = sqlite3.connect(f"file:{prov}?mode=ro&immutable=1", uri=True)
+        r0db = sqlite3.connect(prov.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
         self.r0_provenance = {
             str(p): str(s)
             for p, s in r0db.execute(
@@ -186,7 +186,7 @@ class ResearchQuery:
         self.index_path = index_path
         self.index_sha256 = profile["derived_index"]["sha256"]
         self.db = sqlite3.connect(
-            f"file:{index_path}?mode=ro&immutable=1", uri=True, check_same_thread=False
+            index_path.resolve().as_uri() + "?mode=ro&immutable=1", uri=True, check_same_thread=False
         )
         self.db.row_factory = sqlite3.Row
         rel = self.db.execute("select * from corpus_release where id=1").fetchone()
@@ -476,7 +476,7 @@ class ResearchQuery:
         with self.source_lock:
             if key not in self.sources:
                 self.sources[key] = sqlite3.connect(
-                    f"file:{p}?mode=ro&immutable=1", uri=True, check_same_thread=False
+                    p.resolve().as_uri() + "?mode=ro&immutable=1", uri=True, check_same_thread=False
                 )
                 self.sources[key].row_factory = sqlite3.Row
             return self.sources[key]

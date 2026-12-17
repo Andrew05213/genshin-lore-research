@@ -116,7 +116,7 @@ def native26(tmp_path_factory):
         if ref == 'HEAD^{tree}':
             return source_checks.TREE
         assert ref.startswith(source_checks.COMMIT + ':')
-        return source_checks.git_blob(source / ref.split(':',1)[1])
+        return '\n'.join(source_checks.git_blob(source / item.split(':',1)[1]) for item in argv[4:])
 
     # Synthetic JSON cannot have the upstream game's Git identity. Only these
     # replies are replaced: byte seals, parsing, source denominators, SQL,

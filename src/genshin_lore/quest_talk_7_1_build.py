@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-from .platform_io import peak_rss_bytes
+from .platform_io import ordered_file_bytes, peak_rss_bytes
 import sqlite3
 import subprocess
 import tempfile
@@ -102,12 +102,11 @@ def _preflight(root: Path, scope: dict) -> tuple[dict[str, str], list[str], list
     return blobs, quest, talk
 
 
-def _source_bytes(root: Path, path: str, expected_blob: str) -> tuple[bytes, str]:
-    raw = (root / path).read_bytes()
+def _checked_digest(raw: bytes, path: str, expected_blob: str) -> str:
     blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
     if blob != expected_blob:
         raise ValueError("source bytes differ from exact pinned Git tree: " + path)
-    return raw, sha256(raw)
+    return sha256(raw)
 
 
 def _heartbeat(phase: str, counts: Counter, last: list[float]) -> None:
@@ -122,7 +121,8 @@ def _textmaps(root: Path, scope: dict, wanted: set[str], blobs: dict[str, str], 
     resolved = {locale: defaultdict(list) for locale in LOCALES}
     for item in scope["textmap_shards"]:
         path = item["path"]
-        raw, digest = _source_bytes(root, path, blobs[path])
+        raw = (root / path).read_bytes()
+        digest = _checked_digest(raw, path, blobs[path])
         if len(raw) != item["size_bytes"] or digest != item["sha256"]:
             raise ValueError("7.1 TextMap seal mismatch: " + path)
         conn.execute("INSERT INTO textmap_shard VALUES(?,?,?,?,?,?,?)", (
@@ -178,26 +178,31 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
         conn.execute("PRAGMA journal_mode=OFF")
         conn.execute("PRAGMA synchronous=OFF")
         conn.execute("PRAGMA foreign_keys=ON")
+        # Random hash keys touch many index leaves. Keep the hot pages in
+        # this staging connection, up to 256 MiB, through the integrity checks.
+        conn.execute("PRAGMA cache_size=-262144")
         conn.executescript(SCHEMA.read_text())
         talk_roots = defaultdict(list)
         node_ids = defaultdict(list)
         local_nodes = defaultdict(lambda: defaultdict(list))
         wanted_hashes = set()
 
-        def insert_source(path: str, kind: str) -> tuple[bytes, dict]:
-            raw, digest = _source_bytes(root, path, blobs[path])
+        def insert_source(path: str, kind: str, raw: bytes):
+            digest = _checked_digest(raw, path, blobs[path])
             source_hashes[path] = digest
             conn.execute("INSERT INTO source_file VALUES(?,?,?,?,?,?,?)", (
                 path, SNAPSHOT, kind, blobs[path], digest, len(raw), raw,
             ))
-            return raw, json.loads(raw.decode("utf-8-sig"))
+            return json.loads(raw.decode("utf-8-sig"))
 
         def insert_container(path: str, pointer: str, kind: str, mapping: str, native, raw_value) -> str:
             cid = identity("qt71-container", run, path, pointer)
-            raw = (root / path).read_bytes() if pointer == "/" else canonical(raw_value).encode()
+            # Bind the root to the exact checked bytes stored in source_file.
+            # The final source reread and independent oracle remain separate.
+            digest = source_hashes[path] if pointer == "/" else sha256(canonical(raw_value).encode())
             conn.execute("INSERT INTO physical_container VALUES(?,?,?,?,?,?,?,?)", (
                 cid, run, path, pointer, kind, mapping,
-                None if native is None else str(native), sha256(raw),
+                None if native is None else str(native), digest,
             ))
             counters[kind] += 1
             return cid
@@ -217,8 +222,8 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
                 wanted_hashes.add(str(item["text_hash"]))
             counters["talk_nodes"] += 1
 
-        for path in quest_paths:
-            raw, doc = insert_source(path, "quest")
+        for path, raw in ordered_file_bytes(root, quest_paths):
+            doc = insert_source(path, "quest", raw)
             decoded = decode_quest(doc, source_version=game_version)
             if decoded["children_field_status"] == "source_field_absent":
                 states["quest_child_field_absent"] += 1
@@ -244,8 +249,8 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
             _heartbeat("quest", counters, heartbeat)
 
         old_shapes = json.loads((ROOT / "manifests/quest-talk-physical/shapes-v1.json").read_text())["shapes"]
-        for path in talk_paths:
-            raw, doc = insert_source(path, "talk")
+        for path, raw in ordered_file_bytes(root, talk_paths):
+            doc = insert_source(path, "talk", raw)
             decoded = decode_talk(doc, old_shapes, source_version=game_version)
             if decoded["kind"] == "talk_root_no_id":
                 states["talk_root_no_native_id"] += 1
@@ -263,7 +268,8 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
             counters["talk_files"] += 1
             _heartbeat("talk", counters, heartbeat)
 
-        main_raw, main_rows = insert_source(MAIN_QUEST, "main_quest")
+        main_raw = (root / MAIN_QUEST).read_bytes()
+        main_rows = insert_source(MAIN_QUEST, "main_quest", main_raw)
         if len(main_raw) != scope["main_quest_source"]["size_bytes"] or source_hashes[MAIN_QUEST] != scope["main_quest_source"]["sha256"]:
             raise ValueError("7.1 MainQuest support source seal mismatch")
         if not isinstance(main_rows, list):
@@ -329,8 +335,8 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
                 raise ValueError("silent source skip in " + key)
         if any(Path(str(output) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
             raise ValueError("candidate target sidecar appeared")
-        for path, digest in source_hashes.items():
-            if file_sha256(root / path) != digest:
+        for path, raw in ordered_file_bytes(root, source_hashes):
+            if sha256(raw) != source_hashes[path]:
                 raise ValueError("source bytes drifted during 7.1 Quest/Talk build: " + path)
         for item in scope["textmap_shards"]:
             if file_sha256(root / item["path"]) != item["sha256"]:

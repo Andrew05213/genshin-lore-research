@@ -29,20 +29,6 @@ def _absolute(value: str | Path) -> Path:
     return Path(os.path.abspath(os.fspath(value)))
 
 
-def _aliases(left: Path, right: Path) -> bool:
-    if left == right:
-        return True
-    try:
-        if left.resolve(strict=False) == right.resolve(strict=False):
-            return True
-    except (OSError, RuntimeError):
-        pass
-    try:
-        return os.path.samefile(left, right)
-    except (FileNotFoundError, OSError):
-        return False
-
-
 DERIVED_SUFFIXES = ("-journal", "-wal", "-shm", ".lock")
 
 
@@ -64,12 +50,30 @@ def _assert_path_graph(semantic_paths: Iterable[tuple[str, Path]]) -> None:
     graph = _path_graph(semantic_paths)
     for label, path in graph:
         _assert_no_symlink_components(path, label)
-    for index, (left_name, left) in enumerate(graph):
-        for right_name, right in graph[index + 1:]:
-            if _aliases(left, right):
+    # Resolve each path and look up its file identity once per assertion, not
+    # once per pair. These maps never survive the assertion: publication and
+    # every check under the sibling lock still inspect the live filesystem.
+    seen = {}
+    for label, path in graph:
+        keys = [("path", path)]
+        try:
+            keys.append(("resolved", path.resolve(strict=False)))
+        except (OSError, RuntimeError):
+            pass
+        try:
+            info = path.stat()
+        except OSError:
+            pass
+        else:
+            # Same criterion as os.path.samefile, including hard links.
+            keys.append(("file", info.st_dev, info.st_ino))
+        for key in keys:
+            if key in seen:
+                previous, other = seen[key]
                 raise BatchReleaseError(
-                    f"batch path alias: {left_name}={left} and {right_name}={right}"
+                    f"batch path alias: {previous}={other} and {label}={path}"
                 )
+            seen[key] = label, path
 
 
 def _assert_no_symlink_components(path: Path, label: str) -> None:

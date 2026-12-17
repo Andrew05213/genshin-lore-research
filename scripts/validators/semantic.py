@@ -79,25 +79,31 @@ def _verify(index, build_dir, resources):
     )
     # Enumerate the COMPLETE expected source selection independently. An
     # internally consistent but omitted row/window must not pass this oracle.
-    expected = []
-    for key, fields in sorted(scope["source_fields"].items()):
-        for row in source.execute(
-            "SELECT id,owner_field,raw_text FROM research_text WHERE source_key=? AND locale=? ORDER BY id",
-            (key, scope["locale"]),
+    # Reconstruct all windows independently from a single physical traversal.
+    # Keep no text or builder-selected ID lists in the verifier.
+    by_source = {key: [] for key in scope["source_fields"]}
+    for row in source.execute(
+        "SELECT id,source_key,owner_field,raw_text FROM research_text NOT INDEXED WHERE locale=? ORDER BY id",
+        (scope["locale"],),
+    ):
+        key = row["source_key"]
+        if key not in by_source:
+            continue
+        fields = scope["source_fields"][key]
+        if len(row["raw_text"]) < scope["minimum_characters"] or (
+            fields != ["*"] and row["owner_field"] not in fields
         ):
-            if len(row["raw_text"]) < scope["minimum_characters"] or (
-                fields != ["*"] and row["owner_field"] not in fields
-            ):
-                continue
-            if not any("\u3400" <= ch <= "\u9fff" for ch in row["raw_text"]):
-                continue
-            start = 0
-            while start < len(row["raw_text"]):
-                end = min(start + scope["window_characters"], len(row["raw_text"]))
-                expected.append((row["id"], start, end))
-                if end == len(row["raw_text"]):
-                    break
-                start += scope["window_stride"]
+            continue
+        if not any("\u3400" <= ch <= "\u9fff" for ch in row["raw_text"]):
+            continue
+        start = 0
+        while start < len(row["raw_text"]):
+            end = min(start + scope["window_characters"], len(row["raw_text"]))
+            by_source[key].append((row["id"], start, end))
+            if end == len(row["raw_text"]):
+                break
+            start += scope["window_stride"]
+    expected = [item for key in sorted(by_source) for item in by_source[key]]
     for item in meta.execute("SELECT * FROM semantic_occurrence ORDER BY vector_id"):
         row = source.execute(
             "SELECT * FROM research_text WHERE id=?", (item["research_text_id"],)

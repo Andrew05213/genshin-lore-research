@@ -8,18 +8,20 @@ does not infer a family, join files, or de-duplicate equal values.
 
 from __future__ import annotations
 
-import gc
 import hashlib
+import io
 import json
 import os
 import stat
 import sqlite3
 import tempfile
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterator, Mapping, Sequence
 
 from . import batch_space
+from .platform_io import ordered_file_bytes
 from .batch_release import (
     BatchReleaseError,
     assert_output_paths,
@@ -27,13 +29,8 @@ from .batch_release import (
     publish_absent,
 )
 from .batch_m0_baseline import (
-    PairsObject,
     SOURCE_ROOTS,
     SOURCE_SNAPSHOT_ID,
-    _record_layout,
-    coordinate_text,
-    parse_json_physical,
-    physical_value_sha256,
 )
 
 
@@ -98,13 +95,21 @@ def _iter_source_files(source_root: Path, roots: Sequence[str]) -> Iterator[tupl
     paths: list[tuple[str, Path]] = []
     for root in roots:
         root_path = source_root / root
-        if not root_path.is_dir() or root_path.is_symlink():
+        try:
+            root_info = root_path.lstat()
+        except OSError as exc:
+            raise BatchM3PhysicalError(f"fixed source root is unavailable: {root}") from exc
+        if not stat.S_ISDIR(root_info.st_mode) or root_path.is_junction():
             raise BatchM3PhysicalError(f"fixed source root is unavailable: {root}")
         for current, directories, files in os.walk(root_path, topdown=True, followlinks=False):
             current_path = Path(current)
             for name in directories:
                 directory = current_path / name
-                if directory.is_symlink():
+                try:
+                    directory_info = directory.lstat()
+                except OSError as exc:
+                    raise BatchM3PhysicalError(f"cannot inspect source directory: {directory}") from exc
+                if stat.S_ISLNK(directory_info.st_mode) or directory.is_junction():
                     raise BatchM3PhysicalError(f"source tree contains a symlink directory: {directory}")
             directories.sort(key=_path_sort_key)
             for name in files:
@@ -113,21 +118,11 @@ def _iter_source_files(source_root: Path, roots: Sequence[str]) -> Iterator[tupl
                     info = path.lstat()
                 except OSError as exc:
                     raise BatchM3PhysicalError(f"cannot inspect source file: {path}") from exc
-                if path.is_symlink() or not path.is_file():
+                if not stat.S_ISREG(info.st_mode):
                     raise BatchM3PhysicalError(f"source tree contains a non-regular file: {path}")
                 paths.append((path.relative_to(source_root).as_posix(), path))
     for relative, path in sorted(paths, key=lambda item: _path_sort_key(item[0])):
         yield relative, path
-
-def _iter_top_level_occurrences(value: Any) -> Iterator[tuple[int, str, Any]]:
-    if isinstance(value, list):
-        for ordinal, item in enumerate(value):
-            yield ordinal, coordinate_text((("array", ordinal, None),)), item
-    elif isinstance(value, PairsObject):
-        # PairsObject intentionally preserves duplicate keys and member order.
-        for ordinal, (key, item) in enumerate(value.pairs):
-            yield ordinal, coordinate_text((("pair", ordinal, key),)), item
-
 
 def _skip_json_ws(text: str, position: int) -> int:
     while position < len(text) and text[position] in " \t\r\n":
@@ -135,169 +130,201 @@ def _skip_json_ws(text: str, position: int) -> int:
     return position
 
 
-def _iter_top_level_lexical_occurrences(
-    raw: bytes,
-) -> Iterator[tuple[int, str, str]]:
-    """Yield top-level coordinates with exact lexical token hashes.
+class _R0JsonParseError(ValueError):
+    """A malformed source JSON file, distinct from scanner/runtime failures."""
 
-    ``parse_json_physical`` preserves duplicate members and numeric spellings,
-    but JSON string escapes and source whitespace are otherwise normalised by
-    the parsed representation.  This companion iterator locates each top-level
-    token in the original UTF-8 text and hashes that exact slice.  Only the
-    fixed-size hash is stored; the source file SHA/path/coordinate remains the
-    authoritative locator from which the lexical bytes are re-fetched.
+
+def _iter_top_level_lexical_occurrences(
+    text: str, relative_path: str, file_row: dict[str, Any]
+) -> Iterator[tuple[int, str, str]]:
+    """Parse one top-level value at a time and yield its lexical evidence.
+
+    The previous implementation first built an entire ``PairsObject`` tree,
+    then parsed every top-level token again to recover exact lexical hashes.
+    This scanner needs only top-level coordinates, so decode each token once,
+    discard its value immediately, and retain just the current token/hash.
     """
 
-    try:
-        text = raw.decode("utf-8-sig")
-    except UnicodeDecodeError as exc:
-        raise BatchM3PhysicalError("JSON source is not valid UTF-8") from exc
-    decoder = json.JSONDecoder()
+    # Non-JSON constants remain rejected. Keep the standard integer decoder's
+    # digit limit, matching both the former lexical scan and independent oracle.
+    def reject_constant(value: str) -> Any:
+        raise ValueError(f"non-JSON numeric constant: {value}")
+
+    decoder = json.JSONDecoder(parse_constant=reject_constant)
     position = _skip_json_ws(text, 0)
-    if position >= len(text):
-        raise BatchM3PhysicalError("JSON source is empty")
-    opener = text[position]
-    if opener == "[":
-        position += 1
-        ordinal = 0
-        while True:
-            position = _skip_json_ws(text, position)
-            if position < len(text) and text[position] == "]":
-                position = _skip_json_ws(text, position + 1)
-                if position != len(text):
-                    raise BatchM3PhysicalError("JSON source has trailing bytes")
-                return
-            start = position
-            try:
-                _value, end = decoder.raw_decode(text, position)
-            except json.JSONDecodeError as exc:
-                raise BatchM3PhysicalError("JSON array token boundary is invalid") from exc
-            yield ordinal, coordinate_text((("array", ordinal, None),)), _sha256_bytes(text[start:end].encode("utf-8"))
-            ordinal += 1
-            position = _skip_json_ws(text, end)
-            if position >= len(text):
-                raise BatchM3PhysicalError("JSON array is unterminated")
-            if text[position] == ",":
-                position += 1
-                continue
-            if text[position] == "]":
-                position = _skip_json_ws(text, position + 1)
-                if position != len(text):
-                    raise BatchM3PhysicalError("JSON source has trailing bytes")
-                return
-            raise BatchM3PhysicalError("JSON array delimiter is invalid")
-    elif opener == "{":
-        position += 1
-        ordinal = 0
-        while True:
-            position = _skip_json_ws(text, position)
-            if position < len(text) and text[position] == "}":
-                position = _skip_json_ws(text, position + 1)
-                if position != len(text):
-                    raise BatchM3PhysicalError("JSON source has trailing bytes")
-                return
-            key_start = position
-            try:
-                key, key_end = decoder.raw_decode(text, position)
-            except json.JSONDecodeError as exc:
-                raise BatchM3PhysicalError("JSON object key boundary is invalid") from exc
-            if not isinstance(key, str):
-                raise BatchM3PhysicalError("JSON object key is not a string")
-            position = _skip_json_ws(text, key_end)
-            if position >= len(text) or text[position] != ":":
-                raise BatchM3PhysicalError("JSON object pair has no colon")
-            position = _skip_json_ws(text, position + 1)
-            try:
-                _value, value_end = decoder.raw_decode(text, position)
-            except json.JSONDecodeError as exc:
-                raise BatchM3PhysicalError("JSON object value boundary is invalid") from exc
-            yield ordinal, coordinate_text((("pair", ordinal, key),)), _sha256_bytes(text[key_start:value_end].encode("utf-8"))
-            ordinal += 1
-            position = _skip_json_ws(text, value_end)
-            if position >= len(text):
-                raise BatchM3PhysicalError("JSON object is unterminated")
-            if text[position] == ",":
-                position += 1
-                continue
-            if text[position] == "}":
-                position = _skip_json_ws(text, position + 1)
-                if position != len(text):
-                    raise BatchM3PhysicalError("JSON source has trailing bytes")
-                return
-            raise BatchM3PhysicalError("JSON object delimiter is invalid")
-    else:
-        return
-
-
-def _scan_file(relative_path: str, path: Path) -> tuple[dict[str, Any], Iterator[dict[str, Any]]]:
+    count = 0
     try:
-        raw = path.read_bytes()
+        if position >= len(text):
+            raise ValueError("JSON source is empty")
+        opener = text[position]
+        if opener == "[":
+            file_row.update(parse_status="parsed_json", layout="top_level_array",
+                            record_status="physical_top_level_occurrences_addressable")
+            position += 1
+            while True:
+                position = _skip_json_ws(text, position)
+                if position < len(text) and text[position] == "]":
+                    if count:
+                        raise ValueError("JSON array has a trailing comma")
+                    position = _skip_json_ws(text, position + 1)
+                    if position != len(text):
+                        raise ValueError("JSON source has trailing bytes")
+                    return
+                start = position
+                _value, end = decoder.raw_decode(text, position)
+                pointer = f"/#{count}"
+                digest = _sha256_bytes(text[start:end].encode("utf-8"))
+                yield count, pointer, digest
+                count += 1
+                file_row["occurrence_count"] = count
+                position = _skip_json_ws(text, end)
+                if position >= len(text):
+                    raise ValueError("JSON array is unterminated")
+                if text[position] == ",":
+                    position += 1
+                    continue
+                if text[position] == "]":
+                    position = _skip_json_ws(text, position + 1)
+                    if position != len(text):
+                        raise ValueError("JSON source has trailing bytes")
+                    return
+                raise ValueError("JSON array delimiter is invalid")
+        if opener == "{":
+            file_row.update(parse_status="parsed_json", layout="top_level_object_pairs",
+                            record_status=("physical_top_level_occurrences_addressable" if file_row["root"] == "TextMap"
+                                           else "physical_members_addressable_record_semantics_unsupported"))
+            position += 1
+            while True:
+                position = _skip_json_ws(text, position)
+                if position < len(text) and text[position] == "}":
+                    if count:
+                        raise ValueError("JSON object has a trailing comma")
+                    position = _skip_json_ws(text, position + 1)
+                    if position != len(text):
+                        raise ValueError("JSON source has trailing bytes")
+                    return
+                key_start = position
+                key, key_end = decoder.raw_decode(text, position)
+                if not isinstance(key, str):
+                    raise ValueError("JSON object key is not a string")
+                position = _skip_json_ws(text, key_end)
+                if position >= len(text) or text[position] != ":":
+                    raise ValueError("JSON object pair has no colon")
+                position = _skip_json_ws(text, position + 1)
+                _value, value_end = decoder.raw_decode(text, position)
+                pointer = f"/@{count}:" + key.replace("~", "~0").replace("/", "~1").replace(":", "~2")
+                digest = _sha256_bytes(text[key_start:value_end].encode("utf-8"))
+                yield count, pointer, digest
+                count += 1
+                file_row["occurrence_count"] = count
+                position = _skip_json_ws(text, value_end)
+                if position >= len(text):
+                    raise ValueError("JSON object is unterminated")
+                if text[position] == ",":
+                    position += 1
+                    continue
+                if text[position] == "}":
+                    position = _skip_json_ws(text, position + 1)
+                    if position != len(text):
+                        raise ValueError("JSON source has trailing bytes")
+                    return
+                raise ValueError("JSON object delimiter is invalid")
+        _value, end = decoder.raw_decode(text, position)
+        if _skip_json_ws(text, end) != len(text):
+            raise ValueError("JSON source has trailing bytes")
+        file_row.update(parse_status="parsed_json", layout="top_level_scalar",
+                        record_status="unsupported_record_layout", occurrence_count=0)
+    except (UnicodeError, ValueError, RecursionError) as exc:
+        file_row.update(parse_status="unparsed_container",
+                        layout="empty_json_container" if not file_row["size_bytes"] else "json_parse_failed",
+                        record_status="unparsed_container", occurrence_count=0)
+        raise _R0JsonParseError(f"cannot parse JSON source: {relative_path}") from exc
+
+
+def _source_contents(root: Path, roots: Sequence[str], exclude: Path | None = None):
+    names = (
+        name for name, path in _iter_source_files(root, roots)
+        if exclude is None or path.absolute() != exclude
+    )
+    try:
+        yield from ordered_file_bytes(root, names)
     except (OSError, UnicodeError) as exc:
-        raise BatchM3PhysicalError(f"cannot read source file: {relative_path}") from exc
+        raise BatchM3PhysicalError(f"cannot read source file: {exc}") from exc
+
+
+@lru_cache(maxsize=1)
+def _line_layouts():
+    from .source_versions import PINS
+    path = Path(__file__).resolve().parents[2] / "recipes/textmap-layout-7.2.json"
+    if not path.exists():
+        return {}
+    plan = json.loads(path.read_bytes())
+    if plan["contract"] != "decimal-key-single-line-v1" or plan["commit"] != PINS["7.2"][0]:
+        raise BatchM3PhysicalError("unexpected TextMap layout contract")
+    return plan["counts_by_sha256"]
+
+
+def _line_occurrences(raw, count, file_row):
+    # The release recipe proves only the grammar of these exact file bytes.
+    # Hash every local token including quotes, escapes and interior spaces.
+    # The independent source oracle still parses all keys and values anew.
+    stream = io.BytesIO(raw)
+    if stream.readline() != b"{\n":
+        raise BatchM3PhysicalError("TextMap layout prefix mismatch")
+    for ordinal in range(count):
+        line = stream.readline()
+        ending = b'"\n' if ordinal + 1 == count else b'",\n'
+        if not line.startswith(b'  "') or not line.endswith(ending):
+            raise BatchM3PhysicalError("TextMap layout row mismatch")
+        end = line.find(b'": "', 3)
+        key = line[3:end]
+        if end < 0 or not key.isdigit():
+            raise BatchM3PhysicalError("TextMap layout key mismatch")
+        token = line[2:-1] if ordinal + 1 == count else line[2:-2]
+        yield {"ordinal": ordinal, "pointer": f"/@{ordinal}:" + key.decode("ascii"),
+               "value_sha256": _sha256_bytes(token)}
+    if stream.read(2) != b"}":
+        raise BatchM3PhysicalError("TextMap layout count mismatch")
+    file_row.update(parse_status="parsed_json", layout="top_level_object_pairs",
+                    record_status="physical_top_level_occurrences_addressable", occurrence_count=count)
+
+
+def _scan_file(relative_path: str, path: Path, *, raw: bytes | None = None) -> tuple[dict[str, Any], Iterator[dict[str, Any]]]:
+    if raw is None:
+        try:
+            raw = path.read_bytes()
+        except (OSError, UnicodeError) as exc:
+            raise BatchM3PhysicalError(f"cannot read source file: {relative_path}") from exc
     source_sha256 = _sha256_bytes(raw)
     root = relative_path.split("/", 1)[0]
     parse_status = "not_parsed_non_json"
     layout = "non_json"
     record_status = "unsupported_record_layout"
-    parsed: Any = None
-    expected_count = 0
+    text: str | None = None
+    line_count = None
     if path.suffix.lower() == ".json":
-        # This fixed JSON decoder constructs an acyclic value tree. Defer
-        # repeated cyclic scans while allocating it; refcounting still runs.
-        # Restore the caller's GC state before consuming any occurrences.
-        gc_enabled = gc.isenabled()
-        if gc_enabled:
-            gc.disable()
-        try:
-            parsed = parse_json_physical(raw)
-        except (UnicodeError, ValueError, RecursionError):
-            parse_status = "unparsed_container"
-            layout = "empty_json_container" if not raw else "json_parse_failed"
-            record_status = "unparsed_container"
-        else:
-            parse_status = "parsed_json"
-            layout, expected_count, record_status = _record_layout(root, parsed)
-        finally:
-            if gc_enabled:
-                gc.enable()
+        parse_status = "unparsed_container"
+        layout = "empty_json_container" if not raw else "json_parse_failed"
+        record_status = "unparsed_container"
+        if root == "TextMap":
+            line_count = _line_layouts().get(source_sha256)
+        if line_count is None:
+            try:
+                text = raw.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                text = None
 
-    # Keep the parsed container alive only for this file and yield one
-    # occurrence at a time; never build a second list for a large TextMap.
+    # Yield one occurrence at a time; never retain a full parsed tree or a
+    # second list for a large TextMap.
     def occurrences() -> Iterator[dict[str, Any]]:
         # Unparsed/unsupported containers remain file-level evidence only;
         # never run the lexical iterator against malformed JSON.
-        if parsed is None:
+        if text is None:
             return
-        parsed_iterator = iter(_iter_top_level_occurrences(parsed))
-        lexical_iterator = iter(_iter_top_level_lexical_occurrences(raw))
-        while True:
-            try:
-                ordinal, pointer, _item = next(parsed_iterator)
-            except StopIteration:
-                try:
-                    next(lexical_iterator)
-                except StopIteration:
-                    return
-                raise BatchM3PhysicalError(
-                    f"lexical occurrence count exceeds parsed count: {relative_path}"
-                )
-            try:
-                lexical_ordinal, lexical_pointer, lexical_sha256 = next(lexical_iterator)
-            except StopIteration as exc:
-                raise BatchM3PhysicalError(
-                    f"lexical occurrence count is shorter than parsed count: {relative_path}"
-                ) from exc
-            if (ordinal, pointer) != (lexical_ordinal, lexical_pointer):
-                raise BatchM3PhysicalError(
-                    f"lexical occurrence coordinate mismatch: {relative_path}"
-                )
-            yield {
-                "ordinal": ordinal,
-                "pointer": pointer,
-                # The occurrence hash is deliberately lexical-token based.
-                # The source file/coordinate is the retrievable raw locator.
-                "value_sha256": lexical_sha256,
-            }
+        for ordinal, pointer, lexical_sha256 in _iter_top_level_lexical_occurrences(
+            text, relative_path, file_row
+        ):
+            yield {"ordinal": ordinal, "pointer": pointer, "value_sha256": lexical_sha256}
 
     file_row = {
         "relative_path": relative_path,
@@ -307,8 +334,10 @@ def _scan_file(relative_path: str, path: Path) -> tuple[dict[str, Any], Iterator
         "parse_status": parse_status,
         "layout": layout,
         "record_status": record_status,
-        "occurrence_count": expected_count,
+        "occurrence_count": 0,
     }
+    if line_count is not None:
+        return file_row, _line_occurrences(raw, line_count, file_row)
     return file_row, occurrences()
 
 
@@ -452,23 +481,13 @@ def _write_artifact(
             "product_accepted": False,
         })
         connection.commit()
-        staging_identity_path = staging.absolute()
-        for relative_path, path in _iter_source_files(source_root, roots):
-            # A caller may place the target inside one selected source root;
-            # the private same-directory staging inode is not source evidence.
-            if path.absolute() == staging_identity_path:
-                continue
-            file_row, occurrence_rows = _scan_file(relative_path, path)
+        # Exclude the private staging inode before the reader opens any file.
+        for relative_path, raw in _source_contents(source_root, roots, staging.absolute()):
+            file_row, occurrence_rows = _scan_file(relative_path, source_root / relative_path, raw=raw)
+            del raw
             files += 1
             file_id = files
             file_bytes += int(file_row["size_bytes"])
-            record_denominator += int(file_row["occurrence_count"])
-            status_counts[file_row["record_status"]] += 1
-            parse_counts[file_row["parse_status"]] += 1
-            layout_counts[file_row["layout"]] += 1
-            root_counts[file_row["root"]]["files"] += 1
-            root_counts[file_row["root"]]["bytes"] += int(file_row["size_bytes"])
-            root_counts[file_row["root"]]["records"] += int(file_row["occurrence_count"])
             connection.execute(
                 "INSERT INTO source_file VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
@@ -480,28 +499,56 @@ def _write_artifact(
             )
             occurrence_rows_inserted = 0
             occurrence_batch: list[tuple[Any, ...]] = []
-            for item in occurrence_rows:
-                occurrence_id += 1
-                occurrence_rows_inserted += 1
-                occurrence_batch.append(
-                    (occurrence_id, file_id, item["ordinal"], item["pointer"], bytes.fromhex(item["value_sha256"]))
-                    if compact_storage else
-                    (occurrence_id, file_id, snapshot_id, parser_build_id, ingest_run_id,
-                     item["ordinal"], item["pointer"], item["value_sha256"])
-                )
-                if len(occurrence_batch) >= 4096:
+            try:
+                for item in occurrence_rows:
+                    occurrence_id += 1
+                    occurrence_rows_inserted += 1
+                    occurrence_batch.append(
+                        (occurrence_id, file_id, item["ordinal"], item["pointer"], bytes.fromhex(item["value_sha256"]))
+                        if compact_storage else
+                        (occurrence_id, file_id, snapshot_id, parser_build_id, ingest_run_id,
+                         item["ordinal"], item["pointer"], item["value_sha256"])
+                    )
+                    if len(occurrence_batch) >= 4096:
+                        connection.executemany(
+                            "INSERT INTO physical_occurrence_data VALUES (?,?,?,?,?)" if compact_storage else
+                            "INSERT INTO physical_occurrence VALUES (?,?,?,?,?,?,?,?)", occurrence_batch
+                        )
+                        occurrence_batch.clear()
+                if occurrence_batch:
                     connection.executemany(
                         "INSERT INTO physical_occurrence_data VALUES (?,?,?,?,?)" if compact_storage else
                         "INSERT INTO physical_occurrence VALUES (?,?,?,?,?,?,?,?)", occurrence_batch
                     )
-                    occurrence_batch.clear()
-            if occurrence_batch:
-                connection.executemany(
-                    "INSERT INTO physical_occurrence_data VALUES (?,?,?,?,?)" if compact_storage else
-                    "INSERT INTO physical_occurrence VALUES (?,?,?,?,?,?,?,?)", occurrence_batch
-                )
+            except _R0JsonParseError:
+                # A malformed late token must leave the same file-only evidence
+                # as the historical whole-document parser, never a partial rowset.
+                # Since this file's explicit occurrence IDs are a contiguous
+                # suffix of the table, remove the emitted suffix by its PK range.
+                if occurrence_rows_inserted:
+                    first_id = occurrence_id - occurrence_rows_inserted + 1
+                    table = "physical_occurrence_data" if compact_storage else "physical_occurrence"
+                    connection.execute(
+                        f"DELETE FROM {table} WHERE occurrence_id>=? AND occurrence_id<=?",
+                        (first_id, occurrence_id),
+                    )
+                occurrence_id -= occurrence_rows_inserted
+                occurrence_rows_inserted = 0
+                occurrence_batch.clear()
+            connection.execute(
+                "UPDATE source_file SET parse_status=?,layout=?,record_status=?,occurrence_count=? WHERE source_file_id=?",
+                (file_row["parse_status"], file_row["layout"], file_row["record_status"],
+                 file_row["occurrence_count"], file_id),
+            )
             if occurrence_rows_inserted != int(file_row["occurrence_count"]):
                 raise BatchM3PhysicalError("R0 occurrence generator count mismatch")
+            record_denominator += int(file_row["occurrence_count"])
+            status_counts[file_row["record_status"]] += 1
+            parse_counts[file_row["parse_status"]] += 1
+            layout_counts[file_row["layout"]] += 1
+            root_counts[file_row["root"]]["files"] += 1
+            root_counts[file_row["root"]]["bytes"] += int(file_row["size_bytes"])
+            root_counts[file_row["root"]]["records"] += int(file_row["occurrence_count"])
             if files % 256 == 0:
                 connection.commit()
                 if staging.stat().st_size > artifact_limit_bytes:
@@ -548,7 +595,7 @@ def summarize_r0_artifact(artifact_path: str | Path) -> dict[str, Any]:
     path = Path(artifact_path).absolute()
     if not path.is_file() or path.is_symlink():
         raise BatchM3PhysicalError(f"R0 artifact is unavailable: {path}")
-    connection = sqlite3.connect(f"file:{path.as_posix()}?mode=ro&immutable=1", uri=True)
+    connection = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
     try:
         connection.execute("PRAGMA query_only=ON")
         metadata = _metadata(connection)
@@ -605,7 +652,7 @@ def verify_r0_artifact(
     summary = summarize_r0_artifact(path)
     if path.stat().st_size > artifact_limit_bytes:
         raise BatchM3PhysicalError("R0 artifact exceeds the explicit candidate limit")
-    connection = sqlite3.connect(f"file:{path.as_posix()}?mode=ro&immutable=1", uri=True)
+    connection = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
     try:
         connection.execute("PRAGMA query_only=ON")
         table_names = {
@@ -659,7 +706,7 @@ def verify_r0_artifact(
         status_counts: Counter[str] = Counter()
         source_iter = None
         if source_root is not None:
-            source_iter = iter(_iter_source_files(Path(source_root).resolve(), roots))
+            source_iter = _source_contents(Path(source_root).resolve(), roots)
         for row in file_cursor:
             file_count += 1
             file_id, relative_path, root, source_sha, size_bytes, row_snapshot, row_parser, row_run, parse_status, layout, record_status, occurrence_count = row
@@ -676,17 +723,11 @@ def verify_r0_artifact(
             expected_occurrences = None
             if source_iter is not None:
                 try:
-                    expected_relative, expected_path = next(source_iter)
+                    expected_relative, raw = next(source_iter)
                 except StopIteration as exc:
                     raise BatchM3PhysicalError("R0 source-file reconstruction is shorter than artifact") from exc
-                expected_file, expected_occurrences = _scan_file(expected_relative, expected_path)
-                actual_file = {
-                    "relative_path": relative_path, "root": root, "source_sha256": source_sha,
-                    "size_bytes": int(size_bytes), "parse_status": parse_status, "layout": layout,
-                    "record_status": record_status, "occurrence_count": int(occurrence_count),
-                }
-                if actual_file != expected_file:
-                    raise BatchM3PhysicalError("R0 source-file reconstruction mismatch")
+                expected_file, expected_occurrences = _scan_file(expected_relative, Path(expected_relative), raw=raw)
+                del raw
             seen_for_file = 0
             while next_occurrence is not None and int(next_occurrence[1]) == int(file_id):
                 occurrence_id, _file_id, occurrence_snapshot, occurrence_parser, occurrence_run, ordinal, pointer, value_sha = next_occurrence
@@ -703,18 +744,33 @@ def verify_r0_artifact(
                         expected_item = next(expected_occurrences)
                     except StopIteration as exc:
                         raise BatchM3PhysicalError("R0 source occurrence reconstruction is shorter than artifact") from exc
+                    except _R0JsonParseError as exc:
+                        raise BatchM3PhysicalError("R0 source occurrence reconstruction has invalid JSON") from exc
                     if (int(expected_item["ordinal"]), str(expected_item["pointer"]), str(expected_item["value_sha256"])) != (int(ordinal), str(pointer), str(value_sha)):
                         raise BatchM3PhysicalError("R0 physical occurrence reconstruction mismatch")
                 seen_for_file += 1
                 record_numerator += 1
                 next_occurrence = occurrence_cursor.fetchone()
             if expected_occurrences is not None:
+                expected_extra = False
                 try:
-                    next(expected_occurrences)
+                    for _expected_item in expected_occurrences:
+                        expected_extra = True
                 except StopIteration:
                     pass
-                else:
+                except _R0JsonParseError:
+                    # The stream scanner marks a source with any malformed
+                    # late token as a file-only unparsed container.
+                    pass
+                if expected_extra and expected_file["parse_status"] == "parsed_json":
                     raise BatchM3PhysicalError("R0 source occurrence reconstruction has extra rows")
+                actual_file = {
+                    "relative_path": relative_path, "root": root, "source_sha256": source_sha,
+                    "size_bytes": int(size_bytes), "parse_status": parse_status, "layout": layout,
+                    "record_status": record_status, "occurrence_count": int(occurrence_count),
+                }
+                if actual_file != expected_file:
+                    raise BatchM3PhysicalError("R0 source-file reconstruction mismatch")
             if seen_for_file != int(occurrence_count):
                 raise BatchM3PhysicalError(f"R0 source-file occurrence count mismatch: {relative_path}")
         if next_occurrence is not None:

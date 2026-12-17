@@ -101,3 +101,20 @@ def test_source_column_order_nulls_and_blobs_survive_materialization():
         assert list(actual)==list(expected)
     finally:
         source.close();index.close()
+
+
+def test_wide_index_rows_preserve_values_and_duplicate_name_resolution():
+    source,index = databases()
+    try:
+        index.execute('INSERT INTO request VALUES(?,?,?,?)',
+                      ('source','item','["run","id"]','["a","1"]'))
+        extras = ','.join(f"'{i}' AS field_{i}" for i in range(24))
+        for suffix in ('', ", 'different' AS source_key"):
+            query = 'SELECT request.*,' + extras + suffix + ' FROM request'
+            original = index.execute(query).fetchone()
+            row, physical = next(SourceRows({'source': source}).rows(index, query))
+            assert row['source_key'] == original['source_key'] == 'source'
+            assert all(row[f'field_{i}'] == original[f'field_{i}'] for i in range(24))
+            assert physical['raw_text'] == 'synthetic a'
+    finally:
+        source.close(); index.close()

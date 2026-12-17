@@ -184,6 +184,7 @@ def build(source_root: str | Path, family: str, output_path: str | Path, *, cont
         conn = sqlite3.connect(output)
         conn.execute("PRAGMA page_size=4096")
         conn.execute("PRAGMA journal_mode=DELETE")
+        conn.execute("PRAGMA cache_size=-65536")
         conn.execute("PRAGMA synchronous=FULL")
         conn.execute("PRAGMA foreign_keys=ON")
         conn.executescript(SCHEMA.read_text())

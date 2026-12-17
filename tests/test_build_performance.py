@@ -1,12 +1,32 @@
 """Synthetic fidelity and rejection tests for bounded build optimizations."""
 import importlib
 import json
+from pathlib import Path
 import sqlite3
 
 import pytest
 
 from genshin_lore import batch_m1_textmap as textmap
 from genshin_lore import character_7_1_successor_verify as character
+
+
+def test_character_candidate_lookup_is_indexed_and_preserves_all_siblings():
+    schema = Path(__file__).resolve().parents[1] / "schemas/character-7.1-physical-foundation-v1.sql"
+    db = sqlite3.connect(":memory:")
+    try:
+        db.executescript(schema.read_text(encoding="utf-8"))
+        query = "SELECT * FROM foundation_candidate WHERE relation_id=?"
+        assert any("SEARCH" in row[3] and "foundation_candidate_relation" in row[3]
+                   for row in db.execute("EXPLAIN QUERY PLAN " + query, ("r",)))
+        # Populate only the lookup table. Duplicate parent IDs must remain legal.
+        db.execute("PRAGMA foreign_keys=OFF")
+        db.executemany("INSERT INTO foundation_candidate VALUES (?,?,?,NULL,NULL,?,?)", [
+            ("c", "r", "p", "a", "/1"), ("a", "s", "p", "a", "/2"),
+            ("b", "r", "p", "a", "/3"),
+        ])
+        assert [row[0] for row in db.execute(query, ("r",))] == ["b", "c"]
+    finally:
+        db.close()
 
 
 @pytest.mark.parametrize("module_name", [
@@ -209,3 +229,38 @@ def test_sidecar_appearing_during_open_is_preserved_and_connection_closed(sealed
     assert sidecar.read_bytes() == b"synthetic concurrent diagnostic"
     with pytest.raises(sqlite3.ProgrammingError, match="closed"):
         opened[0].execute("SELECT 1")
+
+
+def test_publication_checks_each_graph_path_once_and_rechecks_hard_links(tmp_path, monkeypatch):
+    from genshin_lore import batch_release
+
+    inputs = [(str(i), tmp_path / f"input-{i}.json") for i in range(100)]
+    for _, path in inputs:
+        path.write_bytes(b"synthetic")
+    target = tmp_path / "target.sqlite"
+    resolve = Path.resolve
+    calls = []
+
+    def record(path, *args, **kwargs):
+        calls.append(path)
+        return resolve(path, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "resolve", record)
+        batch_release.assert_output_paths(target, inputs=inputs)
+    assert len(calls) == (len(inputs) + 1) * (1 + len(batch_release.DERIVED_SUFFIXES))
+    # A new alias after the first pass must be noticed, even through a lock.
+    link = Path(str(target) + ".lock")
+    link.hardlink_to(inputs[-1][1])
+    with pytest.raises(batch_release.BatchReleaseError, match="path alias"):
+        batch_release.assert_output_paths(target, inputs=inputs)
+
+
+@pytest.mark.parametrize("suffix", ["", "-wal", "-journal", "-shm", ".lock"])
+def test_publication_rejects_missing_aliases_before_any_write(tmp_path, suffix):
+    from genshin_lore import batch_release
+
+    target = tmp_path / "missing"
+    with pytest.raises(batch_release.BatchReleaseError, match="path alias"):
+        batch_release.assert_output_paths(target, inputs=[("same", Path(str(target) + suffix))])
+    assert not target.exists()

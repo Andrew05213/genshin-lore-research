@@ -213,7 +213,7 @@ class WorkerTree:
         managed = self.job is None
         try:
             self.process = subprocess.Popen(
-                [command[0], '-c', BOOTSTRAP, *command[1:]], stdin=subprocess.PIPE,
+                [command[0], '-X', 'utf8', '-c', BOOTSTRAP, *command[1:]], stdin=subprocess.PIPE,
                 start_new_session=not WINDOWS, **options)
             if self.job is not None:
                 self.job.assign(self.process.pid)

@@ -91,8 +91,9 @@ def lexical_occurrences(raw: bytes):
             raise ValueError("JSON delimiter")
 
 
-def scan(path: Path, relative: str):
-    raw = path.read_bytes()
+def scan(path: Path, relative: str, *, raw: bytes | None = None):
+    if raw is None:
+        raw = path.read_bytes()
     source_sha = hashlib.sha256(raw).hexdigest()
     root = relative.split("/", 1)[0]
     if path.suffix.lower() != ".json":
@@ -146,6 +147,7 @@ def main() -> int:
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
     from genshin_lore.source_versions import PINS, r0_identity, R0_IMPLEMENTATION_PATHS
+    from genshin_lore.platform_io import ordered_file_bytes
     COMMIT, TREE = PINS[args.source_version]
     SNAPSHOT = f"anime-game-data:{args.source_version}:{COMMIT}"
     root = Path(__file__).resolve().parents[2]
@@ -188,10 +190,14 @@ def main() -> int:
     next_occurrence = occurrences.fetchone()
     files = records = bytes_total = 0
     states = Counter()
-    for row in file_rows:
+    # Inventory equality above qualifies the paths before opening them. Read
+    # anew in this process, independent of both builder passes.
+    source_files = ordered_file_bytes(args.source, (row[1] for row in file_rows))
+    for row, (relative, raw) in zip(file_rows, source_files, strict=True):
         files += 1
-        file_id, relative = int(row[0]), str(row[1])
-        expected_file, expected_occurrences = scan(args.source / relative, relative)
+        file_id = int(row[0])
+        expected_file, expected_occurrences = scan(args.source / relative, relative, raw=raw)
+        del raw
         actual_file = (relative, str(row[2]), str(row[3]), int(row[4]), str(row[5]), str(row[6]), str(row[7]), int(row[8]))
         if file_id != files or actual_file != expected_file:
             raise SystemExit("source file closure mismatch: " + relative)

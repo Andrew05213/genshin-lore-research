@@ -14,6 +14,7 @@ from typing import Iterator
 
 from .batch_m1_verifier import _iter_source_pairs
 from .source_versions import source_pin
+from .sealed_sqlite import open_immutable_readonly
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -135,7 +136,7 @@ def verify(source_root: str | Path, family_name: str, artifact_path: str | Path,
         raise ValueError("artifact external size/SHA mismatch")
     if any(Path(str(artifact) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
         raise ValueError("SQLite sidecar exists")
-    conn = sqlite3.connect("file:" + artifact.as_posix() + "?mode=ro&immutable=1", uri=True)
+    conn = open_immutable_readonly(artifact)
     try:
         if conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok" or conn.execute("PRAGMA foreign_key_check").fetchall():
             raise ValueError("SQLite integrity/FK failure")

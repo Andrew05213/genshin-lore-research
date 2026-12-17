@@ -127,3 +127,4 @@ CREATE INDEX foundation_text_hash ON foundation_text_owner(textmap_hash,field_na
 CREATE INDEX foundation_voice_lut_slot ON foundation_voice_lut(voice_slot,item_path);
 CREATE INDEX foundation_voice_item_slot ON foundation_voice_item(voice_slot,source_path);
 CREATE INDEX foundation_relation_kind ON foundation_relation(kind,status);
+CREATE INDEX foundation_candidate_relation ON foundation_candidate(relation_id);

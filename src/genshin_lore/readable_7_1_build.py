@@ -12,6 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 from .direct_text_source import split_lines
+from .platform_io import ordered_file_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 COMMIT = "9587d1afbd9ab0419cdd00dc05ecd114b9e3fe99"
@@ -51,11 +52,9 @@ def blobs(root, commit=COMMIT):
     return result
 
 
-def source_bytes(root, path, blob):
-    raw = (root / path).read_bytes()
+def check_blob(raw, path, blob):
     if hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != blob:
         raise ValueError("Readable source differs from Git tree: " + path)
-    return raw
 
 
 def logical(db, tables):
@@ -106,7 +105,7 @@ def build(source_root, scope_path, output, r0_artifact, document_artifact, docum
     document_contract = 'document-7.2-evidence-v2' if version == '7.2' else 'document-7.1-evidence-v1'
     if document_report["snapshot_id"] != SNAPSHOT or document_report["contract"] != document_contract:
         raise ValueError("7.1 Document dependency snapshot")
-    r0 = sqlite3.connect("file:" + str(r0_artifact) + "?mode=ro&immutable=1", uri=True)
+    r0 = sqlite3.connect(r0_artifact.absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
     r0_rows = r0.execute("SELECT relative_path,source_file_id,source_sha256,snapshot_id,ingest_run_id FROM source_file WHERE root='Readable'").fetchall()
     r0.close()
     if len(r0_rows) != len(tree) or {row[0] for row in r0_rows} != set(tree):
@@ -128,6 +127,7 @@ def build(source_root, scope_path, output, r0_artifact, document_artifact, docum
     db = None
     try:
         db = sqlite3.connect(stage)
+        db.execute("PRAGMA cache_size=-131072")
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("PRAGMA journal_mode=OFF")
         db.executescript(SCHEMA.read_text())
@@ -135,8 +135,9 @@ def build(source_root, scope_path, output, r0_artifact, document_artifact, docum
         total_lines = 0
         states = Counter()
         last = time.monotonic()
-        for path, blob in sorted(tree.items()):
-            raw = source_bytes(root, path, blob)
+        for path, raw in ordered_file_bytes(root, sorted(tree)):
+            blob = tree[path]
+            check_blob(raw, path, blob)
             digest = sha(raw)
             if r0_map[path][1] != digest:
                 raise ValueError("R0/Readable source sha mismatch: " + path)
@@ -185,7 +186,7 @@ def build(source_root, scope_path, output, r0_artifact, document_artifact, docum
                 add_relation("source_localization", None, None, None, f"localization:{ordinal}",
                              "ExcelBinOutput/LocalizationExcelConfigData.json", f"/{ordinal}/{key}",
                              "localization_readable_path", value, f"all pinned {version} Readable paths; exact exported path + .txt", target)
-        document = sqlite3.connect("file:" + str(document_artifact) + "?mode=ro&immutable=1", uri=True)
+        document = sqlite3.connect(document_artifact.absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
         document.row_factory = sqlite3.Row
         release = json.loads(document.execute("SELECT manifest_json FROM document_release WHERE id=1").fetchone()[0])
         if release["run_id"] != document_report["run_id"] or release["snapshot_id"] != SNAPSHOT:

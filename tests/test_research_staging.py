@@ -40,6 +40,58 @@ def events(tmp_path):
             (tmp_path/'reports/index-staging-artifact.jsonl').read_text(encoding='utf-8').splitlines()]
 
 
+def test_embedding_inputs_see_all_committed_text_before_query_indexes(inputs, tmp_path):
+    observed = []
+
+    def collect(db):
+        assert not db.in_transaction
+        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='research_text_locale'").fetchone()
+        observed.append(db.execute("SELECT COUNT(*) FROM research_text").fetchone()[0])
+
+    report = run(inputs, tmp_path, on_committed_texts=collect, compact=False)
+    assert observed == [report["text_rows"]] == [1]
+    stages = [item["phase"] for item in events(tmp_path)]
+    assert stages.index("oracle_complete") < stages.index("final_image_oracle_start")
+    assert stages[-1] == "published"
+
+
+@pytest.mark.parametrize("jobs", [3, 4, 6])
+def test_parallel_readers_cover_every_interval_on_both_committed_images(inputs, tmp_path, jobs):
+    from scripts.validators.research_dataset import verify_connection
+
+    manifest, bindings, corpus = inputs
+    source = Path(bindings["artifacts"]["fixture"])
+    with sqlite3.connect(source) as db:
+        db.executemany("INSERT INTO loading_tip_text VALUES(?,'slot',?,'synthetic.json','/0/body')",
+                       [(f"row-{n}", f"合成样例 {n}") for n in range(8)])
+    manifest["components"][0]["artifact"] = seal(source)
+    corpus.write_text(json.dumps(manifest), encoding="utf-8")
+    report = run(inputs, tmp_path, compact=False, index_jobs=jobs)
+    assert report["text_rows"] == 9
+    assert ("paired_independent_oracles" in report["phase_seconds"]) == (jobs == 6)
+    policy = next(e for e in events(tmp_path) if e["phase"] == "connection_policy")
+    assert policy["index_jobs"] == jobs
+    assert policy["cache_kib"] == staging.PARALLEL_CACHE_KIB and policy["mmap_bytes"] == 0
+    path = tmp_path / "中文 output/artifact.sqlite"
+    with sqlite3.connect(path) as db:
+        expected = verify_connection(db, manifest, bindings)
+        for name in ("index-memory-oracle-artifact.json", "index-final-image-oracle-artifact.json"):
+            assert json.loads((tmp_path / "reports" / name).read_bytes()) == expected
+        # Deliberate holes in the ID range must not skip a row.
+        db.execute("UPDATE research_text SET id=30 WHERE id=9")
+        db.commit()
+        assert verify_connection(db, manifest, bindings, text_workers=3) == expected
+        assert not db.in_transaction
+        db.execute("UPDATE research_text SET raw_text='changed' WHERE id=30")
+        with pytest.raises(ValueError, match="committed rows"):
+            verify_connection(db, manifest, bindings, text_workers=3)
+        assert db.in_transaction
+        db.commit()
+        with pytest.raises(ValueError, match="fulltext/SHA"):
+            verify_connection(db, manifest, bindings, text_workers=3)
+        assert not db.in_transaction
+
+
 def test_real_disk_build_compacts_verifies_and_publishes(inputs, tmp_path):
     before = {p: seal(Path(p)) for p in inputs[1]['artifacts'].values()}
     result = run(inputs, tmp_path)
@@ -313,6 +365,21 @@ def test_final_image_drift_never_publishes_success(inputs,tmp_path,monkeypatch,m
     with pytest.raises(ValueError,match='image (changed|differs)'):
         run(inputs,tmp_path,compact=False)
     assert json.loads((tmp_path/'reports/index-failure-artifact.json').read_text())['status']=='FAIL'
+
+
+def test_paired_oracles_disagree_never_publish(inputs, tmp_path, monkeypatch):
+    original = builder.run_oracle
+
+    def disagree(*args, **kwargs):
+        report = original(*args, **kwargs)
+        return {**report, "texts": report["texts"] + 1}
+
+    # Only the writer's pass is patched. The spawned reader sees the real rows.
+    monkeypatch.setattr(builder, "run_oracle", disagree)
+    with pytest.raises(ValueError, match="rowsets differ"):
+        run(inputs, tmp_path, compact=False, index_jobs=6)
+    assert not (tmp_path / "中文 output/artifact.sqlite").exists()
+    assert json.loads((tmp_path / "reports/index-failure-artifact.json").read_bytes())["status"] == "FAIL"
 
 
 def test_single_image_page_budget_is_explicit(tmp_path):

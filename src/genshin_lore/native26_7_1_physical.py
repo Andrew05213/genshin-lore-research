@@ -294,6 +294,9 @@ def build(root: Path, scope_path: Path, output: Path, *, metadata_root=None):
         os.close(fd)
         connection = sqlite3.connect(stage)
         connection.execute('PRAGMA foreign_keys=ON')
+        # The hash-key indexes are much larger than SQLite's default cache.
+        # This is a per-connection upper bound, not a persistent DB setting.
+        connection.execute('PRAGMA cache_size=-262144')
         connection.executescript(SCHEMA.read_text())
         for table in TABLES:
             if rows[table]:

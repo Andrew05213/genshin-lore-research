@@ -113,6 +113,8 @@ def _owned_output(path: Path) -> tuple[sqlite3.Connection, tuple[int, int]]:
         conn = sqlite3.connect(path)
         conn.execute("PRAGMA page_size=4096")
         conn.execute("PRAGMA journal_mode=DELETE")
+        # Keep the actively updated B-trees resident during wide inserts.
+        conn.execute("PRAGMA cache_size=-131072")
         conn.execute("PRAGMA synchronous=FULL")
         conn.execute("PRAGMA foreign_keys=ON")
         conn.executescript(SCHEMA.read_text())

@@ -21,10 +21,15 @@ def check_files(root: Path, scope: dict) -> None:
         raise ValueError('Event 7.1 checkout tree')
     if subprocess.check_output(['git', '-C', str(root), 'status', '--porcelain'], text=True).strip():
         raise ValueError('Event 7.1 source checkout dirty')
-    for entry in scope['files']:
+    # Resolve one ordered batch per scope. Keep independent checks of every
+    # working file and its Git object, including during the second pass.
+    entries = scope['files']
+    blobs = subprocess.check_output(
+        ['git', '-C', str(root), 'rev-parse', *(commit + ':' + item['path'] for item in entries)],
+        text=True,
+    ).splitlines()
+    for entry, blob in zip(entries, blobs, strict=True):
         path = root / entry['path']
-        blob = subprocess.check_output(['git', '-C', str(root), 'rev-parse',
-                                        commit + ':' + entry['path']], text=True).strip()
         if (path.stat().st_size != entry['size_bytes'] or sha(path) != entry['sha256']
                 or git_blob(path) != entry['blob'] or blob != entry['blob']):
             raise ValueError('Event 7.1 source bytes mismatch: ' + entry['path'])

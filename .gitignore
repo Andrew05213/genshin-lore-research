@@ -20,6 +20,13 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+*.glrpack
+*.glrpack.*.partial
+*.[gG][lL][rR][kK][eE][yY]*
+*.glrchunk
+*.glrchunk.part
+.glr-downloads/
+node_modules/
 .coverage
 coverage.xml
 htmlcov/
