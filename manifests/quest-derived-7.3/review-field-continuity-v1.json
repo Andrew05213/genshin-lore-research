@@ -1,0 +1,88 @@
+{
+  "alignment": "same physical row ordinal plus same source-owned id; physical comparison only, no logical identity",
+  "contract": "quest-review-7.3-field-continuity-v1",
+  "field_continuity": {
+    "ExcelBinOutput/QuestReviewExcelConfigData.json": [
+      {
+        "mismatches": 0,
+        "new": "KGPAMGBOGCF",
+        "old": "JIKNKEAFDJO",
+        "present": 9,
+        "rows": 9
+      },
+      {
+        "mismatches": 0,
+        "new": "MJKNPEEEKLK",
+        "old": "KHAPIAPJAHD",
+        "present": 8,
+        "rows": 9
+      }
+    ],
+    "ExcelBinOutput/QuestReviewTabGroupExcelConfigData.json": [
+      {
+        "mismatches": 0,
+        "new": "PAJBGOGMCEG",
+        "old": "BGOCCKKGLPH",
+        "present": 7,
+        "rows": 7
+      },
+      {
+        "mismatches": 0,
+        "new": "JIPICIPCKHE",
+        "old": "BOGKOENEJLM",
+        "present": 7,
+        "rows": 7
+      },
+      {
+        "mismatches": 0,
+        "new": "MHJGCIGFNIE",
+        "old": "GIAIIFFDFNE",
+        "present": 7,
+        "rows": 7
+      },
+      {
+        "mismatches": 0,
+        "new": "HBJIDMAAADC",
+        "old": "PFDNJJNHAOJ",
+        "present": 7,
+        "rows": 7
+      }
+    ]
+  },
+  "new_physical_denominators": {
+    "ExcelBinOutput/QuestReviewExcelConfigData.json": 10,
+    "ExcelBinOutput/QuestReviewTabGroupExcelConfigData.json": 8
+  },
+  "new_rows_policy": "continuity proves all old physical rows only; additional rows independently shape-checked and fully projected by source oracle",
+  "new_source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "old_source_commit": "26df1dfbdf05a82bbb1d97506859f3e1c40718d8",
+  "source_seals": {
+    "ExcelBinOutput/QuestReviewExcelConfigData.json": {
+      "new_git_blob": "7590b725faa9ae6e156b67e0adb896618f4e6d74",
+      "new_sha256": "ba93707c50122d3e502baf9c6ccd7ccfa068d72515800c052e6fda92ee5d1281",
+      "old_git_blob": "bcc89a9364cb8bc5c020949e75dbe365049e7ca6",
+      "old_sha256": "2b5afd0cdccb1e1cec63ebbe6640a91143ade31c5fe9b94b5cfc96718a33f610"
+    },
+    "ExcelBinOutput/QuestReviewTabGroupExcelConfigData.json": {
+      "new_git_blob": "ec0ffa304676b647010a520a0ee5c670a9ce0573",
+      "new_sha256": "58ef9c19759768e205cfc8aae2f669fea17255964b328acc055f5f56f8956e50",
+      "old_git_blob": "168385f70e47b44b9eee3eb4c10c9ef6461a9b34",
+      "old_sha256": "173e68690ee1283cb1b24edbb1e9511a4c2597fd5eaa58e2c6234aa95375ec37"
+    }
+  },
+  "target_space_checks": {
+    "member_candidate_cardinality": {
+      "one": 6,
+      "two": 6
+    },
+    "member_candidate_occurrences": 18,
+    "member_locator_count": 12,
+    "tab_text_locator_count": 32,
+    "tab_text_main_hits": {
+      "CHS": 9,
+      "EN": 8,
+      "JP": 8
+    }
+  },
+  "verdict": "PROVEN_PHYSICAL_FIELD_CONTINUITY_NOT_LOGICAL_IDENTITY"
+}

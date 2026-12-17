@@ -3,6 +3,7 @@
 PINS = {
     '7.1': ('9587d1afbd9ab0419cdd00dc05ecd114b9e3fe99', 'aa578c08c402af39b41f1ffc95124d10f5410272'),
     '7.2': ('d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1', '5b334e711319726c504da95dbfe6ebb26baaa7d3'),
+    '7.3': ('663f2f3ea151be236d223b7fc3860df101edfac4', 'd1878ccdd3c4d233ba80303be258e77050cf0f79'),
 }
 
 
@@ -18,6 +19,7 @@ R0_IMPLEMENTATION_PATHS = (
     'src/genshin_lore/batch_m3_physical.py',
     'src/genshin_lore/batch_m0_baseline.py',
     'recipes/textmap-layout-7.2.json',
+    'recipes/textmap-layout-7.3.json',
 )
 
 

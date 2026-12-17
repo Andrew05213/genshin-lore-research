@@ -87,12 +87,12 @@ def verify_photo_echo_7_1_selection(root,scope):
  positions=list(array_records(Path(root)/sources['activity_photograph_position']['path']))
  if len(root_rows)!=1:raise ValueError('Photo/Echo 7.1 root denominator')
  version=scope['snapshot_id'].split(':')[1]
- selected=root_rows[0][1].get('JPAAHMBJGOJ' if version=='7.1' else 'CECCFAAFGNM')
+ selected=root_rows[0][1].get({'7.1':'JPAAHMBJGOJ','7.2':'CECCFAAFGNM','7.3':'FFCNODKPBIA'}[version])
  if not isinstance(selected,list) or any(type(x) is not int for x in selected) or len(selected)!=len(set(selected)):
   raise ValueError('Photo/Echo 7.1 root selector shape')
  page_ids=[]
  for _,row,_ in pages:
-  values=row.get('JOLGNPDDIJK' if version=='7.1' else 'FJBMJKLCDDN')
+  values=row.get({'7.1':'JOLGNPDDIJK','7.2':'FJBMJKLCDDN','7.3':'HJIHMLJPNGC'}[version])
   if not isinstance(values,list) or any(type(x) is not int for x in values):raise ValueError('Photo/Echo 7.1 page selector shape')
   page_ids.extend(values)
  extension_ids=[row.get('id') for _,row,_ in extensions]
@@ -103,7 +103,7 @@ def verify_photo_echo_7_1_selection(root,scope):
      or (set(selected) if version=='7.1' else set(selected)|set(page_ids))!=set(extension_ids)
      or not set(extension_ids)<=set(position_ids)):
   raise ValueError('Photo/Echo 7.1 source-owned selector disagreement')
- if version=='7.2':
+ if version in ('7.2','7.3'):
   if scope.get('selector_status')!='disjoint_root_and_page_physical_union_not_logical_order':raise ValueError('Photo selector conflict must remain explicit')
   selected=sorted(set(selected)|set(page_ids))
  declaration=sources['activity_photograph_position']
@@ -120,6 +120,8 @@ def verify(root,scope_path,artifact,build_report,dependency_paths):
  aliases={'KDLEHDLHHOD':'JPAAHMBJGOJ','FLKPLMMNLFL':'JOLGNPDDIJK','DLGNPIDJDAD':'EHLBLMHEAAB','EINGJLOCLJO':'PKPHBGMFODP','HPAMAMOHMMM':'ICMKPBCEJJB','NPDJPIBIDDG':'ELJEELOLFPI'}
  if scope['snapshot_id'].split(':')[1]=='7.2':
   aliases={'KDLEHDLHHOD':'CECCFAAFGNM','FLKPLMMNLFL':'FJBMJKLCDDN','DLGNPIDJDAD':'CMFMODONCGJ','EINGJLOCLJO':'OPBFJNLJJKA','HPAMAMOHMMM':'PAFDMIMKIAO','NPDJPIBIDDG':'IDNBLPICFGM'}
+ if scope['snapshot_id'].split(':')[1]=='7.3':
+  aliases={'KDLEHDLHHOD':'FFCNODKPBIA','FLKPLMMNLFL':'HJIHMLJPNGC','DLGNPIDJDAD':'BLFONKBILFK','EINGJLOCLJO':'KDPNOGMHAIF','HPAMAMOHMMM':'OHBMCIHBOLJ','NPDJPIBIDDG':'INHKDKFGPGD'}
  if scope.get('field_renames')!=aliases:raise ValueError('Photo/Echo 7.1 field alias contract')
  expected_sources=copy.deepcopy(historical['sources'])
  for declaration in expected_sources:

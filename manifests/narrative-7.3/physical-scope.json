@@ -1,0 +1,311 @@
+{
+  "contract": "npc-dialog-reminder-7.3-physical-scope-v1",
+  "families": {
+    "dialog": {
+      "field_types": {
+        "GFLDJMJKIKE": {
+          "int": 203908
+        },
+        "actionAfter": {
+          "str": 203908
+        },
+        "actionBefore": {
+          "str": 203908
+        },
+        "actionWhile": {
+          "str": 203908
+        },
+        "groupId": {
+          "int": 3437
+        },
+        "nextDialogs": {
+          "list": 203908
+        },
+        "optionIcon": {
+          "str": 203908
+        },
+        "showDuration": {
+          "float": 207
+        },
+        "talkAssetPath": {
+          "str": 203908
+        },
+        "talkAssetPathAlter": {
+          "str": 203908
+        },
+        "talkAudioName": {
+          "str": 203908
+        },
+        "talkContentTextMapHash": {
+          "int": 203908
+        },
+        "talkRole": {
+          "dict": 203908
+        },
+        "talkRoleNameTextMapHash": {
+          "int": 203908
+        },
+        "talkShowType": {
+          "str": 23483
+        },
+        "talkTitleTextMapHash": {
+          "int": 203908
+        }
+      },
+      "local_key": "GFLDJMJKIKE",
+      "physical_rows": 203908,
+      "raw_fields_preserved": true,
+      "semantic_owner_mapping_unresolved": false,
+      "source_path": "ExcelBinOutput/DialogExcelConfigData.json",
+      "text_fields": {
+        "talkContentTextMapHash": "source_authored_content",
+        "talkRoleNameTextMapHash": "source_authored_role_name",
+        "talkTitleTextMapHash": "source_authored_title"
+      }
+    },
+    "npc": {
+      "field_types": {
+        "BOBFFMAKOFN": {
+          "bool": 41
+        },
+        "CEDCBKFGCCF": {
+          "bool": 9170
+        },
+        "ENNPONJAEFH": {
+          "int": 62
+        },
+        "LGEEFABPMHC": {
+          "bool": 953
+        },
+        "MNNBPEIAJKM": {
+          "int": 2
+        },
+        "actionIdList": {
+          "list": 412
+        },
+        "alias": {
+          "str": 15130
+        },
+        "animatorConfigPathHash": {
+          "int": 10424
+        },
+        "avatarID": {
+          "int": 436
+        },
+        "billboardIcon": {
+          "str": 153
+        },
+        "billboardType": {
+          "str": 294
+        },
+        "bodyType": {
+          "str": 8421
+        },
+        "campID": {
+          "int": 15696
+        },
+        "deformationMeshPathHash": {
+          "int": 7151
+        },
+        "disableShowName": {
+          "bool": 7649
+        },
+        "elementType": {
+          "str": 2
+        },
+        "featureTagGroupId": {
+          "int": 10034
+        },
+        "firstMetId": {
+          "int": 501
+        },
+        "hasAudio": {
+          "bool": 13756
+        },
+        "hasCombat": {
+          "bool": 1
+        },
+        "hasMove": {
+          "bool": 13377
+        },
+        "id": {
+          "int": 15696
+        },
+        "invisiable": {
+          "bool": 2285
+        },
+        "isActivityDailyNpc": {
+          "bool": 955
+        },
+        "isDaily": {
+          "bool": 4980
+        },
+        "jsonName": {
+          "str": 3204
+        },
+        "jsonPathHash": {
+          "int": 13419
+        },
+        "luaDataIndex": {
+          "int": 4
+        },
+        "luaDataPath": {
+          "str": 15007
+        },
+        "nameTextMapHash": {
+          "int": 15696
+        },
+        "prefabPathHash": {
+          "int": 15696
+        },
+        "scriptDataPath": {
+          "str": 15696
+        },
+        "skipInitClosetToGround": {
+          "bool": 42
+        },
+        "specialType": {
+          "str": 198
+        },
+        "templateEmotionPath": {
+          "str": 22
+        },
+        "uniqueBodyId": {
+          "int": 15538
+        },
+        "useDynBone": {
+          "bool": 1422
+        }
+      },
+      "local_key": "id",
+      "physical_rows": 15696,
+      "raw_fields_preserved": true,
+      "semantic_owner_mapping_unresolved": false,
+      "source_path": "ExcelBinOutput/NpcExcelConfigData.json",
+      "text_fields": {
+        "nameTextMapHash": "source_authored_name"
+      }
+    },
+    "reminder": {
+      "field_types": {
+        "CCDCMBPNNAJ": {
+          "float": 1936
+        },
+        "DHPKDBJCNPF": {
+          "str": 14
+        },
+        "DLGNDDIDDJD": {
+          "int": 101
+        },
+        "EMMJJDGBILJ": {
+          "str": 5055
+        },
+        "FNHCLFHCGBH": {
+          "float": 19424
+        },
+        "GJFOPPCMKFK": {
+          "int": 3
+        },
+        "IJLPJIANFKP": {
+          "str": 501
+        },
+        "IMAJOOEHALN": {
+          "bool": 400
+        },
+        "JCGGEPOACID": {
+          "int": 3
+        },
+        "KBMFGPONIPB": {
+          "str": 13
+        },
+        "LAJGDDBHHPP": {
+          "int": 19683
+        },
+        "MKGNJIBGKKB": {
+          "bool": 58
+        },
+        "MMHLFCKPBEM": {
+          "str": 1593
+        },
+        "NPKOHNMICFD": {
+          "int": 6156
+        },
+        "contentTextMapHash": {
+          "int": 19683
+        },
+        "hasAudio": {
+          "bool": 4791
+        },
+        "speakerTextMapHash": {
+          "int": 19683
+        }
+      },
+      "local_key": "LAJGDDBHHPP",
+      "physical_rows": 19683,
+      "raw_fields_preserved": true,
+      "semantic_owner_mapping_unresolved": true,
+      "source_path": "ExcelBinOutput/ReminderExcelConfigData.json",
+      "text_fields": {}
+    }
+  },
+  "files": [
+    {
+      "git_blob": "82aada8d8a52dafc4af4e2c4ce7863712f0b1107",
+      "path": "ExcelBinOutput/DialogExcelConfigData.json",
+      "sha256": "7bcea88c89e87ce67c38e551383fad50afcd7d76268c896f3099dbaa4c601007",
+      "size_bytes": 93248673
+    },
+    {
+      "git_blob": "cb0fd41ac3563a043c6138d2a38a1cee4106a8e5",
+      "path": "ExcelBinOutput/NpcExcelConfigData.json",
+      "sha256": "73f40189cdaee621baeb3e66f96ff72507c67f12fbe140f20d2b502daa5783c6",
+      "size_bytes": 7836296
+    },
+    {
+      "git_blob": "5878f7ce5b12dd09569a9905d2a226a7a44076be",
+      "path": "ExcelBinOutput/ReminderExcelConfigData.json",
+      "sha256": "f5954a06506983348941085d1d0b07c67f5c600a14570a8967d25806af9502a1",
+      "size_bytes": 3368798
+    },
+    {
+      "git_blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "git_blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "git_blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "git_blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "git_blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "git_blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "reminder_numeric_policy": "all_top_level_integer_scalars_except_id_and_nextReminderId_are_uninterpreted_numeric_TextMap_candidate_observations; not_semantic_text_owners",
+  "snapshot": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "textmap_policy": "retain_all_main_and_medium_physical_candidates; no_cross_snapshot_fallback"
+}

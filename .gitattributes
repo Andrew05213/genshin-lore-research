@@ -1,0 +1,3 @@
+# Contract cross-references bind the exact bytes emitted by the generators.
+manifests/**/*.json text eol=lf
+recipes/**/*.json text eol=lf

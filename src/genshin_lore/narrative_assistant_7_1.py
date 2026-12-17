@@ -54,6 +54,7 @@ AUTHORED_FIELDS = TITLE_FIELDS | {"descTextMapHash", "unlockDescTextMapHash", "c
 SNAPSHOT_LOCAL_AUTHORED_CONTRACTS = {
     "character-7.1-lore-successor-v1", "character-7.1-voice-successor-v1",
     "character-7.2-lore-successor-v1", "character-7.2-voice-successor-v1",
+    "character-7.3-lore-successor-v1", "character-7.3-voice-successor-v1",
 }
 
 

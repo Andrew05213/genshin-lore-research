@@ -37,12 +37,15 @@ def line_count(raw):
         position = end + 4
 
 
-def compile_plan(source):
-    commit, tree = PINS["7.2"]
+ROW_COUNTS = {"7.2": 12_779_262, "7.3": 13_049_263}
+
+
+def compile_plan(source, version="7.3"):
+    commit, tree = PINS[version]
     git = ["git", "-C", str(source)]
     if (subprocess.check_output([*git, "rev-parse", "HEAD", "HEAD^{tree}"], text=True).splitlines()
             != [commit, tree] or subprocess.check_output([*git, "status", "--porcelain", "--untracked-files=all"])):
-        raise ValueError("clean 7.2 checkout required")
+        raise ValueError(f"clean {version} checkout required")
     entries = subprocess.check_output([*git, "ls-tree", "-rz", commit, "--", "TextMap"]).split(b"\0")
     counts = {}
     for entry in filter(None, entries):
@@ -58,7 +61,7 @@ def compile_plan(source):
         if blob.hexdigest() != oid.decode():
             raise ValueError("TextMap source drift")
         counts[hashlib.sha256(raw).hexdigest()] = line_count(raw)
-    if len(counts) != 34 or sum(counts.values()) != 12_779_262:
+    if len(counts) != 34 or sum(counts.values()) != ROW_COUNTS[version]:
         raise ValueError("unexpected TextMap scope")
     return {"contract": "decimal-key-single-line-v1", "commit": commit, "counts_by_sha256": counts}
 
@@ -66,9 +69,10 @@ def compile_plan(source):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--version", choices=sorted(ROW_COUNTS), default="7.3")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    plan = compile_plan(args.source)
+    plan = compile_plan(args.source, args.version)
     with args.output.open("x", encoding="ascii", newline="\n") as stream:
         json.dump(plan, stream, sort_keys=True, indent=2)
         stream.write("\n")

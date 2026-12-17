@@ -6,6 +6,29 @@ import pytest
 from genshin_lore.research_source_context import ResearchSourceContext, title_state
 
 
+def test_73_physical_locators_keep_authored_fields():
+    from genshin_lore.document_7_1_physical import document_row, localization_readable_locators
+    assert document_row({'id': 1, 'titleTextMapHash': 2, 'BFJIJPBGAHO': [3]}, 0, source_version='7.3')['native_id'] == 1
+    row = {'LAJGDDBHHPP': 3, 'GALHMLJLDIN': 'ART/UI/Readable/CHS/A',
+           'PHOLGGFMEGI': 'ART/UI/Readable/CHS/B'}
+    locators = localization_readable_locators(row, 4, source_version='7.3')
+    assert [(x['pointer'], x['native_id']) for x in locators] == [('/4/GALHMLJLDIN', 3), ('/4/PHOLGGFMEGI', 3)]
+    with pytest.raises(ValueError):
+        document_row({'id': 1, 'titleTextMapHash': 2, 'BFJIJPBGAHO': ['3']}, 0, source_version='7.3')
+
+
+@pytest.mark.parametrize("version", ["7.1", "7.2", "7.3"])
+def test_readable_localization_checks_exact_version_key_and_keeps_all_paths(version):
+    from genshin_lore.readable_7_1_build import localization_paths
+    key, wrong = ("LAJGDDBHHPP", "id") if version == "7.3" else ("id", "LAJGDDBHHPP")
+    path = "ART/UI/Readable/CHS/Synthetic"
+    rows = [{key: 1}, {key: 1, "left": path, "right": path, "other": "unrelated"}]
+    assert list(localization_paths(rows, version)) == [(1, "left", path), (1, "right", path)]
+    for invalid in ({wrong: 1}, {key: True}, {key: "1"}):
+        with pytest.raises(ValueError, match="Localization root shape"):
+            list(localization_paths([invalid], version))
+
+
 def document_fixture():
     db = sqlite3.connect(':memory:')
     db.row_factory = sqlite3.Row

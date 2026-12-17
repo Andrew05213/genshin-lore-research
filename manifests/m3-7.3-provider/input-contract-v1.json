@@ -1,0 +1,678 @@
+{
+  "contract": "m3-7.3-ten-family-provider-input-v1",
+  "families": [
+    {
+      "consumed_field_observations": {
+        "ActivityId": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2,
+          "present_rows": 2,
+          "types": {
+            "int": 2
+          }
+        },
+        "NameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2,
+          "present_rows": 2,
+          "types": {
+            "int": 2
+          }
+        }
+      },
+      "family": "activity_archive",
+      "key_observation_fields": [
+        "ActivityId"
+      ],
+      "source_family_key": "c01cd1768607f075",
+      "source_identity": {
+        "git_blob_oid": "14606695c5c568e3b954d832a77c93e38317ce4f",
+        "sha256": "7c6a733b4f3f3697e3324f8ae7d280968c9ddf4f1ec1e7732f2f2643143c200d",
+        "size_bytes": 574
+      },
+      "source_path": "ExcelBinOutput/ActivityExcelConfigData.json",
+      "source_physical_rows": 2,
+      "v1_contract": "activity-archive-evidence-v1",
+      "v2_contract": "activity-archive-evidence-v2",
+      "v2_historical_definition": "R3",
+      "v2_text_fields": [
+        "NameTextMapHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    },
+    {
+      "consumed_field_observations": {
+        "descTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2087,
+          "present_rows": 2087,
+          "types": {
+            "int": 2087
+          }
+        },
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2087,
+          "present_rows": 2087,
+          "types": {
+            "int": 2087
+          }
+        },
+        "ps5TitleTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2087,
+          "present_rows": 2087,
+          "types": {
+            "int": 2087
+          }
+        },
+        "titleTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2087,
+          "present_rows": 2087,
+          "types": {
+            "int": 2087
+          }
+        }
+      },
+      "family": "achievement_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "e15b70b3e7fcb95b",
+      "source_identity": {
+        "git_blob_oid": "3be58cdddb93e06f5195e3bd22c0166ce8192d70",
+        "sha256": "040eb7c49de113f4e5954519df01f3cf2be56152a70ef0e8027ec3c83a65e198",
+        "size_bytes": 988859
+      },
+      "source_path": "ExcelBinOutput/AchievementExcelConfigData.json",
+      "source_physical_rows": 2087,
+      "v1_contract": "achievement-archive-evidence-v1",
+      "v2_contract": "achievement-archive-evidence-v2",
+      "v2_historical_definition": "Q2",
+      "v2_text_fields": [
+        "titleTextMapHash",
+        "descTextMapHash",
+        "ps5TitleTextMapHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    },
+    {
+      "consumed_field_observations": {
+        "coopPicNameHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 133,
+          "present_rows": 133,
+          "types": {
+            "int": 133
+          }
+        },
+        "descTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 171,
+          "present_rows": 171,
+          "types": {
+            "int": 171
+          }
+        },
+        "gachaCardNameHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 133,
+          "present_rows": 133,
+          "types": {
+            "int": 133
+          }
+        },
+        "gachaImageNameHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 133,
+          "present_rows": 133,
+          "types": {
+            "int": 133
+          }
+        },
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 171,
+          "present_rows": 171,
+          "types": {
+            "int": 171
+          }
+        },
+        "nameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 171,
+          "present_rows": 171,
+          "types": {
+            "int": 171
+          }
+        }
+      },
+      "family": "avatar_config_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "d5fa5583aae47323",
+      "source_identity": {
+        "git_blob_oid": "2815eb849ed80c8b80fbf72be650c02dd0dcaf7c",
+        "sha256": "f4dc5e642ebc12e67521d37545c2269cda847b2c3db81c1609f2a9129f603b02",
+        "size_bytes": 362258
+      },
+      "source_path": "ExcelBinOutput/AvatarExcelConfigData.json",
+      "source_physical_rows": 171,
+      "v1_contract": "avatar-config-archive-evidence-v1",
+      "v2_contract": "avatar-config-archive-evidence-v2",
+      "v2_historical_definition": "R3",
+      "v2_text_fields": [
+        "nameTextMapHash",
+        "descTextMapHash",
+        "coopPicNameHash",
+        "gachaCardNameHash",
+        "gachaImageNameHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    },
+    {
+      "consumed_field_observations": {
+        "descTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2478,
+          "present_rows": 2478,
+          "types": {
+            "int": 2478
+          }
+        },
+        "displayNameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2478,
+          "present_rows": 2478,
+          "types": {
+            "int": 2478
+          }
+        },
+        "gearDescTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2478,
+          "present_rows": 2478,
+          "types": {
+            "int": 2478
+          }
+        },
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2478,
+          "present_rows": 2478,
+          "types": {
+            "int": 2478
+          }
+        },
+        "nameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2478,
+          "present_rows": 2478,
+          "types": {
+            "int": 2478
+          }
+        }
+      },
+      "family": "dungeon_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "46e12f0c689b6c35",
+      "source_identity": {
+        "git_blob_oid": "d0e6a1bb4565454104f401a8d6e102dd30fe1527",
+        "sha256": "5aeaeebd591d9cf1463695bd3435e4968a76c7595aa63cb41591fc0290b566f7",
+        "size_bytes": 2719009
+      },
+      "source_path": "ExcelBinOutput/DungeonExcelConfigData.json",
+      "source_physical_rows": 2478,
+      "v1_contract": "dungeon-archive-evidence-v1",
+      "v2_contract": "dungeon-archive-evidence-v2",
+      "v2_historical_definition": "Q2",
+      "v2_text_fields": [
+        "nameTextMapHash",
+        "displayNameTextMapHash",
+        "descTextMapHash",
+        "gearDescTextMapHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    },
+    {
+      "consumed_field_observations": {
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 3574,
+          "present_rows": 3574,
+          "types": {
+            "int": 3574
+          }
+        },
+        "nameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 3574,
+          "present_rows": 3574,
+          "types": {
+            "int": 3574
+          }
+        }
+      },
+      "family": "monster_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "fbc3ae09e05391b3",
+      "source_identity": {
+        "git_blob_oid": "6f67dd7f0eb587508389bac75548e3afa23089be",
+        "sha256": "bae9ba69adbc93f03ff9e38bc8252dcad75bd90536072d8b4dbfd43269fb0380",
+        "size_bytes": 5345692
+      },
+      "source_path": "ExcelBinOutput/MonsterExcelConfigData.json",
+      "source_physical_rows": 3574,
+      "v1_contract": "monster-archive-evidence-v1",
+      "v2_contract": "monster-archive-evidence-v2",
+      "v2_historical_definition": "R3",
+      "v2_text_fields": [
+        "nameTextMapHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    },
+    {
+      "consumed_field_observations": {
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 15696,
+          "present_rows": 15696,
+          "types": {
+            "int": 15696
+          }
+        },
+        "nameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 15696,
+          "present_rows": 15696,
+          "types": {
+            "int": 15696
+          }
+        }
+      },
+      "family": "npc_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "4ef43630f2caa59b",
+      "source_identity": {
+        "git_blob_oid": "cb0fd41ac3563a043c6138d2a38a1cee4106a8e5",
+        "sha256": "73f40189cdaee621baeb3e66f96ff72507c67f12fbe140f20d2b502daa5783c6",
+        "size_bytes": 7836296
+      },
+      "source_path": "ExcelBinOutput/NpcExcelConfigData.json",
+      "source_physical_rows": 15696,
+      "v1_contract": "npc-archive-evidence-v1",
+      "v2_contract": "npc-archive-evidence-v2",
+      "v2_historical_definition": "Q2",
+      "v2_text_fields": [
+        "nameTextMapHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    },
+    {
+      "consumed_field_observations": {
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 2488,
+          "present_rows": 2488,
+          "types": {
+            "int": 2488
+          }
+        }
+      },
+      "family": "scene_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "328e428f7dc5997e",
+      "source_identity": {
+        "git_blob_oid": "7f725a2b518de10face3d2ff0b72970bf5564016",
+        "sha256": "61974e74039335e3805446fdabc158e3179ac6425dbfa487cafd0048fa0f0033",
+        "size_bytes": 606705
+      },
+      "source_path": "ExcelBinOutput/SceneExcelConfigData.json",
+      "source_physical_rows": 2488,
+      "v1_contract": "scene-archive-evidence-v1",
+      "v2_contract": "scene-archive-evidence-v2",
+      "v2_historical_definition": "Q2",
+      "v2_text_fields": [],
+      "v2_textmap_paths": []
+    },
+    {
+      "consumed_field_observations": {
+        "descTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 291,
+          "present_rows": 291,
+          "types": {
+            "int": 291
+          }
+        },
+        "gachaCardNameHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 291,
+          "present_rows": 291,
+          "types": {
+            "int": 291
+          }
+        },
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 291,
+          "present_rows": 291,
+          "types": {
+            "int": 291
+          }
+        },
+        "nameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 291,
+          "present_rows": 291,
+          "types": {
+            "int": 291
+          }
+        }
+      },
+      "family": "weapon_config_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "10ee939d76277ac6",
+      "source_identity": {
+        "git_blob_oid": "579d532ef5675ce0155c3e15a5f26b8f33b48e7b",
+        "sha256": "c7f7b7fb24a4b17da6c085486e43f8021b12df53d93e97fcbeba55165bd8f397",
+        "size_bytes": 374728
+      },
+      "source_path": "ExcelBinOutput/WeaponExcelConfigData.json",
+      "source_physical_rows": 291,
+      "v1_contract": "weapon-config-archive-evidence-v1",
+      "v2_contract": "weapon-config-archive-evidence-v2",
+      "v2_historical_definition": "R3",
+      "v2_text_fields": [
+        "nameTextMapHash",
+        "descTextMapHash",
+        "gachaCardNameHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    },
+    {
+      "consumed_field_observations": {
+        "descTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 4412,
+          "present_rows": 4412,
+          "types": {
+            "int": 4412
+          }
+        },
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 4412,
+          "present_rows": 4412,
+          "types": {
+            "int": 4412
+          }
+        },
+        "nameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 4412,
+          "present_rows": 4412,
+          "types": {
+            "int": 4412
+          }
+        }
+      },
+      "family": "reliquary_config_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "8242b44a7dd98193",
+      "source_identity": {
+        "git_blob_oid": "f49785477a76807d4d33116aed648a1e12934c65",
+        "sha256": "d6e1f015be51a052e19e4aba7b049e2a2cff18b72c5d5bed92329efc36220df9",
+        "size_bytes": 2874917
+      },
+      "source_path": "ExcelBinOutput/ReliquaryExcelConfigData.json",
+      "source_physical_rows": 4412,
+      "v1_contract": "reliquary-config-archive-evidence-v1",
+      "v2_contract": "reliquary-config-archive-evidence-v2",
+      "v2_historical_definition": "R3",
+      "v2_text_fields": [
+        "nameTextMapHash",
+        "descTextMapHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    },
+    {
+      "consumed_field_observations": {
+        "descTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 10781,
+          "present_rows": 10781,
+          "types": {
+            "int": 10781
+          }
+        },
+        "effectDescTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 10781,
+          "present_rows": 10781,
+          "types": {
+            "int": 10781
+          }
+        },
+        "id": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 10781,
+          "present_rows": 10781,
+          "types": {
+            "int": 10781
+          }
+        },
+        "interactionTitleTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 10781,
+          "present_rows": 10781,
+          "types": {
+            "int": 10781
+          }
+        },
+        "nameTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 10781,
+          "present_rows": 10781,
+          "types": {
+            "int": 10781
+          }
+        },
+        "specialDescTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 10781,
+          "present_rows": 10781,
+          "types": {
+            "int": 10781
+          }
+        },
+        "typeDescTextMapHash": {
+          "container_mismatches": 0,
+          "null_rows": 0,
+          "occurrences": 10781,
+          "present_rows": 10781,
+          "types": {
+            "int": 10781
+          }
+        }
+      },
+      "family": "material_config_archive",
+      "key_observation_fields": [
+        "id"
+      ],
+      "source_family_key": "6d9a95e96158c8c0",
+      "source_identity": {
+        "git_blob_oid": "88d02f912924eaa61adc5845d93cf4ab33f55558",
+        "sha256": "8dead080fbf022741031a0533da5b99dcff376c716de80303b99333f32308fb2",
+        "size_bytes": 9102955
+      },
+      "source_path": "ExcelBinOutput/MaterialExcelConfigData.json",
+      "source_physical_rows": 10781,
+      "v1_contract": "material-config-archive-evidence-v1",
+      "v2_contract": "material-config-archive-evidence-v2",
+      "v2_historical_definition": "R3",
+      "v2_text_fields": [
+        "nameTextMapHash",
+        "descTextMapHash",
+        "effectDescTextMapHash",
+        "interactionTitleTextMapHash",
+        "specialDescTextMapHash",
+        "typeDescTextMapHash"
+      ],
+      "v2_textmap_paths": [
+        "TextMap/TextMapCHS.json",
+        "TextMap/TextMapEN.json",
+        "TextMap/TextMapJP.json",
+        "TextMap/TextMap_MediumCHS.json",
+        "TextMap/TextMap_MediumEN.json",
+        "TextMap/TextMap_MediumJP.json"
+      ]
+    }
+  ],
+  "family_count": 10,
+  "historical_source_audit": "reports/7.1-pre-schema20-closure/core-provider-source-family-map.json",
+  "historical_source_audit_sha256": "e893da21dea15a9a09cbc661b3be32c01fdb1bd768160148811c034f817d4443",
+  "identity_policy": "snapshot+parser+run+physical coordinate; no logical or cross-snapshot merge",
+  "provider_contract_count": 20,
+  "source_commit": "9587d1afbd9ab0419cdd00dc05ecd114b9e3fe99",
+  "source_snapshot": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "status": "frozen_build_input_not_evidence_acceptance",
+  "textmap_sources": {
+    "TextMap/TextMapCHS.json": {
+      "git_blob_oid": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    "TextMap/TextMapEN.json": {
+      "git_blob_oid": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    "TextMap/TextMapJP.json": {
+      "git_blob_oid": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    "TextMap/TextMap_MediumCHS.json": {
+      "git_blob_oid": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    "TextMap/TextMap_MediumEN.json": {
+      "git_blob_oid": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    "TextMap/TextMap_MediumJP.json": {
+      "git_blob_oid": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  }
+}

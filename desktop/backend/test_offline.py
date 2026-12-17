@@ -40,8 +40,8 @@ def synthetic(tmp_path, monkeypatch, semantic):
     } for name in sorted(offline.COMPONENTS)]
     bundle = offline.BUNDLE.removeprefix("metadata/")
     write(root / offline.CORPUS, {
-        "snapshot": {"id": offline.SNAPSHOT, "version": "7.2"},
-        "corpus_ref": "candidate-7.2-high-value-v1",
+        "snapshot": {"id": offline.SNAPSHOT, "version": "7.3"},
+        "corpus_ref": "candidate-7.3-high-value-v1",
         "product_bundle": {"path": bundle, "sha256": seal(offline.BUNDLE)["sha256"]},
         "provenance_dependency": seal(offline.PROVENANCE),
         "components": components,
@@ -87,7 +87,7 @@ def test_roundtrip_only_allowlisted_runtime_and_new_absolute_bindings(tmp_path, 
         assert not any(name.endswith(("preferences.json", "bindings.json", ".exe", ".py"))
                        for name in zipped.namelist())
     config = offline.install(package, data)
-    assert config == data / "offline-7.2/runtime-config.json"
+    assert config == data / "offline-7.3/runtime-config.json"
     values = offline.load_object(config)
     bindings = offline.load_object(config.parent / values["bindings"])
     assert len(bindings["artifacts"]) == 35
@@ -167,7 +167,7 @@ def test_archive_corruption_is_rejected_before_activation(tmp_path, monkeypatch,
     destination = tmp_path / "install"
     with pytest.raises(ValueError):
         offline.install(package, destination)
-    assert not (destination / "offline-7.2").exists()
+    assert not (destination / "offline-7.3").exists()
     assert not (tmp_path / "outside.exe").exists()
 
 
@@ -179,7 +179,7 @@ def test_headroom_and_setup_verification_are_required(tmp_path, monkeypatch):
             offline.install(package, data)
     assert not data.exists()
     raw = {"action": "prepare", "dataMode": "pack", "semantic": False, "clients": [],
-           "project": str(tmp_path), "config": str(data / "offline-7.2/runtime-config.json"),
+           "project": str(tmp_path), "config": str(data / "offline-7.3/runtime-config.json"),
            "package": str(package), "dataDir": str(data)}
     with mock.patch.object(setup, "verify") as verify:
         assert setup.execute(raw)["config"] == raw["config"]

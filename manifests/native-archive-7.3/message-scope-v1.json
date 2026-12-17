@@ -1,0 +1,342 @@
+{
+  "contract": "native-message-7.3-exact-source-scope-v1",
+  "dependency": {
+    "artifact": {
+      "path_machine_local": null,
+      "sha256": null,
+      "size_bytes": null
+    },
+    "capability": "mainquest_exact_rows",
+    "contract": "quest-narrative-7.3-derived-v1",
+    "family": "quest_narrative_archive",
+    "parser": null,
+    "physical_target_denominator": 4572,
+    "run": null,
+    "target_artifact_machine_local": null
+  },
+  "external_candidates": [],
+  "family": "native_archive",
+  "files": [
+    {
+      "blob": "26cda9a87cbd690b1465062b67c579da24745a47",
+      "path": "ExcelBinOutput/ActivityGCGFestivalTextExcelConfigData.json",
+      "sha256": "51395fc94fe00e90ec579ecde1adb5c4b7667c388ca562241300c60c1cda29e6",
+      "size_bytes": 1012
+    },
+    {
+      "blob": "cf359ec87d098c6c28a0fa93918a79b473c864a9",
+      "path": "ExcelBinOutput/ActivityLoliGolfMessageExcelConfigData.json",
+      "sha256": "a07130c3b9b8b0b44129f18317a7eb70840afd85e01ad898e8674e1578084cd4",
+      "size_bytes": 1991
+    },
+    {
+      "blob": "8365e0c04b5418628561016aa0e7274d74f9964f",
+      "path": "ExcelBinOutput/ActivityNatlanNotifyExcelConfigData.json",
+      "sha256": "76a7f17b56e8b2a8479cf2d9514d7bf1f56ce95957406c6ee3b3280428cc3cc7",
+      "size_bytes": 1421
+    },
+    {
+      "blob": "14673a49169cb429eeb61debef84436464556b7a",
+      "path": "ExcelBinOutput/NewActivityPushTipsConfigData.json",
+      "sha256": "91cb5c00e39fa8e0a3f94c062a3611a312f0640f0e5f6d3bf1ffb7f5840056f2",
+      "size_bytes": 63320
+    },
+    {
+      "blob": "cd461ecfd1cbdc75014d3372cf35e75ca5b5e629",
+      "path": "ExcelBinOutput/PushTipsConfigData.json",
+      "sha256": "e029de780175b9e0ff5e7b99c0562fb7f442c2fc7eaf925b582b2f08560cd503",
+      "size_bytes": 592437
+    },
+    {
+      "blob": "c4260e8bf001270a58da7b9d2f55ae7cb9b18225",
+      "path": "ExcelBinOutput/ResortGuideMapTextExcelConfigData.json",
+      "sha256": "edf12a3f39e43f2ee5abef5c0fc6628a8d86217c457d1e65605f3fa41e5bbbfb",
+      "size_bytes": 874
+    },
+    {
+      "blob": "ffba7469569436dc18faad0cbdf0f56379009cec",
+      "path": "ExcelBinOutput/ServerMessageExcelConfigData.json",
+      "sha256": "4f544a76dd62955d27cb8cd1d7f9056c52ecc56ff2ca74fd058471ef6e5f0fac",
+      "size_bytes": 1020
+    },
+    {
+      "blob": "03fa8b1123d87f7cb64d9fa17cf4a2a1716b668d",
+      "path": "ExcelBinOutput/TemplateReminderExcelConfigData.json",
+      "sha256": "8c658026ce9b93920fad85f5acfdfa3328918ee5ae8cc04f84db8653d10569f5",
+      "size_bytes": 53722
+    },
+    {
+      "blob": "158878581ee86aab4f2d7d595a1634210597efad",
+      "path": "ExcelBinOutput/TravelCatalogExcelConfigData.json",
+      "sha256": "e76425a03a7a4f8b28799ac0e3b8e374a8c9b104afbaae16d36b51645ce2a78d",
+      "size_bytes": 3017
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "historical_selection": "manifests/native-archive/message-selection.json",
+  "historical_selection_sha256": "7485b4ef55d5dd734a15c7373a364d52a30f1cb111ba88f468ede28a82eccc57",
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "path_delta": {
+    "inherited": [
+      "ExcelBinOutput/ActivityGCGFestivalTextExcelConfigData.json",
+      "ExcelBinOutput/ActivityLoliGolfMessageExcelConfigData.json",
+      "ExcelBinOutput/ActivityNatlanNotifyExcelConfigData.json",
+      "ExcelBinOutput/NewActivityPushTipsConfigData.json",
+      "ExcelBinOutput/PushTipsConfigData.json",
+      "ExcelBinOutput/ResortGuideMapTextExcelConfigData.json",
+      "ExcelBinOutput/ServerMessageExcelConfigData.json",
+      "ExcelBinOutput/TemplateReminderExcelConfigData.json",
+      "ExcelBinOutput/TravelCatalogExcelConfigData.json",
+      "TextMap/TextMapCHS.json",
+      "TextMap/TextMapEN.json",
+      "TextMap/TextMapJP.json",
+      "TextMap/TextMap_MediumCHS.json",
+      "TextMap/TextMap_MediumEN.json",
+      "TextMap/TextMap_MediumJP.json"
+    ],
+    "newly_selected": [],
+    "no_longer_selected": []
+  },
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {
+      "DNIFECBKEJB": "IBJDNIIPIKK"
+    },
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "product_accepted": false,
+  "raw_field_alignment": {
+    "aligned_ids": 20,
+    "alternative_integer_matches": {
+      "IBJDNIIPIKK": 20
+    },
+    "new": "IBJDNIIPIKK",
+    "old": "GLPIOOHJNFF",
+    "raw_equal": 20,
+    "semantic_role": "mapping_unresolved"
+  },
+  "row_denominator": {
+    "ExcelBinOutput/ActivityGCGFestivalTextExcelConfigData.json": 6,
+    "ExcelBinOutput/ActivityLoliGolfMessageExcelConfigData.json": 20,
+    "ExcelBinOutput/ActivityNatlanNotifyExcelConfigData.json": 10,
+    "ExcelBinOutput/NewActivityPushTipsConfigData.json": 226,
+    "ExcelBinOutput/PushTipsConfigData.json": 1868,
+    "ExcelBinOutput/ResortGuideMapTextExcelConfigData.json": 4,
+    "ExcelBinOutput/ServerMessageExcelConfigData.json": 9,
+    "ExcelBinOutput/TemplateReminderExcelConfigData.json": 286,
+    "ExcelBinOutput/TravelCatalogExcelConfigData.json": 15
+  },
+  "selection_rule": "all physical rows in nine historically selected Excel arrays",
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "sources": [
+    {
+      "boundary": "activity_message_archive",
+      "kind": "activity_gcg_festival_text",
+      "native_id_field": null,
+      "path": "ExcelBinOutput/ActivityGCGFestivalTextExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "startDescTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "activity_message_archive",
+      "kind": "activity_loli_golf_message",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/ActivityLoliGolfMessageExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "bannerNameTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "IBJDNIIPIKK",
+          "field_continuity_status": "full_20_row_raw_value_alignment;semantic_role_unresolved",
+          "historical_field": "GLPIOOHJNFF",
+          "owner_role_status": "mapping_unresolved"
+        }
+      ]
+    },
+    {
+      "boundary": "activity_notify_archive",
+      "kind": "activity_natlan_notify",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/ActivityNatlanNotifyExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "push_tips_archive",
+      "kind": "new_activity_push_tips",
+      "native_id_field": "pushTipsId",
+      "path": "ExcelBinOutput/NewActivityPushTipsConfigData.json",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "subtitleTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "server_message_archive",
+      "kind": "server_message",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/ServerMessageExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "contentTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "template_reminder_archive",
+      "kind": "template_reminder",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/TemplateReminderExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "contentTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "push_tips_archive",
+      "kind": "push_tips",
+      "native_id_field": "pushTipsId",
+      "path": "ExcelBinOutput/PushTipsConfigData.json",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "subtitleTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "catalog_guide_archive",
+      "kind": "resort_guide_map_text",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/ResortGuideMapTextExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "catalog_guide_archive",
+      "kind": "travel_catalog",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/TravelCatalogExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "accepted_quest_narrative_main_quest_rows",
+          "field": "questId",
+          "relation_kind": "source_authored_main_quest_reference"
+        }
+      ],
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    }
+  ],
+  "textmaps": {
+    "CHS": {
+      "main": "TextMap/TextMapCHS.json",
+      "medium": "TextMap/TextMap_MediumCHS.json"
+    },
+    "EN": {
+      "main": "TextMap/TextMapEN.json",
+      "medium": "TextMap/TextMap_MediumEN.json"
+    },
+    "JP": {
+      "main": "TextMap/TextMapJP.json",
+      "medium": "TextMap/TextMap_MediumJP.json"
+    }
+  }
+}

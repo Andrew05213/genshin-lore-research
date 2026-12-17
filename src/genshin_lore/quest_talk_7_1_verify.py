@@ -113,17 +113,17 @@ def physical_references(values, field, id_field, init_field):
 
 
 def decode_talk_source(doc, old_contract, source_version="7.1"):
-    if source_version == "7.2":
+    if source_version in ("7.2", "7.3"):
         require(isinstance(doc,dict), "Talk source root object")
         if "dialogList" in doc:
             native = numeric(doc["talkId"], "Talk root ID") if "talkId" in doc else None
-            return "talk_root", "7.2-authored", native, physical_nodes(doc["dialogList"], "dialogList", "id", "nextDialogs", "talkContentTextMapHash", "literal_key"), []
+            return "talk_root", f"{source_version}-authored", native, physical_nodes(doc["dialogList"], "dialogList", "id", "nextDialogs", "talkContentTextMapHash", "literal_key"), []
         if "talks" in doc or ("id" in doc and "initDialog" in doc):
             refs = physical_references(doc["talks"],"talks","id","initDialog") if "talks" in doc else physical_references([doc],None,"id","initDialog")
-            return "reference_wrapper", "7.2-authored-reference", None, [], refs
+            return "reference_wrapper", f"{source_version}-authored-reference", None, [], refs
         if tuple(sorted(doc)) not in {tuple(sorted(x["root_keys"])) for x in old_contract["shapes"]}:
             native = numeric(doc["talkId"],"Talk root ID") if "talkId" in doc else None
-            return "mapping_unresolved", "7.2-registered-unresolved", native, [], []
+            return "mapping_unresolved", f"{source_version}-registered-unresolved", native, [], []
     require(isinstance(doc, dict), "Talk source root object")
     keys = set(doc)
     if "PCIAMAFDDAA" in keys:
@@ -161,7 +161,7 @@ def decode_talk_source(doc, old_contract, source_version="7.1"):
 
 def decode_quest_source(doc, old_contract, source_version="7.1"):
     require(isinstance(doc, dict), "Quest source root object")
-    if source_version == "7.2":
+    if source_version in ("7.2", "7.3"):
         native = numeric(doc["id"], "Quest root ID")
         child_field = "subQuests" if "subQuests" in doc else None
         children = doc.get("subQuests", [])
@@ -191,8 +191,8 @@ def decode_quest_source(doc, old_contract, source_version="7.1"):
     require(len(fields) <= 1, "multiple Quest embedded physical containers")
     if fields:
         name = fields[0]
-        if name == "dialogList" and source_version == "7.2":
-            mapping = "7.2-authored"
+        if name == "dialogList" and source_version in ("7.2", "7.3"):
+            mapping = f"{source_version}-authored"
             nodes = physical_nodes(doc[name],name,"id","nextDialogs","talkContentTextMapHash","literal_key")
         elif name == "PCIAMAFDDAA":
             mapping = "7.1-direct"
@@ -341,7 +341,7 @@ def verify(source_root: Path, scope_path: Path, artifact: Path, build_report: di
             native, child_field, physical_children, references, embedded = decode_quest_source(doc, old_contract, game_version)
             if child_field is None:
                 source_states["quest_child_field_absent"] += 1
-            if (game_version == "7.2" and "talks" not in doc) or (game_version == "7.1" and "id" in doc and "DLLABGGCEBM" not in doc and ("JIJKODHIEED" in doc or child_field is None)):
+            if (game_version in ("7.2", "7.3") and "talks" not in doc) or (game_version == "7.1" and "id" in doc and "DLLABGGCEBM" not in doc and ("JIJKODHIEED" in doc or child_field is None)):
                 source_states["quest_reference_field_absent"] += 1
             cid = put_container(path, "/", "quest_root", f"{game_version}-versioned", native, source_bytes)
             for ordinal, child in enumerate(physical_children):

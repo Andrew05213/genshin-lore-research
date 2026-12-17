@@ -37,7 +37,7 @@ def _dependency(scope, key):
     table = 'event_narrative_release' if key == 'event15_photo' else 'release'
     column = 'manifest_json' if key == 'event15_photo' else 'payload'
     actual = json.loads(connection.execute(f'SELECT {column} FROM {table}').fetchone()[0])
-    if scope['snapshot_id'].split(':')[1]=='7.2' and actual.get('snapshot_id',actual.get('snapshot'))!=scope['snapshot_id']:
+    if scope['snapshot_id'].split(':')[1]!='7.1' and actual.get('snapshot_id',actual.get('snapshot'))!=scope['snapshot_id']:
         raise ValueError('Event selection cross-snapshot dependency: '+key)
     if actual != item['release']:
         raise ValueError('Event selection accepted release: ' + key)
@@ -112,15 +112,16 @@ def project(root: Path, scope_path: Path, component: str):
             raise ValueError('Accepted Dialog/Reminder full physical denominator')
         event_dialog = {ordinal for ordinal, row, _ in dialog_rows
                         if row.get('GFLDJMJKIKE') in voice_ids}
+        reminder_key = 'LAJGDDBHHPP' if scope['snapshot_id'].split(':')[1] == '7.3' else 'id'
         event_reminder = {ordinal for ordinal, row, _ in reminder_rows
-                          if row.get('id') in reminder_ids}
+                          if row.get(reminder_key) in reminder_ids}
         event_talk = {ordinal for ordinal, row, _ in talk_rows
                       if row.get('initDialog') in voice_ids}
         event_photo = {ordinal for ordinal, _, _ in photo_rows} - set(covered_photo)
         if len(event_photo) + len(covered_photo) != len(photo_rows):
             raise ValueError('Event photo complement')
         if ({dialog_rows[index][1]['GFLDJMJKIKE'] for index in event_dialog} != voice_ids
-                or {reminder_rows[index][1]['id'] for index in event_reminder} != reminder_ids):
+                or {reminder_rows[index][1][reminder_key] for index in event_reminder} != reminder_ids):
             raise ValueError('EchoShell selector target namespace incomplete')
         selected = ((PHOTO, photo_rows, event_photo, 'photo_complement', None, None),
                     (DIALOG, dialog_rows, event_dialog if component == '16' else

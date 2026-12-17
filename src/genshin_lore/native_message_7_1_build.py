@@ -36,7 +36,7 @@ def project(source: Path, scope_path: Path) -> tuple[dict, dict[str, list[tuple]
             candidate = [owner for owner in spec['text_owners'] if owner['field'] == 'GLPIOOHJNFF']
             if len(candidate) != 1 or candidate[0]['owner_role_status'] != 'mapping_unresolved':
                 raise ValueError('Native Message historical raw field contract')
-            candidate[0].update({'historical_field': 'GLPIOOHJNFF', 'field': ('DDBKODKACJA' if scope['snapshot_id'].split(':')[1]=='7.1' else 'DNIFECBKEJB'),
+            candidate[0].update({'historical_field': 'GLPIOOHJNFF', 'field': {'7.1':'DDBKODKACJA','7.2':'DNIFECBKEJB','7.3':'IBJDNIIPIKK'}[scope['snapshot_id'].split(':')[1]],
                                  'field_continuity_status': 'full_20_row_raw_value_alignment;semantic_role_unresolved'})
     exact_paths = {spec['path'] for spec in adapted}
     exact_paths.update(historical['textmaps'][locale][tier] for locale in historical['languages']

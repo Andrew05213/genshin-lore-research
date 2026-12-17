@@ -17,6 +17,9 @@ def proof(old,new,source_version="7.1"):
  from genshin_lore.source_versions import PINS
  NEW=PINS[source_version][0]
  mappings_by_path=FIELDS if source_version=="7.1" else {
+  GROUP:{"KHAPIAPJAHD":"MJKNPEEEKLK","JIKNKEAFDJO":"KGPAMGBOGCF"},
+  TAB:{"GIAIIFFDFNE":"MHJGCIGFNIE","BGOCCKKGLPH":"PAJBGOGMCEG","PFDNJJNHAOJ":"HBJIDMAAADC","BOGKOENEJLM":"JIPICIPCKHE"},
+ } if source_version=="7.3" else {
   GROUP:{"KHAPIAPJAHD":"MLELFKLKKLN","JIKNKEAFDJO":"LMOCNPIBCKF"},
   TAB:{"GIAIIFFDFNE":"PKGOFBIHNPD","BGOCCKKGLPH":"BEEBMPCAJPL","PFDNJJNHAOJ":"GCKCEOCPEEI","BOGKOENEJLM":"PBBNMNAGFGK"},
  }
@@ -51,9 +54,9 @@ def proof(old,new,source_version="7.1"):
  check(all(type(value) is int for value in member),'member locator primitive')
  check(all(isinstance(row[condition_field],list) and all(isinstance(value,dict) for value in row[condition_field]) for row in review),'condition array distinguished from member array')
  out['target_space']={'review_member_locator_count':len(member),'candidate_cardinality':dict(Counter(namespace[x] for x in member)),'candidate_occurrences':sum(namespace[x] for x in member)}
- check((len(member),out['target_space']['candidate_cardinality'])=={'7.1':(11,{1:6,2:5}),'7.2':(12,{1:6,2:6})}[source_version],'member target-space behavior')
+ check((len(member),out['target_space']['candidate_cardinality'])=={'7.1':(11,{1:6,2:5}),'7.2':(12,{1:6,2:6}),'7.3':(12,{1:6,2:6})}[source_version],'member target-space behavior')
  owners=[value for row in tabs for value in row[text_field]]
- check(len(owners)=={'7.1':28,'7.2':32}[source_version] and all(type(value) is int for value in owners),'tab text locator type')
+ check(len(owners)=={'7.1':28,'7.2':32,'7.3':32}[source_version] and all(type(value) is int for value in owners),'tab text locator type')
  for field in (mappings_by_path[TAB]['PFDNJJNHAOJ'],mappings_by_path[TAB]['BGOCCKKGLPH']):
   check(all(isinstance(v,str) for row in tabs for v in row[field]),'resource-path field distinct '+field)
  check(all(isinstance(v,dict) for row in tabs for v in row[mappings_by_path[TAB]['BOGKOENEJLM']]),'tab condition distinct')
@@ -61,8 +64,8 @@ def proof(old,new,source_version="7.1"):
  for language in ('CHS','EN','JP'):
   mapping={key for key,_ in pairs(new/f'TextMap/TextMap{language}.json')}
   out['target_space'][language+'_tab_text_main_hits']=sum(str(value) in mapping for value in owners)
- check([out['target_space'][l+'_tab_text_main_hits'] for l in ('CHS','EN','JP')]=={'7.1':[8,7,7],'7.2':[9,8,8]}[source_version],'TextMap target behavior')
- if source_version=='7.2':
+ check([out['target_space'][l+'_tab_text_main_hits'] for l in ('CHS','EN','JP')]=={'7.1':[8,7,7],'7.2':[9,8,8],'7.3':[9,8,8]}[source_version],'TextMap target behavior')
+ if source_version in ('7.2','7.3'):
   out['new_physical_denominators']={GROUP:len(review),TAB:len(tabs)}
   out['new_rows_policy']='continuity proves all old physical rows only; additional rows independently shape-checked and fully projected by source oracle'
  out['verdict']='PROVEN_PHYSICAL_FIELD_CONTINUITY_NOT_LOGICAL_IDENTITY'

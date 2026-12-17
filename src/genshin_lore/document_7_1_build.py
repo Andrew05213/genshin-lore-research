@@ -97,8 +97,9 @@ def build(source_root, scope_path, output):
     from .source_versions import source_pin
     SNAPSHOT = scope["snapshot_id"]
     version, _, _ = source_pin(SNAPSHOT)
-    CONTRACT = f"document-{version}-evidence-v2" if version == '7.2' else "document-7.1-evidence-v1"
-    content_field = "PLOJOMIPJGH" if version == "7.2" else "contentLocalizedId"
+    CONTRACT = f"document-{version}-evidence-v2" if version in ('7.2', '7.3') else "document-7.1-evidence-v1"
+    content_field = {'7.1': 'contentLocalizedId', '7.2': 'PLOJOMIPJGH', '7.3': 'BFJIJPBGAHO'}[version]
+    localization_id = 'LAJGDDBHHPP' if version == '7.3' else 'id'
     output = Path(output).resolve()
     if output.exists() or output.is_symlink() or any(Path(str(output) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
         raise FileExistsError("Document 7.1 target or sidecar exists")
@@ -113,7 +114,7 @@ def build(source_root, scope_path, output):
     for ordinal, row, _ in locs:
         for locator in localization_readable_locators(row, ordinal, source_version=version):
             pass
-        lookup[row["id"]].append((ordinal, row))
+        lookup[row[localization_id]].append((ordinal, row))
     wanted = set()
     for ordinal, row, _ in docs:
         wanted.add(str(document_row(row, ordinal, source_version=version)["title_text_hash"]))
@@ -186,11 +187,11 @@ def build(source_root, scope_path, output):
                 for element, value in enumerate(row.get(field, [])):
                     origin = f"/{ordinal}/{field}/{element}"
                     matches = lookup.get(value, [])
-                    complete = field == 'questContentLocalizedId' if version == '7.2' else field != content_field
+                    complete = field == 'questContentLocalizedId' if version in ('7.2', '7.3') else field != content_field
                     targets = []
                     for loc_ordinal, loc_row in matches:
-                        seal = {**declared[LOCALIZATION], "native_id": loc_row["id"]}
-                        if version == '7.2' and not complete:
+                        seal = {**declared[LOCALIZATION], "native_id": loc_row[localization_id]}
+                        if version in ('7.2', '7.3') and not complete:
                             paths = []
                             for locator in localization_readable_locators(loc_row, loc_ordinal, source_version=version):
                                 target = target_seal(locator['target_path'])

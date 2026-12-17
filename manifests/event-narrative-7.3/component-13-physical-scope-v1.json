@@ -1,0 +1,415 @@
+{
+  "contract": "event13-7.3-physical-capability-v1",
+  "files": [
+    {
+      "blob": "b8d665c54ec89121006dd5f9a6d731e999ac93da",
+      "path": "ExcelBinOutput/ActivityTradeShowOverAllExcelConfigData.json",
+      "sha256": "d722783187071efbc33311d0a563171714584f7801bab40a8ac584abe0e58697",
+      "size_bytes": 1098
+    },
+    {
+      "blob": "01fd53a074187e4d77d0e324bc9d0fe114c6edde",
+      "path": "ExcelBinOutput/ActivityTradeShowBonusExcelConfigData.json",
+      "sha256": "992c59de6b05d2bfb0dd7e6673e20817a479bf285059c3de359ba183df2469a5",
+      "size_bytes": 1561
+    },
+    {
+      "blob": "bd06765582474ca475a91a87d8daac44c66d03b6",
+      "path": "ExcelBinOutput/ActivityTradeShowBonusQuestExcelConfigData.json",
+      "sha256": "bfa692b7d207d6d4f19a0fab0b3d924318dee7db59a01d1e5815e90da8ca7481",
+      "size_bytes": 4269
+    },
+    {
+      "blob": "fc978d13d553257ef75fa040e4c8b15c5242bf5b",
+      "path": "ExcelBinOutput/DreamBookInvestDetailExcelConfigData.json",
+      "sha256": "1d8641dca42248414c5d91961678238dac835d37e52795a10764bcc92c13a420",
+      "size_bytes": 5054
+    },
+    {
+      "blob": "3b32bfcd206cd582c7d2ac441ab612cf4c44dc17",
+      "path": "ExcelBinOutput/DreamBookInvestigationExcelConfigData.json",
+      "sha256": "30093404910329534ca90fd2eef09e1bf7774f5966563ba802950c20037c3187",
+      "size_bytes": 3104
+    },
+    {
+      "blob": "2947588a112963e1093bae4bf9ac0064ec4691fb",
+      "path": "ExcelBinOutput/DreamBookPhotoAvatarExcelConfigData.json",
+      "sha256": "0b85c55fb97e442a102c0339ebf59c5f5e4f35456af7f4d0fe07e3d14b683748",
+      "size_bytes": 3536
+    },
+    {
+      "blob": "d029ea3d76576a2c4ad3842cd8b3b36d8b01aafc",
+      "path": "ExcelBinOutput/DreamBookPhotoDeductionExcelConfigData.json",
+      "sha256": "f7337343836c010f3807b254b3eec2905da4217e7dbc8ac7cd13f42b0920a77f",
+      "size_bytes": 1973
+    },
+    {
+      "blob": "dc1b1b2a8f233fe43ebd12db401c0eb6e9c09434",
+      "path": "ExcelBinOutput/DreamBookPhotoDeductionReminderExcelConfigData.json",
+      "sha256": "d0e6fe8695f2f43b027e87bd42ebccf9debac623dcd42bff5b234c0a61da7488",
+      "size_bytes": 7340
+    },
+    {
+      "blob": "5399c87157479d0d4ba33d0a29a564acd3fa29ac",
+      "path": "ExcelBinOutput/DreamBookPhotoPickExcelConfigData.json",
+      "sha256": "b7495c054b47a48b9b7b098e0cda7edff541f5e70644f8d080e729a98e505f50",
+      "size_bytes": 273
+    },
+    {
+      "blob": "779cc19bc17dc02f6f5627981c5a97d041b198f5",
+      "path": "ExcelBinOutput/DreamBookPhotoPickReminderExcelConfigData.json",
+      "sha256": "882d86f8077ed45781da69e22cae88cfb1d541aef80c68361c5e2b623c4002a2",
+      "size_bytes": 3851
+    },
+    {
+      "blob": "4f5df65f5ac06600ccbed328941314688342d5bd",
+      "path": "ExcelBinOutput/SnezBookAreaExcelConfigData.json",
+      "sha256": "d87c45cfa178db86b92f4e5a9ecc7a598f60e8082983c3518b5e55491bb62ed5",
+      "size_bytes": 858
+    },
+    {
+      "blob": "9f8d69dc82792e9c1daf23feb52cd1332a86aa07",
+      "path": "ExcelBinOutput/SnezBookOfferingExcelConfigData.json",
+      "sha256": "72fd58b155a4eb9e5151f531d6a157b268b2e536bc107a189004318fded9ebfd",
+      "size_bytes": 2486
+    },
+    {
+      "blob": "878d723f9e15351faa50dceff418356a53ec50c0",
+      "path": "ExcelBinOutput/SnezBookQuestChunkExcelConfigData.json",
+      "sha256": "2453d2b6450bb588a264b3752a67b340493f24f2e4d1aedc3e423fafe38b58be",
+      "size_bytes": 2663
+    },
+    {
+      "blob": "03143aefeeb7b15b61baf24b9fc08cb63ac8e5a5",
+      "path": "ExcelBinOutput/SnezBookQuestQuoteExcelConfigData.json",
+      "sha256": "28ce7aa2d83e8ca0257f454674cd6ea59afc3b330bb623595447f547281b90c0",
+      "size_bytes": 20660
+    },
+    {
+      "blob": "5b8b7a262f6b1123ce997883dbe7c1f16b45c943",
+      "path": "ExcelBinOutput/SnezBookTheGreyExcelConfigData.json",
+      "sha256": "322bf391cee4293c28c96daca8ee3360a456dacc7303f94bc1e0dcc0d327e23a",
+      "size_bytes": 2772
+    },
+    {
+      "blob": "ebcb5754d011298584d97b5351d9866bc3e5bef6",
+      "path": "ExcelBinOutput/SnezBookWeatherExcelConfigData.json",
+      "sha256": "5f1a25d27a17ec1ec625bdcad653953c8572d2a3a05f496782fab85daaf8b628",
+      "size_bytes": 304
+    },
+    {
+      "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+      "path": "ExcelBinOutput/SnezBookCharacterExtraExcelConfigData.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "size_bytes": 2
+    },
+    {
+      "blob": "519c48f08bba4988d0a5e167e9fb7d9d1e7f9db4",
+      "path": "ExcelBinOutput/SnezBookOfferingGameplayExcelConfigData.json",
+      "sha256": "e7aa9cea6feba11c24d724e3f35b36ad30c64e53b8a28f042872a092bbe64d7c",
+      "size_bytes": 3174
+    },
+    {
+      "blob": "f54519e18246b8cc681b148068496d7c970bb898",
+      "path": "ExcelBinOutput/SnezBookOverallExcelConfigData.json",
+      "sha256": "03c44ecd35e3aec6b06e7c6215bc5c90f3ea1f449bebfd12f418adbf988cf32f",
+      "size_bytes": 470
+    },
+    {
+      "blob": "e0173a84d51a48f5446149b212c31175a842e977",
+      "path": "ExcelBinOutput/AgentReconClueExcelConfigData.json",
+      "sha256": "3a40a65efd448c42fd010a841d4d4ba90ae7c0c9b701c77e79c43a3f00f3c830",
+      "size_bytes": 7492
+    },
+    {
+      "blob": "623a7c2e778cb8c262b9392294be8bdfb544017b",
+      "path": "ExcelBinOutput/AgentReconConstExcelConfigData.json",
+      "sha256": "8496e6c8c75501e3b34f3f58b4701a6f4ab74a65fbd0f8d2c6165e2c5b71701a",
+      "size_bytes": 251
+    },
+    {
+      "blob": "9c8247dbade84ce61e77802676beac7df8003ce1",
+      "path": "ExcelBinOutput/AgentReconLevelExcelConfigData.json",
+      "sha256": "9d01859b70621e0c3c8324ae4aa9e7beb71d637d3702c8ec3142ea8cc3077d3b",
+      "size_bytes": 8721
+    },
+    {
+      "blob": "641da6d41cd1152a58860deed62134e06f1f0fe9",
+      "path": "ExcelBinOutput/AgentReconSuspectExcelConfigData.json",
+      "sha256": "c301819e9a135adf6e71fc2e3ffbf261bfb01c1126075b4000853dce4d0ca87c",
+      "size_bytes": 1017
+    },
+    {
+      "blob": "b94f84bbca4d30b5358cff8e40dfea979f4aaeed",
+      "path": "ExcelBinOutput/DailyStaffCommentsExcelConfigData.json",
+      "sha256": "e2175c30ac18a69a6682956f0ec00fa7c58502a686f0aed10496591ba469f609",
+      "size_bytes": 3589
+    },
+    {
+      "blob": "7b0ff42e2c34eadfd4b6a8bb202ac44c8a48ee98",
+      "path": "ExcelBinOutput/DailyStaffIntroductionExcelConfigData.json",
+      "sha256": "d2fa66388a3c142263bada52531d6593e2b5d4dbc2769d020d7eae240df1d054",
+      "size_bytes": 870
+    },
+    {
+      "blob": "6cf6704c446f6f5a62b501bf626731837a5df76c",
+      "path": "ExcelBinOutput/DailyStaffOptionExcelConfigData.json",
+      "sha256": "1124fde163a2743388d02046adeee56be8b7b9cfad81f3b02d5b45da40a7163c",
+      "size_bytes": 9949
+    },
+    {
+      "blob": "04d395f739d972ac6555fd8316a9c33aa1b7eedf",
+      "path": "ExcelBinOutput/ActivitySnowRaceStoryExcelConfigData.json",
+      "sha256": "8343da5063d0a5b2cb9f26aa1e53bb5686dc50a358698d41909ce9797e8d98ec",
+      "size_bytes": 1047
+    },
+    {
+      "blob": "d38e0f2b26465f9bbe93b168f7d6f5596bc0c9f6",
+      "path": "ExcelBinOutput/ActivityAnimalViewOverallDataExcelConfigData.json",
+      "sha256": "93ad84bd130dd7a7dc1f630d4eaf9288d20c61f1e9a4e9781fb39ab712a7715f",
+      "size_bytes": 286
+    },
+    {
+      "blob": "6b53dc47eab739e58343a8a82cb8583977ef47c7",
+      "path": "ExcelBinOutput/ActivityAnimalViewLevelExcelConfigData.json",
+      "sha256": "b8ae72bb93739ebebed7602d77db6a3f9d60293ed0ad62cf1418b02f10f9cb5d",
+      "size_bytes": 2498
+    },
+    {
+      "blob": "13140cb1371ee11c6a29f8674913c0a7a1d8fc19",
+      "path": "ExcelBinOutput/ActivityAnimalViewTargetExcelConfigData.json",
+      "sha256": "5312e061e5232f87eafdb75cfe534f649008fefe5244d8b91e21c08dd5f2a289",
+      "size_bytes": 7173
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "historical_scope_sha256": "0f2027627a9a4a6547b42e6b3e829c755746e920c92558dc0ca3dd683940c139",
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {},
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "selection": "historical 30 full physical arrays, no native-ID filter",
+  "semantic_owner_mapping_unresolved": true,
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "sources": [
+    {
+      "boundary": "trade_show",
+      "kind": "trade_show_overall",
+      "path": "ExcelBinOutput/ActivityTradeShowOverAllExcelConfigData.json",
+      "row_count": 1
+    },
+    {
+      "boundary": "trade_show",
+      "kind": "trade_show_bonus",
+      "path": "ExcelBinOutput/ActivityTradeShowBonusExcelConfigData.json",
+      "row_count": 10
+    },
+    {
+      "boundary": "trade_show",
+      "kind": "trade_show_bonus_quest",
+      "path": "ExcelBinOutput/ActivityTradeShowBonusQuestExcelConfigData.json",
+      "row_count": 17
+    },
+    {
+      "boundary": "dreambook",
+      "kind": "dreambook_invest_detail",
+      "path": "ExcelBinOutput/DreamBookInvestDetailExcelConfigData.json",
+      "row_count": 44
+    },
+    {
+      "boundary": "dreambook",
+      "kind": "dreambook_investigation",
+      "path": "ExcelBinOutput/DreamBookInvestigationExcelConfigData.json",
+      "row_count": 11
+    },
+    {
+      "boundary": "dreambook",
+      "kind": "dreambook_photo_avatar",
+      "path": "ExcelBinOutput/DreamBookPhotoAvatarExcelConfigData.json",
+      "row_count": 13
+    },
+    {
+      "boundary": "dreambook",
+      "kind": "dreambook_photo_deduction",
+      "path": "ExcelBinOutput/DreamBookPhotoDeductionExcelConfigData.json",
+      "row_count": 6
+    },
+    {
+      "boundary": "dreambook",
+      "kind": "dreambook_photo_deduction_reminder",
+      "path": "ExcelBinOutput/DreamBookPhotoDeductionReminderExcelConfigData.json",
+      "row_count": 78
+    },
+    {
+      "boundary": "dreambook",
+      "kind": "dreambook_photo_pick",
+      "path": "ExcelBinOutput/DreamBookPhotoPickExcelConfigData.json",
+      "row_count": 3
+    },
+    {
+      "boundary": "dreambook",
+      "kind": "dreambook_photo_pick_reminder",
+      "path": "ExcelBinOutput/DreamBookPhotoPickReminderExcelConfigData.json",
+      "row_count": 39
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_area",
+      "path": "ExcelBinOutput/SnezBookAreaExcelConfigData.json",
+      "row_count": 2
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_offering",
+      "path": "ExcelBinOutput/SnezBookOfferingExcelConfigData.json",
+      "row_count": 5
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_quest_chunk",
+      "path": "ExcelBinOutput/SnezBookQuestChunkExcelConfigData.json",
+      "row_count": 11
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_quest_quote",
+      "path": "ExcelBinOutput/SnezBookQuestQuoteExcelConfigData.json",
+      "row_count": 44
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_grey",
+      "path": "ExcelBinOutput/SnezBookTheGreyExcelConfigData.json",
+      "row_count": 9
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_weather",
+      "path": "ExcelBinOutput/SnezBookWeatherExcelConfigData.json",
+      "row_count": 3
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_character_extra",
+      "path": "ExcelBinOutput/SnezBookCharacterExtraExcelConfigData.json",
+      "row_count": 0
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_offering_gameplay",
+      "path": "ExcelBinOutput/SnezBookOfferingGameplayExcelConfigData.json",
+      "row_count": 15
+    },
+    {
+      "boundary": "snezbook",
+      "kind": "snezbook_overall",
+      "path": "ExcelBinOutput/SnezBookOverallExcelConfigData.json",
+      "row_count": 1
+    },
+    {
+      "boundary": "agent_recon",
+      "kind": "agent_recon_clue",
+      "path": "ExcelBinOutput/AgentReconClueExcelConfigData.json",
+      "row_count": 25
+    },
+    {
+      "boundary": "agent_recon",
+      "kind": "agent_recon_const",
+      "path": "ExcelBinOutput/AgentReconConstExcelConfigData.json",
+      "row_count": 1
+    },
+    {
+      "boundary": "agent_recon",
+      "kind": "agent_recon_level",
+      "path": "ExcelBinOutput/AgentReconLevelExcelConfigData.json",
+      "row_count": 6
+    },
+    {
+      "boundary": "agent_recon",
+      "kind": "agent_recon_suspect",
+      "path": "ExcelBinOutput/AgentReconSuspectExcelConfigData.json",
+      "row_count": 3
+    },
+    {
+      "boundary": "daily_staff",
+      "kind": "daily_staff_comments",
+      "path": "ExcelBinOutput/DailyStaffCommentsExcelConfigData.json",
+      "row_count": 24
+    },
+    {
+      "boundary": "daily_staff",
+      "kind": "daily_staff_introduction",
+      "path": "ExcelBinOutput/DailyStaffIntroductionExcelConfigData.json",
+      "row_count": 6
+    },
+    {
+      "boundary": "daily_staff",
+      "kind": "daily_staff_option",
+      "path": "ExcelBinOutput/DailyStaffOptionExcelConfigData.json",
+      "row_count": 13
+    },
+    {
+      "boundary": "snow_race_story",
+      "kind": "snow_race_story",
+      "path": "ExcelBinOutput/ActivitySnowRaceStoryExcelConfigData.json",
+      "row_count": 5
+    },
+    {
+      "boundary": "animal_view",
+      "kind": "animal_view_overall",
+      "path": "ExcelBinOutput/ActivityAnimalViewOverallDataExcelConfigData.json",
+      "row_count": 1
+    },
+    {
+      "boundary": "animal_view",
+      "kind": "animal_view_level",
+      "path": "ExcelBinOutput/ActivityAnimalViewLevelExcelConfigData.json",
+      "row_count": 6
+    },
+    {
+      "boundary": "animal_view",
+      "kind": "animal_view_target",
+      "path": "ExcelBinOutput/ActivityAnimalViewTargetExcelConfigData.json",
+      "row_count": 18
+    }
+  ]
+}

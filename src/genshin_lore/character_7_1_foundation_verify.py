@@ -136,13 +136,14 @@ def verify(source_root: str | Path, scope_path: str | Path, artifact_path: str |
     from .source_versions import source_pin
     SNAPSHOT = scope["snapshot_id"]
     game_version, COMMIT, TREE = source_pin(SNAPSHOT)
-    profile_field = {"7.1": "NLAPNBMECDF", "7.2": "FBFBNKHLFAO"}[game_version]
+    profile_field = {"7.1": "NLAPNBMECDF", "7.2": "FBFBNKHLFAO", "7.3": "LHMGICJPIBI"}[game_version]
     primary_fields = dict(PRIMARY)
-    if game_version == "7.2":
+    if game_version in ("7.2", "7.3"):
         primary_fields["AvatarRenameExcelConfigData.json"] = "relatedAvatarID"
     category, slot_field, file_field, item_key, variants_field, audio_path, selector, rate = {
         "7.1": ("NLGBEEIGDJP", "BMPENHIILJG", "PFMLOBHKGJO", "OKAHIJCNNFM", "GLDBLKKLJHP", "CFIKOCLOKGH", "CCCECEDMIEI", "EEJEGIEMJBL"),
         "7.2": ("gameTrigger", "gameTriggerArgs", "fileID", "guid", "sourceNames", "sourceFileName", "avatarName", "rate"),
+        "7.3": ("gameTrigger", "gameTriggerArgs", "fileID", "guid", "sourceNames", "sourceFileName", "avatarName", "rate"),
     }[game_version]
     _source_check(source, scope)
     for suffix in ("-wal", "-shm", "-journal"):

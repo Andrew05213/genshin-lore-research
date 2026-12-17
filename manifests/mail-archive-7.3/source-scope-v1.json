@@ -1,0 +1,103 @@
+{
+  "7_0_fallback": false,
+  "contract": "mail-7.3-exact-source-scope-v1",
+  "cross_snapshot_identity_merge": false,
+  "field_continuity": {
+    "limitation": "physical locator alignment is not cross-snapshot logical identity or a title/body role",
+    "logical_identity_created": false,
+    "new_field": "KJECCKPIEGA",
+    "new_source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+    "old_field": "AICANPKILKN",
+    "old_source_commit": "9587d1afbd9ab0419cdd00dc05ecd114b9e3fe99",
+    "physical_rows_compared": 6,
+    "semantic_role_inferred": false,
+    "unique_full_raw_value_correspondence": true
+  },
+  "files": [
+    {
+      "blob": "da3164dc8c332199b79173d023346db5889dd295",
+      "path": "ExcelBinOutput/MailExcelConfigData.json",
+      "sha256": "c7724260c27d0327b010deb2269b79e10dbd7c73192da178135cefb8c485b14d",
+      "size_bytes": 74179
+    },
+    {
+      "blob": "c362f36f53c9646f821a17c7affc91f39cb30fa3",
+      "path": "ExcelBinOutput/BirthdayMailExcelConfigData.json",
+      "sha256": "cf1f4cb2f25f2acaf024e60073781106796d8152679c123d3ed922d78dc57a4b",
+      "size_bytes": 415
+    },
+    {
+      "blob": "0e916c3387b45121120e54debe61cafed4c350ac",
+      "path": "ExcelBinOutput/AlchemySimLetterExcelConfigData.json",
+      "sha256": "f1fa7c13977d477c6920ab948650d24501c12e98d12222f951391d7369196bf5",
+      "size_bytes": 1250
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "primary_sources": [
+    "ExcelBinOutput/MailExcelConfigData.json",
+    "ExcelBinOutput/BirthdayMailExcelConfigData.json",
+    "ExcelBinOutput/AlchemySimLetterExcelConfigData.json"
+  ],
+  "product_accepted": false,
+  "row_denominator": {
+    "alchemy_sim_letter": 6,
+    "birthday_schedule": 3,
+    "mail_template": 345
+  },
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_snapshot": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "status": "source_contract_generated_not_qualified",
+  "text_fields_by_source": {
+    "alchemy_sim_letter": [
+      "contentTextMapHash",
+      "KJECCKPIEGA"
+    ],
+    "mail_template": [
+      "titleTextMapHash",
+      "senderTextMapHash",
+      "contentTextMapHash"
+    ]
+  }
+}

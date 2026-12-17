@@ -6,17 +6,17 @@
 
 源码发行版提供 **完整有界数据构建入口**：35 个独立输入、Schema20 的 33 个 core providers，以及统一 Research 文本、关系和候选索引。原 14 类基础组件入口继续保留，适合小范围验证。
 
-Windows 与 Linux 一键安装器默认构建固定 7.2 来源，使用独立的 `data/AnimeGameData-7.2/` 与 `data/rebuilt-7.2/`；旧来源、输出及既有客户端不自动迁移。同名 MCP 配置冲突仍拒绝覆盖，升级建议解压到新目录。review 修复后已完成原生 Windows 新 35 输入、索引、默认向量及真实 Codex 五工具复验，见 [Windows 7.2 验证范围](docs/reviews/migration-7.2-windows.md)。该记录不代替新安装器的完整冷安装验收。原 [迁移记录](docs/reviews/migration-7.2.md) 保留 Linux 实验和失败，手动命令见 [完整重建指南](docs/guides/building-dataset.md#显式构建-72)。
+Windows 和 Linux 的源码安装器默认选择固定的 **7.3** 快照，使用独立的 `data/AnimeGameData-7.3/` 与 `data/rebuilt-7.3/`。升级时请使用新目录。已有数据库、向量和项目级 MCP 配置不会自动切换，同名冲突会阻止覆盖。手动命令见[完整构建指南](docs/guides/building-dataset.md#显式构建-73)，来源和验证范围见 [7.3 迁移记录](docs/reviews/migration-7.3.md)。
 
 最近的 Linux 同条件验证在两个新目录完成全部 35 输入、统一索引和默认向量的单命令构建。R0 无损元数据归一化与取消必需 VACUUM，使观测构建峰值从 **25.53 降至 16.49 GB**，完整输出从 **19.81 降至 16.49 GB**；本次总耗时 **37:50.51 → 35:38.49（-5.81%）**。全部 R0 字段、3,761,013 条文本的物理坐标/原文及 106,589 个来源窗口的向量数值对照通过。每侧一次，不能保证其他机器相同提速；实测 `--jobs 3`，保守默认为 2。取舍、采样限制与结果见 [构建存储优化](docs/compact-evidence-storage.md)。此前的 [完整冷构建性能](docs/cold-build-throughput.md) 和 [非向量记录](docs/nonvector-build-performance.md) 保留历史执行范围。
 
-Ubuntu 与 Windows CI 均运行无游戏数据测试。原生 Windows 的 7.1 构建见 [既有验证记录](docs/guides/windows.md)，7.2 新完整构建见上述独立复验；没有执行 Windows/Linux 同条件性能 A/B，CI 也不能代替完整来源验证。历史成功、原始失败、[工程质量记录](docs/engineering-quality.md) 和各次实现的执行范围分别保留，入口见 [当前状态](docs/status.md)。
+Ubuntu 与 Windows CI 均运行无游戏数据测试。历史版本分别见 [7.1 验证记录](docs/guides/windows.md)、[7.2 Windows 实测](docs/reviews/migration-7.2-windows.md) 和 [7.2 安装用时](docs/windows-installer-performance.md)。各次实现的执行范围见[当前状态](docs/status.md)。
 
 仓库分发代码、SQL 定义和必要的来源校验清单；**不分发游戏数据库、游戏正文、模型权重或向量索引**。数据由上游源码在构建环境中生成。
 
 ## 快速开始
 
-**Windows 桌面预览版**提供单文件安装向导，可选择独立研究助手、仅接入现有 MCP 客户端或两者同时使用。持有私有下载凭证时，可以分块下载已核验的资料，支持暂停、续传和选装语义检索。也可以连接已有资料、导入个人离线包、从固定来源并行构建，或先安装程序。独立助手可在本地按关键词查原文，启用 AI 时使用 Pi 调用所选模型。源码仓库不附安装包、凭证、下载服务或游戏数据。生成 EXE、验证与卸载见 [Windows 桌面指南](docs/guides/windows-desktop.md)。
+[Windows 7.2 正式版](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.2-v1) 和当前的 **7.3 桌面源码**均提供单文件安装向导，可选择独立研究助手、仅接入现有 MCP 客户端或两者同时使用。持有私有下载凭证时，可以分块下载已核验的资料，支持暂停、续传和选装语义检索。也可以连接已有资料、导入个人离线包、从固定来源并行构建，或先安装程序。独立助手可在本地按关键词查原文，启用 AI 时使用 Pi 调用所选模型。源码仓库不附安装包、凭证、下载服务或游戏数据。生成 EXE、验证与卸载见 [Windows 桌面指南](docs/guides/windows-desktop.md)。
 
 **Linux 完整安装：在仓库根目录运行 `bash setup.sh`。** 自动检查环境、准备依赖和固定来源/模型，调用原完整构建与验证流程，并配置项目级 Codex MCP。apt 环境可安装缺少的系统依赖，其他环境给出明确诊断；详见 [Linux 安装指南](docs/guides/linux.md)。
 

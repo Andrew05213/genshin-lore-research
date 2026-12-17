@@ -255,13 +255,19 @@ def _source_contents(root: Path, roots: Sequence[str], exclude: Path | None = No
 @lru_cache(maxsize=1)
 def _line_layouts():
     from .source_versions import PINS
-    path = Path(__file__).resolve().parents[2] / "recipes/textmap-layout-7.2.json"
-    if not path.exists():
-        return {}
-    plan = json.loads(path.read_bytes())
-    if plan["contract"] != "decimal-key-single-line-v1" or plan["commit"] != PINS["7.2"][0]:
-        raise BatchM3PhysicalError("unexpected TextMap layout contract")
-    return plan["counts_by_sha256"]
+    recipes = Path(__file__).resolve().parents[2] / "recipes"
+    counts = {}
+    for version in ("7.2", "7.3"):
+        path = recipes / f"textmap-layout-{version}.json"
+        if not path.exists():
+            continue
+        plan = json.loads(path.read_bytes())
+        if plan["contract"] != "decimal-key-single-line-v1" or plan["commit"] != PINS[version][0]:
+            raise BatchM3PhysicalError("unexpected TextMap layout contract")
+        for digest, count in plan["counts_by_sha256"].items():
+            if type(count) is not int or count < 1 or counts.setdefault(digest, count) != count:
+                raise BatchM3PhysicalError("inconsistent TextMap layout count")
+    return counts
 
 
 def _line_occurrences(raw, count, file_row):

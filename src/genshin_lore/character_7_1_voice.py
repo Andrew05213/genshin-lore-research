@@ -48,6 +48,7 @@ def decode_fetter_lut(key: str, row: dict, *, source_version="7.1") -> VoiceLutR
     category, slot_field, file_field = {
         "7.1": (LUT_CATEGORY, LUT_SLOT, LUT_ITEM_FILE),
         "7.2": ("gameTrigger", "gameTriggerArgs", "fileID"),
+        "7.3": ("gameTrigger", "gameTriggerArgs", "fileID"),
     }[source_version]
     if type(key) is not str or type(row) is not dict:
         raise ValueError("7.1 Voice LUT object shape")
@@ -65,6 +66,7 @@ def decode_fetter_item(path: str, key: str, row: dict, *, source_version="7.1") 
     category, slot, object_key, variant_field, audio_path, selector, order = {
         "7.1": (ITEM_CATEGORY, ITEM_SLOT, ITEM_OBJECT_KEY, ITEM_VARIANTS, AUDIO_PATH, AUDIO_SELECTOR, AUDIO_ORDER_VALUE),
         "7.2": ("gameTrigger", "gameTriggerArgs", "guid", "sourceNames", "sourceFileName", "avatarName", "rate"),
+        "7.3": ("gameTrigger", "gameTriggerArgs", "guid", "sourceNames", "sourceFileName", "avatarName", "rate"),
     }[source_version]
     if not path.startswith("BinOutput/Voice/Items/") or not path.endswith(".json") or type(key) is not str or type(row) is not dict:
         raise ValueError("7.1 Voice Items source shape")

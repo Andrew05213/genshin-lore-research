@@ -1,0 +1,283 @@
+{
+  "completeness": {
+    "declared_physical_projection_complete": true,
+    "declared_relation_projection_complete": true,
+    "declared_text_projection_complete": true,
+    "full_7_1": false
+  },
+  "contract": "native-book-music-7.3-scope-v1",
+  "dependencies": {},
+  "external_candidates": [],
+  "family": "native_archive",
+  "family_contract_version": "native-archive-evidence-v1",
+  "files": [
+    {
+      "blob": "87185ee134b983baed1994463c12ad95e508b631",
+      "path": "ExcelBinOutput/BookSuitExcelConfigData.json",
+      "sha256": "71e9407093023f1347e665ea2c6eebca07daa1161a5dacafb1986a7dae3ab96c",
+      "size_bytes": 4936
+    },
+    {
+      "blob": "bac25a9566b9394a561ed53aeac617592523442e",
+      "path": "ExcelBinOutput/ActivitySnowRaceThrowBookExcelConfigData.json",
+      "sha256": "fae403b5e5262134950d1bdb1d41e8f8223418e9976539e3abd431e4e910b9f8",
+      "size_bytes": 1996
+    },
+    {
+      "blob": "f54c0538661d4e6ce21fcd4bb53522a10a05c43d",
+      "path": "ExcelBinOutput/MusicGameBookAreaExcelConfigData.json",
+      "sha256": "be91806cd6145cea6788806a17607a293a5d2dc5ea8d95b5e663ec9ce6d0c563",
+      "size_bytes": 467
+    },
+    {
+      "blob": "e67375e7681561f6a23ce9400251bdcc5fa9ddf2",
+      "path": "ExcelBinOutput/MusicGameBookLabelExcelConfigData.json",
+      "sha256": "484ebb0aec29d32a2c1f81a28d7d984b865c7405bfe5889f25c57eb717a65a69",
+      "size_bytes": 1202
+    },
+    {
+      "blob": "251cc7eb5f6e7232eef311c2c2be6d3b01d5627c",
+      "path": "ExcelBinOutput/MusicGameBookLabelNameExcelConfigData.json",
+      "sha256": "bf6890326b64caf86491266559b60927b1ae90f4ce1fc4a9896ecc4c6d627ab0",
+      "size_bytes": 113
+    },
+    {
+      "blob": "1b4529eeed41b59390eb3877389c36cbfeffdbef",
+      "path": "ExcelBinOutput/MusicGameBookTitleExcelConfigData.json",
+      "sha256": "d20c17a3e1f6c9fe4da58f56b716859f4a8dbf6a1d93638d08a4e54d5506d1e1",
+      "size_bytes": 785
+    },
+    {
+      "blob": "0ec02340631afdcc4f62ecbfe6ce51aa99573385",
+      "path": "ExcelBinOutput/MusicGameBookInstrumentTrialExcelConfigData.json",
+      "sha256": "a2c768ffc6bedaca3ad4f18df8502d97111e0296622f694e047461ae7e771d58",
+      "size_bytes": 2845
+    },
+    {
+      "blob": "574f2e0fd71085c4fe21ae45fd70be06f02d0792",
+      "path": "ExcelBinOutput/MusicGameBookModExcelConfigData.json",
+      "sha256": "a871aeffed14e98cf77508a76a2632dd8bb71272dc8267e190c977f1bc322a70",
+      "size_bytes": 1642
+    },
+    {
+      "blob": "1d1f6ec1250a3f1a8e9de32d9040fea02ff3f736",
+      "path": "ExcelBinOutput/MusicGameBookModGroupExcelConfigData.json",
+      "sha256": "af56106381674cc3e4ca317f29af92325ab25c4ed1835e43bb8e813608e7f7a6",
+      "size_bytes": 272
+    },
+    {
+      "blob": "a9f612e8b8533ea8a2f376271ea6c4bd23218efb",
+      "path": "ExcelBinOutput/MusicGameBookRecommendTagExcelConfigData.json",
+      "sha256": "2d5e1c01c8d001b4a7a0a3469c18dd4d8292ca3a2d29d80bd2389abe3213e019",
+      "size_bytes": 352
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {},
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "reuse_targets": [],
+  "selection_manifest": "manifests/native-archive-7.3/book-music-selection-v1.json",
+  "selection_sha256": "2c8f4637dba3aea9efd0d488d2248f2bddbef542a1032f8c7b6e7e42a62de14b",
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "sources": [
+    {
+      "boundary": "book_catalog",
+      "kind": "book_suit",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/BookSuitExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "suitNameTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "activity_book_archive",
+      "kind": "snow_race_throw_book",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/ActivitySnowRaceThrowBookExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "music_game_catalog",
+      "kind": "music_game_book_area",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/MusicGameBookAreaExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "areaNameTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "music_game_catalog",
+      "kind": "music_game_book_label",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/MusicGameBookLabelExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "music_game_catalog",
+      "kind": "music_game_book_label_name",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/MusicGameBookLabelNameExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "music_game_catalog",
+      "kind": "music_game_book_title",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/MusicGameBookTitleExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "titleTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "music_game_catalog",
+      "kind": "music_game_book_instrument_trial",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/MusicGameBookInstrumentTrialExcelConfigData.json",
+      "relations": [
+        {
+          "candidate_namespace": "accepted_native_message_push_tips_physical_rows",
+          "field": "pushTipsId",
+          "relation_kind": "source_authored_push_tips_reference"
+        }
+      ],
+      "text_owners": [
+        {
+          "field": "descriptionTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "music_game_catalog",
+      "kind": "music_game_book_mod",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/MusicGameBookModExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "music_game_catalog",
+      "kind": "music_game_book_mod_group",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/MusicGameBookModGroupExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "resolved"
+        },
+        {
+          "field": "descTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    },
+    {
+      "boundary": "music_game_catalog",
+      "kind": "music_game_book_recommend_tag",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/MusicGameBookRecommendTagExcelConfigData.json",
+      "text_owners": [
+        {
+          "field": "nameTextMapHash",
+          "owner_role_status": "resolved"
+        }
+      ]
+    }
+  ],
+  "textmaps": {
+    "CHS": {
+      "main": "TextMap/TextMapCHS.json",
+      "medium": "TextMap/TextMap_MediumCHS.json"
+    },
+    "EN": {
+      "main": "TextMap/TextMapEN.json",
+      "medium": "TextMap/TextMap_MediumEN.json"
+    },
+    "JP": {
+      "main": "TextMap/TextMapJP.json",
+      "medium": "TextMap/TextMap_MediumJP.json"
+    }
+  }
+}

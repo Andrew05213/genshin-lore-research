@@ -153,7 +153,7 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
     CONTRACT = f"quest-talk-{game_version}-standalone-physical-v1"
     SIGNATURE_MANIFEST = ROOT / f"manifests/quest-talk-{game_version}/root-signature-digests.json"
     blobs, quest_paths, talk_paths = _preflight(root, scope)
-    if (len(quest_paths),len(talk_paths)) != {"7.1":(4808,59853),"7.2":(4543,57643)}[game_version]:
+    if (len(quest_paths),len(talk_paths)) != {"7.1":(4808,59853),"7.2":(4543,57643),"7.3":(4572,58188)}[game_version]:
         raise ValueError("unapproved 7.1 physical denominator")
     blobs.update(_tree_blobs(root, "TextMap", COMMIT))
     blobs.update(_tree_blobs(root, MAIN_QUEST, COMMIT))

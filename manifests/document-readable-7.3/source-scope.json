@@ -1,0 +1,102 @@
+{
+  "contract": "document-readable-7.3-source-scope-v1",
+  "document_primary_rows": 1913,
+  "document_source_row_counts": {
+    "ExcelBinOutput/DocumentExcelConfigData.json": 1913,
+    "ExcelBinOutput/DocumentLocalizationFormatExcelConfigData.json": 65,
+    "ExcelBinOutput/DynamicBookDetailsExcelConfigData.json": 15,
+    "ExcelBinOutput/DynamicBookExcelConfigData.json": 2,
+    "ExcelBinOutput/LocalizationExcelConfigData.json": 2339
+  },
+  "document_sources": [
+    {
+      "blob": "a572f2db14256d0b16df6248dce4ee9024cae532",
+      "path": "ExcelBinOutput/DocumentExcelConfigData.json",
+      "sha256": "e17fa09e5040450533ad79d134ca5055c7c95d7be16ef68bb16adc94a4b9d4aa",
+      "size_bytes": 378102
+    },
+    {
+      "blob": "33f80548ec4b5c56002fb4ba13c8a135e309a0b5",
+      "path": "ExcelBinOutput/DocumentLocalizationFormatExcelConfigData.json",
+      "sha256": "2f227b6988dc6c2c60a4efdd89f97913baaaeeabca9f1e6bc6aec3b01aadf285",
+      "size_bytes": 2376
+    },
+    {
+      "blob": "a5e0152946ad87d4bfc3539e8dcc76c246056607",
+      "path": "ExcelBinOutput/DynamicBookDetailsExcelConfigData.json",
+      "sha256": "4d6f981fe29bd10fef202146cf5519bbf4eb3ded932cd655a60efabf050f849b",
+      "size_bytes": 1913
+    },
+    {
+      "blob": "c1795f34bbc4ba395272ca90688eee104f4938b1",
+      "path": "ExcelBinOutput/DynamicBookExcelConfigData.json",
+      "sha256": "20bfcb28ba481f284ab098d2af1dbd816101276feebbc8e3aeeb3fcaa814ea73",
+      "size_bytes": 243
+    },
+    {
+      "blob": "d13abf52ad4593308306a4996582d48054f455ff",
+      "path": "ExcelBinOutput/LocalizationExcelConfigData.json",
+      "sha256": "86c33dadd52fd63d7dc86f38fe637887c1e69c44e77e052d9cec2c7d49628b07",
+      "size_bytes": 2052951
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "locator_fields": [
+    "GALHMLJLDIN",
+    "PHOLGGFMEGI",
+    "enPath",
+    "jpPath"
+  ],
+  "opaque_document_array_policy": "BFJIJPBGAHO and questIDList are physical Localization candidates only; exported Readable paths may be delivered as candidates, never confirmed title/file ownership",
+  "product_accepted": false,
+  "r0_dependency": {
+    "ingest_run_id": null,
+    "sha256": null,
+    "size_bytes": null,
+    "status": "unbound_until_fresh_r0_qualification"
+  },
+  "readable": {
+    "file_count": 29505,
+    "path_blob_set_sha256": "44bb6613bc98252f31cb7ed4651720997f0608278c57a143c04f8a76bf84ff9f"
+  },
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "status": "source_contract_generated_not_qualified",
+  "support_role": "DocumentLocalizationFormat/DynamicBookDetails/DynamicBook sealed source inventory; current Document projection consumes no fields from them"
+}

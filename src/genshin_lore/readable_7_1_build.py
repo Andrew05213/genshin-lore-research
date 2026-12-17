@@ -76,6 +76,16 @@ def immutable_triggers(db):
         db.execute(f"CREATE TRIGGER {table}_no_replace BEFORE INSERT ON {table} WHEN EXISTS(SELECT 1 FROM {table} WHERE id=NEW.id) BEGIN SELECT RAISE(ABORT,'immutable evidence collision'); END")
 
 
+def localization_paths(rows, version):
+    id_field = {"7.1": "id", "7.2": "id", "7.3": "LAJGDDBHHPP"}[version]
+    for ordinal, row in enumerate(rows):
+        if not isinstance(row, dict) or type(row.get(id_field)) is not int:
+            raise ValueError(f"{version} Localization root shape at /{ordinal}/{id_field}")
+        for key, value in row.items():
+            if isinstance(value, str) and value.startswith("ART/UI/Readable/"):
+                yield ordinal, key, value
+
+
 def build(source_root, scope_path, output, r0_artifact, document_artifact, document_report):
     started = time.monotonic()
     root, scope_path, output = Path(source_root).resolve(), Path(scope_path).resolve(), Path(output).resolve()
@@ -102,7 +112,7 @@ def build(source_root, scope_path, output, r0_artifact, document_artifact, docum
         raise ValueError("7.1 R0 dependency seal")
     if document_report["artifact"] != {"size_bytes": document_artifact.stat().st_size, "sha256": file_sha(document_artifact)}:
         raise ValueError("7.1 Document dependency seal")
-    document_contract = 'document-7.2-evidence-v2' if version == '7.2' else 'document-7.1-evidence-v1'
+    document_contract = f'document-{version}-evidence-v2' if version in ('7.2', '7.3') else 'document-7.1-evidence-v1'
     if document_report["snapshot_id"] != SNAPSHOT or document_report["contract"] != document_contract:
         raise ValueError("7.1 Document dependency snapshot")
     r0 = sqlite3.connect(r0_artifact.absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
@@ -176,16 +186,11 @@ def build(source_root, scope_path, output, r0_artifact, document_artifact, docum
                 ))
                 candidates += 1
 
-        for ordinal, row in enumerate(localization):
-            if not isinstance(row, dict) or type(row.get("id")) is not int:
-                raise ValueError("7.1 Localization root shape")
-            for key, value in row.items():
-                if not isinstance(value, str) or not value.startswith("ART/UI/Readable/"):
-                    continue
-                target = "Readable/" + value[len("ART/UI/Readable/"):] + ".txt"
-                add_relation("source_localization", None, None, None, f"localization:{ordinal}",
-                             "ExcelBinOutput/LocalizationExcelConfigData.json", f"/{ordinal}/{key}",
-                             "localization_readable_path", value, f"all pinned {version} Readable paths; exact exported path + .txt", target)
+        for ordinal, key, value in localization_paths(localization, version):
+            target = "Readable/" + value[len("ART/UI/Readable/"):] + ".txt"
+            add_relation("source_localization", None, None, None, f"localization:{ordinal}",
+                         "ExcelBinOutput/LocalizationExcelConfigData.json", f"/{ordinal}/{key}",
+                         "localization_readable_path", value, f"all pinned {version} Readable paths; exact exported path + .txt", target)
         document = sqlite3.connect(document_artifact.absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
         document.row_factory = sqlite3.Row
         release = json.loads(document.execute("SELECT manifest_json FROM document_release WHERE id=1").fetchone()[0])

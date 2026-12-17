@@ -128,7 +128,7 @@ def verify(root: Path, scope_path: Path, artifact: Path, *, metadata_root=None):
         raise ValueError('Native26 SQLite sidecar')
     event = json.loads(event_manifest.read_text())
     talk = json.loads(talk_manifest.read_text())
-    if scope['snapshot_id'].split(':')[1]=='7.2' and (event.get('source_snapshot')!=scope['snapshot_id'] or talk.get('source_snapshot')!=scope['snapshot_id']):
+    if scope['snapshot_id'].split(':')[1]!='7.1' and (event.get('source_snapshot')!=scope['snapshot_id'] or talk.get('source_snapshot')!=scope['snapshot_id']):
         raise ValueError('Native26 oracle cross-snapshot dependency')
     event_path = Path(event['artifact']['path_machine_local'])
     talk_path = Path(talk['local_artifact_path'])

@@ -20,6 +20,8 @@ def document_row(row: dict, ordinal: int, *, source_version="7.1") -> dict:
     fields = ("questIDList", "contentLocalizedId", "questContentLocalizedId")
     if source_version == "7.2":
         fields += ("PLOJOMIPJGH",)
+    elif source_version == "7.3":
+        fields += ("BFJIJPBGAHO",)
     for field in fields:
         if field in row and (not isinstance(row[field], list) or any(type(value) is not int for value in row[field])):
             raise ValueError(f"7.1 Document {field} physical locator shape")
@@ -28,9 +30,10 @@ def document_row(row: dict, ordinal: int, *, source_version="7.1") -> dict:
 
 
 def localization_readable_locators(row: dict, ordinal: int, *, source_version="7.1") -> list[dict]:
-    chs_fields = {"7.1": CHS_READABLE_FIELDS, "7.2": ("BFDDHOKGBOH", "OKIHBKFCDND")}[source_version]
+    chs_fields = {"7.1": CHS_READABLE_FIELDS, "7.2": ("BFDDHOKGBOH", "OKIHBKFCDND"), "7.3": ("GALHMLJLDIN", "PHOLGGFMEGI")}[source_version]
+    id_field = "LAJGDDBHHPP" if source_version == "7.3" else "id"
     fields = tuple((field, "CHS") for field in chs_fields) + (("enPath", "EN"), ("jpPath", "JP"))
-    if not isinstance(row, dict) or type(row.get("id")) is not int:
+    if not isinstance(row, dict) or type(row.get(id_field)) is not int:
         raise ValueError("7.1 Localization row id shape")
     if any(field not in row for field in chs_fields):
         raise ValueError("7.1 CHS authored locator field missing")
@@ -48,7 +51,7 @@ def localization_readable_locators(row: dict, ordinal: int, *, source_version="7
         )
         result.append({
             "pointer": f"/{ordinal}/{field}",
-            "native_id": row["id"],
+            "native_id": row[id_field],
             "field": field,
             "locale": locale,
             "raw_locator": value,

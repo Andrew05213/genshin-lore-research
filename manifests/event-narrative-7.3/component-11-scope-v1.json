@@ -1,0 +1,246 @@
+{
+  "contract": "event-successor-7.3-versioned-scope-v1",
+  "family_contract_version": "event-narrative-evidence-v2",
+  "field_continuity": {
+    "CICBGGGLNOL": {
+      "aligned_rows": 5,
+      "counterexamples": 0,
+      "exact_value_matches": 5,
+      "new_field": "KABFIFKOHEM",
+      "new_nonnull": 5,
+      "old_nonnull": 5,
+      "owner_role_status": "mapping_unresolved",
+      "proof_level": "unique full-ID-aligned raw locator vector; no semantic role upgrade"
+    },
+    "HKLJPFMMDFI": {
+      "aligned_rows": 5,
+      "counterexamples": 0,
+      "exact_value_matches": 5,
+      "new_field": "OEGHANGKAPP",
+      "new_nonnull": 5,
+      "old_nonnull": 5,
+      "owner_role_status": "mapping_unresolved",
+      "proof_level": "unique full-ID-aligned raw locator vector; no semantic role upgrade"
+    },
+    "LJLBOBMAPAP": {
+      "aligned_rows": 5,
+      "counterexamples": 0,
+      "exact_value_matches": 5,
+      "new_field": "GKHNDBCCBBF",
+      "new_nonnull": 5,
+      "old_nonnull": 5,
+      "owner_role_status": "mapping_unresolved",
+      "proof_level": "unique full-ID-aligned raw locator vector; no semantic role upgrade"
+    },
+    "MJGADPEEAHD": {
+      "aligned_rows": 5,
+      "counterexamples": 0,
+      "exact_value_matches": 5,
+      "new_field": "IFPJLOOFNHL",
+      "new_nonnull": 5,
+      "old_nonnull": 5,
+      "owner_role_status": "mapping_unresolved",
+      "proof_level": "unique full-ID-aligned raw locator vector; no semantic role upgrade"
+    },
+    "MKBJGPAODOF": {
+      "aligned_rows": 5,
+      "counterexamples": 0,
+      "exact_value_matches": 5,
+      "new_field": "BEPAPGAODEK",
+      "new_nonnull": 5,
+      "old_nonnull": 5,
+      "owner_role_status": "mapping_unresolved",
+      "proof_level": "unique full-ID-aligned raw locator vector; no semantic role upgrade"
+    },
+    "PKOFIHAFEBH": {
+      "aligned_rows": 5,
+      "counterexamples": 0,
+      "exact_value_matches": 5,
+      "new_field": "GHGFONEFDII",
+      "new_nonnull": 5,
+      "old_nonnull": 5,
+      "owner_role_status": "mapping_unresolved",
+      "proof_level": "unique full-ID-aligned raw locator vector; no semantic role upgrade"
+    }
+  },
+  "field_continuity_semantics": "raw TextMap locator ownership only; six unresolved roles remain unresolved",
+  "files": [
+    {
+      "blob": "f124f5be69f5e3a0b1187e6bee831b0b6fded790",
+      "path": "ExcelBinOutput/ActivityADShootingExcelConfigData.json",
+      "sha256": "3e52dc2348038e3514e9af064afc3d054ed70c7ad882a0d9eb8f67a96514ffe3",
+      "size_bytes": 266
+    },
+    {
+      "blob": "501c5813ec6d100ec268e212978578642d4e1316",
+      "path": "ExcelBinOutput/ActivityADShootingFrameExcelConfigData.json",
+      "sha256": "788750ec435d2b021b7e95b09941102f507078a02fb7b7f0bd3e201df37cc0d0",
+      "size_bytes": 9714
+    },
+    {
+      "blob": "da88e5bf1f98f774e048e17d5237f7a141bd5c26",
+      "path": "ExcelBinOutput/ActivityADShootingLevelExcelConfigData.json",
+      "sha256": "740c4c358b91055025c97635f3b395d157209a45c9743704c40fc5f815cc4526",
+      "size_bytes": 4271
+    },
+    {
+      "blob": "80a1e9b1c8155e21da6374a750b1822454ceb880",
+      "path": "ExcelBinOutput/ActivityADShootingSlotExcelConfigData.json",
+      "sha256": "e4d9164c06c11484a080f9a38b52171f75c916e794758b92a27ffabfd56254ee",
+      "size_bytes": 9503
+    },
+    {
+      "blob": "b74d0ea172e21ce21d07542cf7e3d8e40b75105a",
+      "path": "ExcelBinOutput/ActivityTanukiTravelDataExcelConfigData.json",
+      "sha256": "720bd76a69da58a2f0554ef548c562e1f8b55c37db4ae08a690d457ebe227758",
+      "size_bytes": 367
+    },
+    {
+      "blob": "84c37197c48359536beea096a90fdf69721d6129",
+      "path": "ExcelBinOutput/ActivityTanukiTravelRouteDataExcelConfigData.json",
+      "sha256": "ed04ddfae93fc4b46cab46b8d554f87f6014081e73a02a694c13aaec317bc1b8",
+      "size_bytes": 2324
+    },
+    {
+      "blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "path": "TextMap/TextMapCHS.json",
+      "sha256": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668",
+      "size_bytes": 52660111
+    },
+    {
+      "blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "path": "TextMap/TextMapEN.json",
+      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
+      "size_bytes": 58875976
+    },
+    {
+      "blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
+      "path": "TextMap/TextMapJP.json",
+      "sha256": "c07f92c475fe5a02814768f922b24ef35d55ecd67b70162225aa46b0565e1ad4",
+      "size_bytes": 67107307
+    },
+    {
+      "blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "path": "TextMap/TextMap_MediumCHS.json",
+      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "size_bytes": 19405201
+    },
+    {
+      "blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "path": "TextMap/TextMap_MediumEN.json",
+      "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510",
+      "size_bytes": 21360863
+    },
+    {
+      "blob": "a6fc1bea6309d11bbb745e99ca6a14aa6cab5ce9",
+      "path": "TextMap/TextMap_MediumJP.json",
+      "sha256": "97f45e5c343da611fd80dd8593266bef99cdf9d8a5cc35a0df23d8b86176d3ca",
+      "size_bytes": 23815253
+    }
+  ],
+  "historical_scope": "manifests/event-narrative/successor-scope.json",
+  "historical_scope_sha256": "02966294a6ef982ce49e6d76b5d10bb504be8e88f536204811000c50515f686d",
+  "languages": [
+    "CHS",
+    "EN",
+    "JP"
+  ],
+  "physical_rows": 132,
+  "preparation": {
+    "previous_snapshot": "anime-game-data:7.2:d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
+    "raw_field_correspondences": {
+      "BAAPPLPMHJA": "IFPJLOOFNHL",
+      "BDPLCNLBABO": "GHGFONEFDII",
+      "DJPENOIODAP": "OEGHANGKAPP",
+      "HDHMAOLJCBJ": "KABFIFKOHEM",
+      "IGHKGLLPJDH": "GKHNDBCCBBF",
+      "PBCJHLAMHKF": "BEPAPGAODEK"
+    },
+    "semantic_roles_inferred": false,
+    "status": "source_contract_generated_not_qualified"
+  },
+  "product_accepted": false,
+  "row_denominator": {
+    "ad_shooting_frame": 59,
+    "ad_shooting_level": 5,
+    "ad_shooting_root": 1,
+    "ad_shooting_slot": 59,
+    "tanuki_travel_root": 1,
+    "tanuki_travel_route": 7
+  },
+  "selection_rule": "same six source arrays as historical component-11; all 7.1 rows in each array",
+  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "sources": [
+    {
+      "boundary": "complete two-table Tanuki Travel archive",
+      "kind": "tanuki_travel_root",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/ActivityTanukiTravelDataExcelConfigData.json",
+      "text_fields": []
+    },
+    {
+      "boundary": "complete two-table Tanuki Travel archive",
+      "kind": "tanuki_travel_route",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/ActivityTanukiTravelRouteDataExcelConfigData.json",
+      "text_fields": [
+        "titleTextMapHash",
+        "descTextMapHash",
+        "regionTextMapHash",
+        "reviewTextMapHash"
+      ]
+    },
+    {
+      "boundary": "complete four-table AD Shooting archive",
+      "kind": "ad_shooting_root",
+      "native_id_field": "id",
+      "path": "ExcelBinOutput/ActivityADShootingExcelConfigData.json",
+      "text_fields": []
+    },
+    {
+      "boundary": "complete four-table AD Shooting archive",
+      "kind": "ad_shooting_level",
+      "native_id_field": "levelId",
+      "owner_roles": {
+        "BEPAPGAODEK": "mapping_unresolved",
+        "GHGFONEFDII": "mapping_unresolved",
+        "GKHNDBCCBBF": "mapping_unresolved",
+        "IFPJLOOFNHL": "mapping_unresolved",
+        "KABFIFKOHEM": "mapping_unresolved",
+        "OEGHANGKAPP": "mapping_unresolved"
+      },
+      "path": "ExcelBinOutput/ActivityADShootingLevelExcelConfigData.json",
+      "text_fields": [
+        "nameTextMapHash",
+        "descTextMapHash",
+        "KABFIFKOHEM",
+        "OEGHANGKAPP",
+        "GKHNDBCCBBF",
+        "IFPJLOOFNHL",
+        "BEPAPGAODEK",
+        "GHGFONEFDII"
+      ]
+    },
+    {
+      "boundary": "complete four-table AD Shooting archive",
+      "kind": "ad_shooting_slot",
+      "native_id_field": "slotId",
+      "path": "ExcelBinOutput/ActivityADShootingSlotExcelConfigData.json",
+      "text_fields": [
+        "nameTextMapHash",
+        "descTextMapHash"
+      ]
+    },
+    {
+      "boundary": "complete four-table AD Shooting archive",
+      "kind": "ad_shooting_frame",
+      "native_id_field": null,
+      "path": "ExcelBinOutput/ActivityADShootingFrameExcelConfigData.json",
+      "text_fields": [
+        "descTextMapHash"
+      ]
+    }
+  ]
+}

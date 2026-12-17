@@ -22,7 +22,7 @@ def test_release_layout_has_only_file_digests_and_counts():
     from desktop.packaging.build_windows import check_layout
 
     commit = setup.existing_setup.SOURCE
-    raw = (setup.ROOT / "recipes/textmap-layout-7.2.json").read_bytes()
+    raw = (setup.ROOT / "recipes/textmap-layout-7.3.json").read_bytes()
     check_layout(raw, commit)
     plan = json.loads(raw)
 
@@ -142,7 +142,7 @@ def test_failed_second_write_restores_first(tmp_path):
 
 def test_build_selection_reuses_pins_and_only_downloads_model_when_selected(tmp_path):
     data = tmp_path / "data"
-    config = data / "rebuilt-7.2/runtime-config.json"
+    config = data / "rebuilt-7.3/runtime-config.json"
     with (
         mock.patch.object(setup.shutil, "which", return_value="git"),
         mock.patch.object(setup.existing_setup, "headroom", return_value=40_000_000_000),
@@ -182,7 +182,7 @@ def test_tuning_uses_available_memory_and_keeps_small_machines_serial():
 def test_parallel_inputs_join_before_build_and_verify_once_at_configure(tmp_path):
     barrier = threading.Barrier(3, timeout=5)
     data = tmp_path / "data"
-    config = data / "rebuilt-7.2/runtime-config.json"
+    config = data / "rebuilt-7.3/runtime-config.json"
     calls = []
 
     def checkout(path, *args, **kwargs):
@@ -196,7 +196,7 @@ def test_parallel_inputs_join_before_build_and_verify_once_at_configure(tmp_path
             command[-1].mkdir()
             calls.append("model")
         else:
-            assert sorted(calls) == ["AnimeGameData-7.2", "AnimeGameData-history", "model"]
+            assert sorted(calls) == ["AnimeGameData-7.3", "AnimeGameData-history", "model"]
             assert command[command.index("--jobs") + 1] == "6"
             assert command[command.index("--embedding-threads") + 1] == "8"
             calls.append("build")
@@ -248,7 +248,7 @@ def test_interrupted_transfer_preserves_diagnostics_and_allows_retry(tmp_path):
 
 def test_no_transfer_without_space_and_no_build_after_failed_input(tmp_path):
     data = tmp_path / "data"
-    config = data / "rebuilt-7.2/runtime-config.json"
+    config = data / "rebuilt-7.3/runtime-config.json"
     with (
         mock.patch.object(setup.shutil, "which", return_value="git"),
         mock.patch.object(setup.existing_setup, "headroom", return_value=22_000_000_000) as headroom,
@@ -303,7 +303,7 @@ def test_paths_and_clients_are_validated(tmp_path):
 
 def test_missing_git_and_wrong_generated_path_do_not_fetch(tmp_path):
     data = tmp_path / "data"
-    config = data / "rebuilt-7.2/runtime-config.json"
+    config = data / "rebuilt-7.3/runtime-config.json"
     with (
         mock.patch.object(setup.shutil, "which", return_value=None),
         mock.patch.object(setup.existing_setup, "checkout") as checkout,

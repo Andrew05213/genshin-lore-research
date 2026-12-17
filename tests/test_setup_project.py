@@ -122,13 +122,13 @@ def test_finish_preserves_full_build_and_checks_before_config(monkeypatch, tmp_p
     setup.finish(tmp_path, Path('python.exe'), 1)
     commands = [args for kind, args in events if kind == 'run']
     build = next(args for args in commands if args[1].endswith('build.py'))
-    assert build[build.index('--source-version') + 1] == '7.2'
-    assert build[build.index('--source') + 1] == str(tmp_path / 'data' / 'AnimeGameData-7.2')
-    output = tmp_path / 'data' / 'rebuilt-7.2'
+    assert build[build.index('--source-version') + 1] == '7.3'
+    assert build[build.index('--source') + 1] == str(tmp_path / 'data' / 'AnimeGameData-7.3')
+    output = tmp_path / 'data' / 'rebuilt-7.3'
     assert build[build.index('--output-root') + 1] == str(output)
-    assert events[0] == ('source', (tmp_path / 'data' / 'AnimeGameData-7.2',
-        'd54f6f0d423ded9d055bb740a3e5f3aa8f2667f1',
-        '5b334e711319726c504da95dbfe6ebb26baaa7d3'))
+    assert events[0] == ('source', (tmp_path / 'data' / 'AnimeGameData-7.3',
+        '663f2f3ea151be236d223b7fc3860df101edfac4',
+        'd1878ccdd3c4d233ba80303be258e77050cf0f79'))
     assert build[build.index('--stage') + 1] == 'all'
     assert build[build.index('--jobs') + 1] == '1'
     assert '--model-cache' in build
@@ -142,15 +142,16 @@ def test_finish_preserves_full_build_and_checks_before_config(monkeypatch, tmp_p
     assert all(str(output / 'runtime-config.json') in args for args in commands[-2:])
 
 
-def test_installer_source_pin_matches_registered_72_contract():
+def test_installer_source_pin_matches_registered_73_contract():
     from genshin_lore.source_versions import PINS
-    assert setup.SOURCE_VERSION == '7.2'
-    assert (setup.SOURCE, setup.TREE) == PINS['7.2']
+    assert setup.SOURCE_VERSION == '7.3'
+    assert (setup.SOURCE, setup.TREE) == PINS['7.3']
 
 
-def test_72_finish_leaves_old_installation_bytes_untouched(monkeypatch, tmp_path):
+def test_73_finish_leaves_old_installation_bytes_untouched(monkeypatch, tmp_path):
     old_files = ['data/AnimeGameData/old-source.json', 'data/rebuilt/verified.json',
-                 'data/rebuilt/runtime-config.json']
+                 'data/rebuilt/runtime-config.json', 'data/AnimeGameData-7.2/old-source.json',
+                 'data/rebuilt-7.2/verified.json', 'data/rebuilt-7.2/runtime-config.json']
     original = b'private synthetic old installation\r\n'
     for name in old_files:
         path = tmp_path / name
@@ -158,7 +159,7 @@ def test_72_finish_leaves_old_installation_bytes_untouched(monkeypatch, tmp_path
         path.write_bytes(original)
     monkeypatch.setattr(setup, 'headroom', lambda _: setup.PEAK)
     def checkout(path, *args):
-        assert path not in (tmp_path / 'data/AnimeGameData', tmp_path / 'data/rebuilt')
+        assert path not in {(tmp_path / name).parent for name in old_files}
     monkeypatch.setattr(setup, 'checkout', checkout)
     monkeypatch.setattr(setup, 'run', lambda args: None)
     # An existing 7.1 MCP binding is preserved instead of silently switched.
@@ -173,8 +174,8 @@ def test_72_finish_leaves_old_installation_bytes_untouched(monkeypatch, tmp_path
 
 
 @pytest.mark.parametrize('invalid', ['commit', 'tree', 'dirty'])
-def test_72_source_rejection_stops_before_model_build_and_config(monkeypatch, tmp_path, invalid):
-    source = tmp_path / 'data/AnimeGameData-7.2'
+def test_73_source_rejection_stops_before_model_build_and_config(monkeypatch, tmp_path, invalid):
+    source = tmp_path / 'data/AnimeGameData-7.3'
     source.mkdir(parents=True)
     monkeypatch.setattr(setup, 'headroom', lambda _: setup.PEAK)
     def run(args, *, capture=False):
@@ -192,7 +193,7 @@ def test_72_source_rejection_stops_before_model_build_and_config(monkeypatch, tm
     monkeypatch.setattr(setup, 'configure_codex', lambda *args: pytest.fail('registered rejected source'))
     with pytest.raises(ValueError, match='Pinned source differs|Dirty source|Source tree differs'):
         setup.finish(tmp_path, Path('python.exe'), 1)
-    assert not (tmp_path / 'data/rebuilt-7.2').exists()
+    assert not (tmp_path / 'data/rebuilt-7.3').exists()
 
 
 @pytest.mark.parametrize('failed_script', ['fetch_semantic_model.py', 'build.py', 'serve_dialogue.py', 'check_dialogue.py'])
@@ -236,6 +237,8 @@ def test_checkout_sets_raw_line_endings_before_fetch(monkeypatch, tmp_path):
     fetch = next(i for i, args in enumerate(calls) if 'fetch' in args)
     assert config < fetch
     assert calls[config][-2:] == ['core.autocrlf', 'false']
+    if sys.platform == 'win32':
+        assert ['git', '-C', path, 'config', 'core.fscache', 'false'] in calls[:fetch]
 
 
 def test_failed_command_is_not_ignored():

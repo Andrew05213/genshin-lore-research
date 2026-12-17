@@ -56,7 +56,7 @@ def _accepted(scope, metadata_root=None):
     event_manifest, talk_manifest = dependency_manifests(metadata_root,scope['snapshot_id'].split(':')[1])
     event = json.loads(event_manifest.read_text())
     talk = json.loads(talk_manifest.read_text())
-    if scope['snapshot_id'].split(':')[1]=='7.2' and (event.get('source_snapshot')!=scope['snapshot_id'] or talk.get('source_snapshot')!=scope['snapshot_id']):
+    if scope['snapshot_id'].split(':')[1]!='7.1' and (event.get('source_snapshot')!=scope['snapshot_id'] or talk.get('source_snapshot')!=scope['snapshot_id']):
         raise ValueError('Native26 cross-snapshot dependency')
     talk_artifact = Path(talk['local_artifact_path'])
     event_path = Path(event['artifact']['path_machine_local'])

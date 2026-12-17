@@ -37,7 +37,7 @@ def _dependencies(metadata_root=None, source_version="7.1"):
     event, derived, npc, talk = [json.loads(path.read_text()) for path in dependency_manifests(metadata_root,source_version)]
     quest = derived['components']['quest_narrative_archive'] if 'components' in derived else derived['quest_narrative_archive']
     n = npc['families']['npc']
-    if source_version == '7.2':
+    if source_version != '7.1':
         from .source_versions import PINS
         snapshot = f'anime-game-data:{source_version}:{PINS[source_version][0]}'
         if any(value != snapshot for value in (event.get('source_snapshot'), quest.get('source_snapshot'), n['release'].get('snapshot'), talk.get('source_snapshot'))):
@@ -123,8 +123,13 @@ def projection(root: Path, scope_path: Path, *, metadata_root=None):
     if binding['snapshot'] != scope['snapshot_id']:
         raise ValueError('Native21 Snez snapshot')
     snez = {item['pointer']: item for item in binding['occurrences']}
-    if len(snez) != (9 if scope['snapshot_id'].split(':')[1]=='7.1' else 14):
+    version = scope['snapshot_id'].split(':')[1]
+    required = {'7.1': 9, '7.2': 14, '7.3': 15}[version]
+    if len(snez) != required or len(binding['occurrences']) != required:
         raise ValueError('Native21 Snez denominator')
+    if version == '7.3' and (binding['target_contract'] != event['release']['contract']
+                             or binding['source_scope_sha256'] != event['release']['scope_sha256']):
+        raise ValueError('Native21 Snez Event13 contract mismatch')
     implementation = {path.relative_to(REPO).as_posix(): sha(path) for path in
                       (Path(__file__), SCHEMA)}
     implementation.update({original.relative_to(REPO).as_posix(): sha(actual)
@@ -228,7 +233,8 @@ def projection(root: Path, scope_path: Path, *, metadata_root=None):
         'parser_build_id': parser, 'ingest_run_id': run, 'scope_sha256': sha(scope_path),
         'implementation': implementation, 'counts': {table: len(expected[table]) for table in TABLES},
         'text_states': dict(sorted(states.items())), 'relation_states': dict(sorted(relation_states.items())),
-        'snez_exact_reuse_count': len(snez), 'semantic_owner_mapping_unresolved_fields': 9,
+        'snez_exact_reuse_count': len(snez),
+        'semantic_owner_mapping_unresolved_fields': scope['semantic_owner_mapping_unresolved_fields'],
         'historical_exact_replacement': False, 'product_accepted': False,
     }
     return scope, expected, release

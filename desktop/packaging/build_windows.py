@@ -101,7 +101,7 @@ def payload_files():
     sys.path.insert(0, str(ROOT))
     from scripts import setup_project
 
-    plan = BUILD / "history-7.2.json"
+    plan = BUILD / Path(setup_project.HISTORY_PLAN).name
     plan.write_text(json.dumps(setup_project.history_plan(ROOT), sort_keys=True, indent=2) + "\n",
                     encoding="ascii")
     yield plan, setup_project.HISTORY_PLAN
@@ -130,10 +130,12 @@ def payload_files():
     )
     tracked = paths.decode("utf-8").split("\0")
     # A layout recipe contains only pinned whole-file digests and counts.
-    layout = "recipes/textmap-layout-7.2.json"
-    check_layout((ROOT / layout).read_bytes(), setup_project.SOURCE)
-    if layout not in tracked:
-        yield ROOT / layout, layout
+    from scripts.maintenance.textmap_layout import PINS, ROW_COUNTS
+    for version in ROW_COUNTS:
+        layout = f"recipes/textmap-layout-{version}.json"
+        check_layout((ROOT / layout).read_bytes(), PINS[version][0])
+        if layout not in tracked:
+            yield ROOT / layout, layout
     for name in tracked:
         if name:
             yield ROOT / name, name
@@ -174,6 +176,9 @@ def payload_files():
 
 
 def check_layout(raw, commit):
+    from scripts.maintenance.textmap_layout import PINS, ROW_COUNTS
+
+    expected = {PINS[v][0]: n for v, n in ROW_COUNTS.items()}
     plan = json.loads(raw)
     counts = plan["counts_by_sha256"]
     if (set(plan) != {"contract", "commit", "counts_by_sha256"}
@@ -181,7 +186,7 @@ def check_layout(raw, commit):
             or not isinstance(counts, dict) or len(counts) != 34
             or not all(re.fullmatch("[0-9a-f]{64}", key) and type(n) is int and n > 0
                        for key, n in counts.items())
-            or sum(counts.values()) != 12_779_262
+            or sum(counts.values()) != expected.get(commit)
             or raw.replace(b"\r\n", b"\n") != (json.dumps(plan, sort_keys=True, indent=2) + "\n").encode()):
         raise ValueError("Invalid public TextMap layout recipe")
 

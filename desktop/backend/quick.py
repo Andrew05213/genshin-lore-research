@@ -1,4 +1,4 @@
-"""Install a private 7.2 runtime from immutable, encrypted HTTP objects.
+"""Install a private 7.3 runtime from immutable, encrypted HTTP objects.
 
 Only a separately trusted local access file supplies an origin, a release key
 and the expected encrypted catalog. No paths or commands come from the host.
@@ -22,14 +22,14 @@ import zstandard
 from desktop.backend import offline, transfer
 from desktop.backend.offline import require
 
-FORMAT = "glr-quick-7.2-v1"
+FORMAT = "glr-quick-7.3-v1"
 BLOCK = 32 * 1024 * 1024
 MAX_OBJECT = BLOCK + 1024 * 1024
 MAX_CATALOG = 2 * 1024 * 1024
 MAX_TOTAL = 64 * 1024**3
 CACHE = ".glr-downloads"
 SUFFIX = transfer.SUFFIX
-KEY_NAME = "Genshin-Lore-Research-7.2.glrkey"
+KEY_NAME = "Genshin-Lore-Research-7.3.glrkey"
 KEY_LIMIT = 4096
 HEX = re.compile("[0-9a-f]{64}")
 AAD = FORMAT.encode() + b"\0"
@@ -109,7 +109,7 @@ def decrypt(key, identity, data):
 
 
 def validate_catalog(catalog, access):
-    error = "加密资料清单与 7.2 版本不匹配或不完整。"
+    error = "加密资料清单与 7.3 版本不匹配或不完整。"
     require(set(catalog) == {"format", "snapshot", "semantic", "files"}
             and catalog["format"] == FORMAT and catalog["snapshot"] == offline.SNAPSHOT
             and type(catalog["semantic"]) is bool and isinstance(catalog["files"], dict)
@@ -193,7 +193,7 @@ def restore(cache, key, stage, files, total):
 
 
 def destination(data, semantic):
-    return Path(data) / ("quick-7.2" if semantic else "quick-7.2-basic")
+    return Path(data) / ("quick-7.3" if semantic else "quick-7.3-basic")
 
 
 def install(access_file, data, semantic, *, expected=None, download_only=False, cached_only=False):

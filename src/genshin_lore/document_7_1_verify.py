@@ -61,8 +61,9 @@ def verify(source_root, scope_path, artifact_path, report):
     from .source_versions import source_pin
     SNAPSHOT = scope["snapshot_id"]
     version, COMMIT, TREE = source_pin(SNAPSHOT)
-    chs_fields = ("BFDDHOKGBOH", "OKIHBKFCDND") if version == "7.2" else ("MBOPLLJEHCJ", "FCNGPFLCLFA")
-    content_field = "PLOJOMIPJGH" if version == "7.2" else "contentLocalizedId"
+    chs_fields = {'7.1': ('MBOPLLJEHCJ', 'FCNGPFLCLFA'), '7.2': ('BFDDHOKGBOH', 'OKIHBKFCDND'), '7.3': ('GALHMLJLDIN', 'PHOLGGFMEGI')}[version]
+    content_field = {'7.1': 'contentLocalizedId', '7.2': 'PLOJOMIPJGH', '7.3': 'BFJIJPBGAHO'}[version]
+    localization_id = 'LAJGDDBHHPP' if version == '7.3' else 'id'
     require((scope["source_commit"], scope["source_tree"], scope["snapshot_id"]) == (COMMIT, TREE, SNAPSHOT), "source pin")
     require(subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD", "HEAD^{tree}"], text=True).splitlines() == [COMMIT, TREE], "checkout pin")
     require(not subprocess.check_output(["git", "-C", str(root), "status", "--porcelain=v1", "--untracked-files=all"], text=True).strip(), "checkout clean")
@@ -90,13 +91,13 @@ def verify(source_root, scope_path, artifact_path, report):
     require(len(docs) == scope["document_primary_rows"] and len(locs) == scope["document_source_row_counts"][LOCALIZATION], "Document/Localization row denominator")
     index = defaultdict(list)
     for ordinal, row, _ in locs:
-        require(isinstance(row, dict) and type(row.get("id")) is int, "Localization row ID")
+        require(isinstance(row, dict) and type(row.get(localization_id)) is int, "Localization row ID")
         for field in chs_fields:
             require(field in row and isinstance(row[field], str), "CHS authored locator " + field)
         for field in ("enPath", "jpPath"):
             if field in row:
                 require(isinstance(row[field], str), "optional authored locator " + field)
-        index[row["id"]].append((ordinal, row))
+        index[row[localization_id]].append((ordinal, row))
     wanted = set()
     for _, row, _ in docs:
         require(isinstance(row, dict) and type(row.get("id")) is int and type(row.get("titleTextMapHash")) is int, "Document required fields")
@@ -126,7 +127,7 @@ def verify(source_root, scope_path, artifact_path, report):
         require(len(releases) == 1 and releases[0][0] == 1, "single release")
         release = json.loads(releases[0][1])
         require(release == {key: value for key, value in report.items() if key not in ("artifact", "build_seconds")}, "release/report binding")
-        expected_contract = 'document-7.2-evidence-v2' if version == '7.2' else 'document-7.1-evidence-v1'
+        expected_contract = f'document-{version}-evidence-v2' if version in ('7.2', '7.3') else 'document-7.1-evidence-v1'
         require(release["contract"] == expected_contract and release["snapshot_id"] == SNAPSHOT, "release identity")
         rows, slots, texts, relations, candidates = [], [], [], [], []
         title_states = Counter()
@@ -167,11 +168,11 @@ def verify(source_root, scope_path, artifact_path, report):
                 for j, value in enumerate(row.get(field, [])):
                     origin = f"/{ordinal}/{field}/{j}"
                     matches = index.get(value, [])
-                    complete = field == 'questContentLocalizedId' if version == '7.2' else field != content_field
+                    complete = field == 'questContentLocalizedId' if version in ('7.2', '7.3') else field != content_field
                     targets = []
                     for k, loc in matches:
-                        seal = {**document_sources[LOCALIZATION], "native_id": loc['id']}
-                        if version == '7.2' and not complete:
+                        seal = {**document_sources[LOCALIZATION], "native_id": loc[localization_id]}
+                        if version in ('7.2', '7.3') and not complete:
                             paths = []
                             for key, locale in tuple((f, 'CHS') for f in chs_fields) + (('enPath', 'EN'), ('jpPath', 'JP')):
                                 if key not in loc:
