@@ -19,6 +19,7 @@ from genshin_lore.batch_release import (
 )
 
 CACHE_KIB = 16 * 1024
+PARALLEL_CACHE_KIB = 256 * 1024
 TEMP_CACHE_KIB = 8 * 1024
 RESERVE_BYTES = 16 * 1024**2
 
@@ -34,17 +35,19 @@ def write_json(path, value):
         os.fsync(stream.fileno())
 
 
-def connect(path, budget, *, image_copies=2):
+def connect(path, budget, *, image_copies=2, cache_kib=CACHE_KIB):
     if not isinstance(budget, int) or budget <= RESERVE_BYTES + 2 * 65536:
         raise ValueError('Research staging budget is insufficient')
     if type(image_copies) is not int or image_copies not in (1,2):
         raise ValueError('Research image reservation must be one or two copies')
+    if type(cache_kib) is not int or cache_kib not in (CACHE_KIB, PARALLEL_CACHE_KIB):
+        raise ValueError('unrecognized Research cache budget')
     db = sqlite3.connect(path)
     try:
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA page_size=4096')
         db.execute(f'PRAGMA max_page_count={(budget-RESERVE_BYTES)//(image_copies*4096)}')
-        db.execute(f'PRAGMA cache_size=-{CACHE_KIB}')
+        db.execute(f'PRAGMA cache_size=-{cache_kib}')
         db.execute('PRAGMA temp_store=FILE')
         db.execute(f'PRAGMA temp.cache_size=-{TEMP_CACHE_KIB}')
         db.execute('PRAGMA mmap_size=0')

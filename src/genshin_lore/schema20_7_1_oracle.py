@@ -15,6 +15,7 @@ from pathlib import Path
 from .schema20_7_1_guards import verify as verify_candidate_schema
 from .m3_7_1_provider_verify import _physical_rows
 from .research_index import sha256_file
+from .sealed_sqlite import open_immutable_readonly
 
 ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT = "anime-game-data:7.1:9587d1afbd9ab0419cdd00dc05ecd114b9e3fe99"
@@ -34,7 +35,7 @@ def verify(source: Path, artifact: Path, report: dict, *, metadata_root=None, sn
         raise ValueError("assembly sidecar")
     metadata = Path(metadata_root) if metadata_root is not None else ROOT
     mappings = json.loads((metadata / f"manifests/m3-{game_version}-provider/accepted-exact-mappings-v1.json").read_text())["mappings"]
-    db = sqlite3.connect(artifact.as_uri() + "?mode=ro&immutable=1", uri=True)
+    db = open_immutable_readonly(artifact)
     db.row_factory = sqlite3.Row
     try:
         verify_candidate_schema(db)
@@ -55,7 +56,7 @@ def verify(source: Path, artifact: Path, report: dict, *, metadata_root=None, sn
                 if sha256_file(ROOT / p["path"]) != p["sha256"]:
                     raise ValueError("inherited independent source proof seal drift")
             f, run, version = m["family"], m["ingest_run_id"], m["version"]
-            src = sqlite3.connect(Path(m["candidate_artifact"]["path_machine_local"]).as_uri() + "?mode=ro&immutable=1", uri=True)
+            src = open_immutable_readonly(m["candidate_artifact"]["path_machine_local"])
             src.row_factory = sqlite3.Row
             try:
                 if sha256_file(Path(m["candidate_artifact"]["path_machine_local"])) != m["candidate_artifact"]["sha256"]:

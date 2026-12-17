@@ -13,6 +13,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from .platform_io import ordered_file_bytes
 from .research_index import sha256_file
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,6 +40,7 @@ def build(source, dependency, seal, output, *, snapshot_id=SNAPSHOT):
     if output.exists() or any(Path(str(output) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
         raise FileExistsError(output)
     src = sqlite3.connect(dependency.as_uri() + "?mode=ro&immutable=1", uri=True)
+    src.execute("PRAGMA cache_size=-65536")
     src.row_factory = sqlite3.Row
     release = dict(src.execute("SELECT * FROM release").fetchone())
     if release["snapshot_id"] != SNAPSHOT:
@@ -59,9 +61,10 @@ def build(source, dependency, seal, output, *, snapshot_id=SNAPSHOT):
     db = sqlite3.connect(output)
     counts = Counter()
     try:
+        db.execute("PRAGMA cache_size=-65536")
         db.executescript((ROOT / "schemas/talk-physical-closure-v1.sql").read_text())
-        for f in files:
-            raw = (source / f["path"]).read_bytes()
+        contents = ordered_file_bytes(source, (f["path"] for f in files))
+        for f, (_, raw) in zip(files, contents, strict=True):
             if hashlib.sha256(raw).hexdigest() != f["sha256"] or hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != blobs[f["path"]] or raw != f["raw_bytes"]:
                 raise ValueError("Talk source bytes/blob mismatch: " + f["path"])
             root = roots[f["path"]];kind = root["kind"]

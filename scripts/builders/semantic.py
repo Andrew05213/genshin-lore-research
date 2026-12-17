@@ -10,7 +10,9 @@ import json
 import os
 import sqlite3
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from importlib.metadata import version
 from pathlib import Path
 
@@ -31,6 +33,13 @@ def default_embedding_threads():
         return 2
     cpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)
     return min(4, max(1, cpus))
+
+
+def inference_batch_size(embedding_threads):
+    """Keep batches bounded; Windows multi-thread inference uses smaller batches."""
+    if sys.platform == "win32" and embedding_threads >= 4:
+        return 16
+    return INFERENCE_BATCH_SIZE
 
 
 def windows(text, size=400, stride=360):
@@ -104,16 +113,26 @@ def embed_windows(model, texts, vectors, *, batch_size=64, progress=None, use_to
 
 
 def selected_rows(db, scope):
-    for key, fields in sorted(scope["source_fields"].items()):
-        sql = "SELECT * FROM research_text WHERE source_key=? AND locale=? AND length(raw_text)>=?"
-        args = [key, scope["locale"], scope["minimum_characters"]]
-        if fields != ["*"]:
-            sql += " AND owner_field IN (" + ",".join("?" for _ in fields) + ")"
-            args += fields
-        for row in db.execute(sql + " ORDER BY id", args):
-            # Reject support-only strings without natural language letters.
-            if any("\u3400" <= c <= "\u9fff" for c in row["raw_text"]):
-                yield row
+    # Scan once, also before the query indexes exist. Retain only row IDs,
+    # then fetch the wide physical rows in the original (source_key, id) order.
+    allowed = scope["source_fields"]
+    ids = {key: [] for key in sorted(allowed)}
+    if not ids:
+        return
+    sql = ("SELECT id,source_key,owner_field FROM research_text NOT INDEXED "
+           "WHERE locale=? AND source_key IN (" + ",".join("?" for _ in ids) + ") "
+           "AND length(raw_text)>=? ORDER BY id")
+    for row in db.execute(sql, [scope["locale"], *ids, scope["minimum_characters"]]):
+        fields = allowed[row["source_key"]]
+        if fields == ["*"] or row["owner_field"] in fields:
+            ids[row["source_key"]].append(row["id"])
+    for group in ids.values():
+        for start in range(0, len(group), 256):
+            batch = group[start:start + 256]
+            sql = "SELECT * FROM research_text WHERE id IN (" + ",".join("?" for _ in batch) + ") ORDER BY id"
+            for row in db.execute(sql, batch):
+                if any("\u3400" <= c <= "\u9fff" for c in row["raw_text"]):
+                    yield row
 
 
 def make_scope(index, corpus_ref, recipe):
@@ -139,9 +158,89 @@ def check_model(cache):
         )
 
 
-def build(index, output, cache, *, scope_path, available_allocated_bytes, embedding_threads=None):
-    import hnswlib
+def _infer(cache, threads, inputs, vectors, stop=None):
     from fastembed import TextEmbedding
+
+    started = time.perf_counter()
+    model = TextEmbedding(
+        model_name=MODEL,
+        cache_dir=str(cache),
+        specific_model_path=str(cache / "model"),
+        local_files_only=True,
+        threads=threads,
+    )
+
+    def progress(batch_number, done, inferred, unique):
+        if stop is not None and stop.is_set():
+            raise InterruptedError("index verification ended before inference completed")
+        if batch_number % 32 == 0 or done == len(inputs):
+            print(json.dumps({
+                "stage": "embedding", "done": done, "total": len(inputs),
+                "inferred": inferred, "unique_inference_windows": unique,
+                "seconds": time.perf_counter() - started,
+            }), flush=True)
+
+    report = embed_windows(model, inputs, vectors, batch_size=inference_batch_size(threads),
+                           progress=progress, use_token_lengths=True)
+    return report, time.perf_counter() - started
+
+
+class PendingEmbeddings:
+    """One invocation's speculative CPU work. No files or receipts are published.
+
+    The writer thread collects just the exact input strings after its commit.
+    The background thread never sees a database. Only the subsequent, fully
+    qualified index can determine window positions, identities and output rows.
+    """
+
+    def __init__(self, db, recipe, cache, threads):
+        if db.in_transaction:
+            raise ValueError("uncommitted research index")
+        check_model(cache)
+        self.cache = Path(cache).resolve()
+        self.threads = threads
+        self.recipe = json.loads(Path(recipe).read_text(encoding="utf-8"))
+        cursor = db.cursor()
+        cursor.row_factory = sqlite3.Row
+        try:
+            self.inputs = [
+                text for row in selected_rows(cursor, self.recipe)
+                for _, _, text in windows(row["raw_text"], self.recipe["window_characters"],
+                                          self.recipe["window_stride"])
+            ]
+        finally:
+            cursor.close()
+        if not self.inputs:
+            raise ValueError("empty narrative input")
+        self.values = np.empty((len(self.inputs), 384), dtype="float32")
+        self.stop = threading.Event()
+        self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="semantic-inference")
+        try:
+            self.future = self.pool.submit(_infer, self.cache, threads, self.inputs, self.values, self.stop)
+        except BaseException:
+            self.close()
+            raise
+
+    def consume(self, inputs, vectors, cache, threads, scope):
+        # Compare every physical window again in order, including duplicates.
+        if (self.stop.is_set() or self.inputs != inputs or self.threads != threads
+                or self.cache != Path(cache).resolve()
+                or any(scope.get(k) != v for k, v in self.recipe.items())):
+            raise ValueError("overlapped semantic input drift")
+        report, seconds = self.future.result()
+        vectors[:] = self.values
+        self.close()
+        return report, seconds
+
+    def close(self):
+        self.stop.set()
+        self.pool.shutdown(wait=True, cancel_futures=True)
+        self.inputs = self.values = None
+
+
+def build(index, output, cache, *, scope_path, available_allocated_bytes, embedding_threads=None,
+          pending=None):
+    import hnswlib
     import shutil
 
     index, output, cache = map(Path, (index, output, cache))
@@ -245,33 +344,15 @@ def build(index, output, cache, *, scope_path, available_allocated_bytes, embedd
     vectors = np.lib.format.open_memmap(
         output / "vectors.npy", mode="w+", dtype="float32", shape=(n, 384)
     )
-    model = TextEmbedding(
-        model_name=MODEL,
-        cache_dir=str(cache),
-        specific_model_path=str(cache / "model"),
-        local_files_only=True,
-        threads=embedding_threads,
-    )
-    def progress(batch_number, done, inferred, unique):
-        if batch_number % 32 == 0 or done == n:
-            print(
-                json.dumps(
-                    {
-                        "stage": "embedding",
-                        "done": done,
-                        "total": n,
-                        "inferred": inferred,
-                        "unique_inference_windows": unique,
-                        "seconds": time.perf_counter() - started,
-                    }
-                ),
-                flush=True,
-            )
-    inference = embed_windows(model, inputs, vectors, batch_size=INFERENCE_BATCH_SIZE,
-                              progress=progress, use_token_lengths=True)
+    batch_size = inference_batch_size(embedding_threads)
+    if pending is None:
+        inference, inference_seconds = _infer(cache, embedding_threads, inputs, vectors)
+    else:
+        if type(pending) is not PendingEmbeddings:
+            raise ValueError("only a live inference task from this build may be consumed")
+        inference, inference_seconds = pending.consume(inputs, vectors, cache, embedding_threads, scope)
     vectors.flush()
     embedded_at = time.perf_counter()
-    del model
     # HNSW construction depends on insertion order. Only inference is sorted;
     # source mapping and ANN insertion both keep the original vector ID order.
     ann = hnswlib.Index(space="cosine", dim=384)
@@ -353,7 +434,8 @@ def build(index, output, cache, *, scope_path, available_allocated_bytes, embedd
         "vectors_sha256": sha256_file(output / "vectors.npy"),
         "source_counts": counts,
         "seconds": time.perf_counter() - started,
-        "build_parameters": {"embedding_threads": embedding_threads, "batch_size": INFERENCE_BATCH_SIZE,
+        "build_parameters": {"embedding_threads": embedding_threads, "batch_size": batch_size,
+                             "overlapped_index_verification": pending is not None,
                              "inference_order": "stable-token-length-v1",
                              "vector_id_order": "original-physical-source-order",
                              "ann_insertion_order": "original-physical-source-order"},
@@ -364,13 +446,14 @@ def build(index, output, cache, *, scope_path, available_allocated_bytes, embedd
         "embedding_batching": {
             "order": "nonpadding_tokens_then_first_vector_id",
             "token_count_batch_size": 256,
-            "batch_size": INFERENCE_BATCH_SIZE,
+            "batch_size": batch_size,
             "reuse": "exact_text_within_current_build",
             **inference,
         },
         "timings_seconds": {
             "selection": selected_at - started,
             "embedding": embedded_at - selected_at,
+            "inference_wall_including_overlap": inference_seconds,
             "ann": indexed_at - embedded_at,
             "lexicon": lexicon_finished - lexicon_started,
         },

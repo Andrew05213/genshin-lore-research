@@ -162,7 +162,7 @@ def test_cleanup_error_does_not_leave_the_other_worker_running(tmp_path,monkeypa
     assert not events
 
 
-@pytest.mark.parametrize('jobs',[0,4,-1,True])
+@pytest.mark.parametrize('jobs',[0,5,-1,True])
 def test_invalid_worker_budget_rejected_before_starting_anything(tmp_path,monkeypatch,jobs):
     events=[];j=job(tmp_path,events)
     monkeypatch.setattr(build.subprocess,'Popen',lambda *a,**kw:pytest.fail('invalid jobs started a worker'))
@@ -216,3 +216,82 @@ def test_codex_failed_qualification_stops_before_index(tmp_path,monkeypatch):
     with pytest.raises(ValueError,match='Codex receipt drift'):
         build.run_stages(j,('core','codex','r0','index'),0,2)
     assert not json.loads(next(tmp_path.glob('codex-worker-*.json')).read_text())['parent_completed']
+
+
+@pytest.mark.parametrize("jobs", [3, 4, 6])
+@pytest.mark.parametrize("semantic", [False, True])
+def test_full_build_joins_only_qualified_dependencies(tmp_path, monkeypatch, semantic, jobs):
+    events = []
+    active = set()
+    qualified = set()
+    j = job(tmp_path, events)
+    j.index = lambda: events.append("index")
+    j.semantic = lambda: events.append("semantic")
+
+    def qualify(*names):
+        qualified.update(names)
+
+    def start(command, **kwargs):
+        stage = command[command.index("--stage") + 1]
+        if "--worker-group" in command:
+            part = command[command.index("--worker-group") + 1]
+            assert build.WORKER_GROUPS[part] == stage
+            stage = part
+        assert command[command.index("--jobs") + 1] == "1"
+        assert command[command.index("--textmap-cache-mib") + 1] == ("512" if stage == "core" else "0")
+        if stage == "event_sources":
+            assert {"narrative_dialog", "narrative_reminder", "narrative_npc"} <= qualified
+        if stage in ("event_quest", "quest_followup", "talk_physical"):
+            assert {"quest_talk", "quest_narrative"} <= qualified
+        if stage == "native_high_value":
+            assert {"event_16", "quest_talk"} <= qualified
+        if stage == "native_successor":
+            assert {"event_13", "narrative_npc", "quest_talk", "quest_review_binding"} <= qualified
+        if stage == "native_base":
+            assert {"native_message", "quest_narrative", "quest_review_binding"} <= qualified
+        if stage == "codex":
+            assert "quest_codex_archive" in qualified
+        if stage == "readable":
+            assert {"document", "r0"} <= qualified
+        active.add(stage)
+        assert len(active) <= jobs
+        events.append(stage)
+        worker = Worker(command)
+        def poll():
+            active.discard(stage)
+            worker.returncode = 0
+            return 0
+        worker.poll = poll
+        return Tree(worker)
+
+    j.dependency_inputs = qualify
+    monkeypatch.setattr(build, "WorkerTree", start)
+    monkeypatch.setattr(build.time, "sleep", lambda _: None)
+    selection = build.STAGES if semantic else build.STAGES[:-1]
+    build.run_stages(j, selection, 512, jobs)
+    assert events[:jobs] == ["r0", "quest_sources", "core", "narrative", "simple", "character"][:jobs]
+    stages = (set(selection) - set(build.WORKER_GROUPS.values())) | set(build.WORKER_GROUPS)
+    assert sorted(events) == sorted(stages)
+    assert events[15:] == (["index", "semantic"] if semantic else ["index"])
+    assert {"event_18", "native_high_value", "character_voice", "subtitle", "codexquest"} <= qualified
+    assert len(list(tmp_path.glob("*-worker-*.json"))) == 15
+
+
+@pytest.mark.parametrize("jobs", [3, 4, 6])
+def test_parallel_source_failure_stops_siblings_and_blocks_index(tmp_path, monkeypatch, jobs):
+    j = job(tmp_path, [])
+    workers = []
+    def start(*args, **kwargs):
+        worker = Worker(*args, **kwargs)
+        if not workers:
+            worker.returncode = 2
+        workers.append(worker)
+        return Tree(worker)
+    j.index = lambda: pytest.fail("unverified worker reached index")
+    monkeypatch.setattr(build, "WorkerTree", start)
+    monkeypatch.setattr(build.time, "sleep", lambda _: None)
+    with pytest.raises(subprocess.CalledProcessError):
+        build.run_stages(j, build.STAGES, 0, jobs)
+    assert len(workers) == jobs and all(worker.terminated for worker in workers[1:])
+    assert all(not json.loads(p.read_text())["parent_completed"]
+               for p in tmp_path.glob("*-worker-*.json"))

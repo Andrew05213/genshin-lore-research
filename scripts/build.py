@@ -45,6 +45,13 @@ STAGES = (
     "index",
     "semantic",
 )
+# Internal subdivisions inherit the parent's CLI preflight. Public single
+# stages keep their full sequence and never depend on a scheduler being active.
+WORKER_GROUPS = {
+    "quest_sources": "quest", "quest_followup": "quest", "talk_physical": "quest",
+    "event_sources": "events", "event_quest": "events",
+    "native_base": "native", "native_successor": "native", "native_high_value": "native",
+}
 # A single verified final image plus file-bound R0 removes the second index
 # image and repeated identities. These are additional build budgets; the real
 # source experiment must confirm them, not redefine the project hard limit.
@@ -130,7 +137,7 @@ def release(path):
 def script_verify(name, arguments, result):
     env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
     subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / name), *map(str, arguments)],
+        [sys.executable, "-X", "utf8", str(ROOT / "scripts" / name), *map(str, arguments)],
         cwd=ROOT,
         env=env,
         check=True,
@@ -354,7 +361,7 @@ class Rebuild:
                 {"phase": phase, "error_type": type(exc).__name__, "error": str(exc)},
             )
             raise
-        print("VERIFIED", name, seal(artifact)["size_bytes"], flush=True)
+        print("VERIFIED", name, before["size_bytes"], flush=True)
         return report
 
     def bind(self, relative, value):
@@ -590,6 +597,11 @@ class Rebuild:
         )
 
     def quest(self):
+        self.quest_sources()
+        self.quest_followup()
+        self.talk_physical()
+
+    def quest_sources(self):
         from genshin_lore.source_versions import PINS
         scope = self.manifest("manifests/quest-talk-7.1/source-scope.json")
         qt = self.task(
@@ -628,6 +640,9 @@ class Rebuild:
             ),
             inputs=self.dependency_inputs("quest_talk") + [qmp],
         )
+
+    def quest_followup(self):
+        qmp = self.metadata_path("manifests/quest-talk-7.1/standalone-candidate.json")
         self.native_message()
         if self.history is None:
             raise ValueError(
@@ -683,6 +698,8 @@ class Rebuild:
             inputs=self.dependency_inputs("quest_narrative", "quest_review")
             + [manifest],
         )
+
+    def talk_physical(self):
         b = module("talk_physical_7_1")
         self.task(
             "talk_physical",
@@ -827,6 +844,15 @@ class Rebuild:
         )
 
     def events(self):
+        self._event_archives()
+        self.event_quest()
+        self._event_selections()
+
+    def event_sources(self):
+        self._event_archives()
+        self._event_selections()
+
+    def _event_archives(self):
         if self.history is None:
             raise ValueError(
                 "--historical-source required by the original Event field-continuity oracles"
@@ -853,6 +879,8 @@ class Rebuild:
                 if n == 17
                 else v.verify(self.source, self.history, s, p, r),
             )
+
+    def event_quest(self):
         qt_path = self.metadata_path(
             "manifests/quest-talk-7.1/standalone-candidate.json"
         )
@@ -885,6 +913,8 @@ class Rebuild:
             ),
             inputs=self.dependency_inputs("quest_talk") + [qt_path, sp],
         )
+
+    def _event_selections(self):
         sp = self.manifest("manifests/event-narrative-7.1/component-15-scope-v1.json")
         self.task(
             "event_15",
@@ -959,6 +989,11 @@ class Rebuild:
         )
 
     def native(self):
+        self.native_base()
+        self.native_successor()
+        self.native_high_value()
+
+    def native_base(self):
         scope = self.manifest("manifests/native-archive-7.1/bulk-scope.json")
         self.task(
             "native_bulk",
@@ -979,6 +1014,7 @@ class Rebuild:
             subprocess.run(
                 [
                     sys.executable,
+                    "-X", "utf8",
                     str(ROOT / "scripts/maintenance/native_book_music_scope.py"),
                     "--source",
                     str(self.source),
@@ -1051,6 +1087,8 @@ class Rebuild:
                 ),
             ],
         )
+
+    def native_successor(self):
         binding = load(ROOT / "recipes/event13-snez-binding.json")
         r = release(self.path("event_13"))
         with sqlite3.connect(self.path("event_13")) as db:
@@ -1094,6 +1132,8 @@ class Rebuild:
             )
             + [sp, *module("native21_7_1_build").dependency_manifests(self.metadata, self.version)],
         )
+
+    def native_high_value(self):
         scope = load(self.manifest("manifests/native-archive-7.1/high-value-scope-v1.json"))
         event_path = self.metadata_path(
             "manifests/event-narrative-7.1/component-16-physical-runtime-v1.json"
@@ -1173,7 +1213,9 @@ class Rebuild:
                 ),
                 "adapter": adapter,
                 "artifact": seal(self.path(name)),
-                "runtime_manifest": str(receipt),
+                # Bind the exact receipt bytes from this output, independent
+                # of the drive on which a private runtime copy is installed.
+                "runtime_manifest": (Path("..") / name / "verified.json").as_posix(),
                 "runtime_manifest_sha256": sha(receipt),
                 "limitations": [
                     "declared source scope only; physical candidates are not logical ownership"
@@ -1301,18 +1343,21 @@ class Rebuild:
         # The initial whole-project headroom already includes any resume inputs.
         # Deduct only this invocation's new owned bytes, never count them twice.
         remaining = self.index_headroom()
+        overlap = getattr(self, "overlap_embeddings", False) and not (self.output / "semantic").exists()
+        index_jobs = getattr(self, "index_jobs", 1)
         self.task(
             "research_index",
             lambda p: builder.build(
                 manifest, bindings, p, remaining, corpus_path=cp, reports_dir=reports,
-                compact=getattr(self,'compact_index',False),
+                compact=getattr(self,'compact_index',False), index_jobs=index_jobs,
+                **({"on_committed_texts": self.start_embeddings} if overlap else {}),
             ),
             lambda p, r: load(reports / ("index-final-image-oracle-" + p.stem + ".json")),
             inputs=self.dependency_inputs(
                 *[p.parent.name for p in map(Path, bindings["artifacts"].values())]
             )
             + [cp, self.output / "complete-bindings.json"],
-            parameters={'compact_index':getattr(self,'compact_index',False)},
+            parameters={'compact_index':getattr(self,'compact_index',False), 'index_jobs': index_jobs},
         )
         index = self.path("research_index")
         with sqlite3.connect(index) as db:
@@ -1391,9 +1436,35 @@ class Rebuild:
             smoke(self.output / config_name),
         )
 
+    def semantic_settings(self):
+        from importlib.metadata import version
+        from scripts.builders import semantic as builder
+
+        recipe = ROOT / ("recipes/semantic-input.json" if self.version == "7.1"
+                         else f"recipes/semantic-input-{self.version}.json")
+        parameters = {
+            "stage": "semantic",
+            "embedding_threads": getattr(self, "embedding_threads", None) or builder.default_embedding_threads(),
+            "dependencies": {
+                n: version(n) for n in ("fastembed", "onnxruntime", "hnswlib", "numpy")
+            },
+        }
+        return recipe, parameters, sorted(p for p in self.model_cache.rglob("*") if p.is_file())
+
+    def start_embeddings(self, db):
+        """Keep work private until the source oracles and index seal have passed."""
+        from scripts.builders.semantic import PendingEmbeddings
+
+        recipe, parameters, files = self.semantic_settings()
+        self.embedding_identity = pipeline_identity(
+            ROOT, self.source, self.history, inputs=[recipe, *files], parameters=parameters,
+        )
+        self.pending_embeddings = PendingEmbeddings(
+            db, recipe, self.model_cache, parameters["embedding_threads"],
+        )
+
     def semantic(self):
         """Build and qualify a derived overlay; leave literal evidence untouched."""
-        from importlib.metadata import version
         from scripts.builders import semantic as builder
         from scripts.validators.semantic import verify
 
@@ -1403,10 +1474,13 @@ class Rebuild:
             "manifests/research/candidate-7.1-complete-profile-v1.json"
         )
         corpus = self.metadata_path("manifests/research/candidate-7.1-complete-v1.json")
-        recipe = ROOT / ("recipes/semantic-input.json" if self.version == "7.1" else f"recipes/semantic-input-{self.version}.json")
-        embedding_threads = getattr(self, "embedding_threads", None)
-        if embedding_threads is None:
-            embedding_threads = builder.default_embedding_threads()
+        recipe, parameters, files = self.semantic_settings()
+        embedding_threads = parameters["embedding_threads"]
+        pending = getattr(self, "pending_embeddings", None)
+        if pending is not None and self.embedding_identity != pipeline_identity(
+            ROOT, self.source, self.history, inputs=[recipe, *files], parameters=parameters,
+        ):
+            raise ValueError("semantic implementation, recipe, model or environment changed during overlap")
         builder.check_model(self.model_cache)
         scope = builder.make_scope(index, load(literal_profile)["corpus_ref"], recipe)
         scope_path = self.output / "semantic-input.json"
@@ -1416,20 +1490,13 @@ class Rebuild:
             scope_path,
             recipe,
         ]
-        inputs += sorted(p for p in self.model_cache.rglob("*") if p.is_file())
+        inputs += files
         identity = pipeline_identity(
             ROOT,
             self.source,
             self.history,
             inputs=inputs,
-            parameters={
-                "stage": "semantic",
-                "embedding_threads": embedding_threads,
-                "dependencies": {
-                    n: version(n)
-                    for n in ("fastembed", "onnxruntime", "hnswlib", "numpy")
-                },
-            },
+            parameters=parameters,
         )
         names = (
             "metadata.sqlite",
@@ -1468,6 +1535,7 @@ class Rebuild:
                     scope_path=scope_path,
                     available_allocated_bytes=remaining,
                     embedding_threads=embedding_threads,
+                    **({"pending": pending} if pending is not None else {}),
                 )
                 write(
                     directory / "invocation.json",
@@ -1561,6 +1629,73 @@ class Rebuild:
         )
 
 
+def _parallel_sources(job, workers, start_worker, slots):
+    """Fixed full-build dependencies. Never infer scheduler edges from names."""
+    # All children use isolated reader state. Only core needs the TextMap
+    # cache. The large index and embedding steps stay outside this pool.
+    prerequisites = {
+        "r0": (),
+        "quest_sources": (),
+        "core": (),
+        "narrative": (),
+        "event_sources": ("narrative",),
+        "quest_followup": ("quest_sources",),
+        "native_high_value": ("event_sources", "quest_sources"),
+        "native_successor": ("event_sources", "quest_followup"),
+        "native_base": ("quest_followup",),
+        "simple": (),
+        "readable": ("r0", "simple"),
+        "codex": ("core",),
+        "talk_physical": ("quest_sources",),
+        "event_quest": ("quest_sources",),
+        "character": (),
+    }
+    outputs = {
+        "r0": ("r0",),
+        "quest_sources": ("quest_talk", "quest_narrative"),
+        "quest_followup": ("native_message", "quest_review", "quest_review_binding"),
+        "talk_physical": ("talk_physical",),
+        "core": ("schema20_core", "quest_codex_archive"),
+        "narrative": ("narrative_npc", "narrative_dialog", "narrative_reminder"),
+        "event_sources": tuple(f"event_{n}" for n in (10, 11, 13, 14, 15, 16, 17, 18)),
+        "event_quest": ("event_12",),
+        "native_base": ("native_bulk", "native_book_music", "native_aux_quest"),
+        "native_successor": ("native_successor",),
+        "native_high_value": ("native_high_value",),
+        "simple": ("document", "gcg_card", "loading_tips", "mail"),
+        "readable": ("readable", "subtitle"),
+        "codex": ("codexquest",),
+        "character": ("character_foundation", "character_text", "character_lore", "character_voice"),
+    }
+    ready = set()
+    started = time.monotonic()
+    while len(ready) < len(prerequisites):
+        for stage, entry in workers.items():
+            if stage in ready:
+                continue
+            worker = entry["process"]
+            code = worker.poll()
+            if code is None:
+                continue
+            entry["observed_finish_seconds"] = time.monotonic() - started
+            if code:
+                raise subprocess.CalledProcessError(code, worker.args)
+            # Exit status does not certify data. Check current v3 receipts,
+            # reports, implementation, inputs, artifacts and SQLite sidecars.
+            job.dependency_inputs(*outputs[stage])
+            ready.add(stage)
+            print("QUALIFIED", stage, len(ready), len(prerequisites), flush=True)
+        for stage, required in prerequisites.items():
+            if len(workers) - len(ready) >= slots:
+                break
+            if stage not in workers and ready.issuperset(required):
+                start_worker(stage)
+        if len(workers) == len(ready) < len(prerequisites):
+            raise RuntimeError("incomplete source build dependency graph")
+        if len(ready) < len(prerequisites):
+            time.sleep(0.2)
+
+
 def run_stages(job, selected, cache_mib, jobs):
     """Overlap fixed R0/Quest chains and ready Codex work within the job budget.
 
@@ -1569,8 +1704,8 @@ def run_stages(job, selected, cache_mib, jobs):
     """
     from genshin_lore.textmap_input_cache import textmap_session
 
-    if type(jobs) is not int or jobs not in (1, 2, 3):
-        raise ValueError('build jobs must be 1, 2 or 3')
+    if type(jobs) is not int or jobs not in (1, 2, 3, 4, 6):
+        raise ValueError('build jobs must be 1, 2, 3, 4 or 6')
     workers = {}
     completed = False
     started = time.monotonic()
@@ -1594,7 +1729,10 @@ def run_stages(job, selected, cache_mib, jobs):
             entry['streams'].append(path.open('x', encoding='utf-8'))
         command = [sys.executable, str(ROOT / 'scripts/build.py'),
                    '--source', str(job.source), '--source-version', job.version, '--output-root', str(job.output),
-                   '--stage', stage, '--jobs', '1', '--textmap-cache-mib', '0']
+                   '--stage', WORKER_GROUPS.get(stage, stage), '--jobs', '1', '--textmap-cache-mib',
+                   str(cache_mib if stage == 'core' else 0)]
+        if stage in WORKER_GROUPS:
+            command += ['--worker-group', stage]
         if job.history is not None:
             command += ['--historical-source', str(job.history)]
         entry['command'] = command
@@ -1604,10 +1742,14 @@ def run_stages(job, selected, cache_mib, jobs):
         worker = entry['process'] = tree.process
         print('STARTED independent worker', stage, worker.pid, flush=True)
     try:
+        if jobs >= 3 and tuple(selected) in (STAGES, STAGES[:-1]):
+            _parallel_sources(job, workers, start_worker, jobs)
+            selected = tuple(stage for stage in selected if stage in ("index", "semantic"))
         for stage in ('r0', 'quest')[:jobs - 1] if len(selected) > 1 else ():
             if stage in selected:
                 start_worker(stage)
         for stage in selected:
+            print("STAGE", stage, flush=True)
             for entry in workers.values():
                 worker = entry['process']
                 code = worker.poll()
@@ -1642,6 +1784,12 @@ def run_stages(job, selected, cache_mib, jobs):
         completed = True
     finally:
         cleanup_errors = []
+        pending = getattr(job, "pending_embeddings", None)
+        if pending is not None:
+            try:
+                pending.close()
+            except BaseException as exc:
+                cleanup_errors.append(exc)
         for entry in workers.values():
             stopped = None  # No returned owner: do not certify startup cleanup.
             try:
@@ -1683,6 +1831,7 @@ def main():
     )
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--stage", choices=(*STAGES, "all"), required=True)
+    parser.add_argument("--worker-group", choices=tuple(WORKER_GROUPS), help=argparse.SUPPRESS)
     parser.add_argument('--compact-index',action='store_true',
                         help='Explicit optional VACUUM; default qualifies the original final image without a copy')
     parser.add_argument(
@@ -1699,8 +1848,8 @@ def main():
                         help="Positive ONNX build thread count; default Linux <=4 affinity-visible CPUs, other platforms 2")
     parser.add_argument('--textmap-cache-mib', type=int, default=1024,
                         help='Transient lexical input cache per independent reader, 0..1024 MiB; 0 disables')
-    parser.add_argument('--jobs', type=int, choices=(1, 2, 3), default=2,
-                        help='Full build only: 2 overlaps R0; 3 also overlaps Quest; 1 runs serially')
+    parser.add_argument('--jobs', type=int, choices=(1, 2, 3, 4, 6), default=2,
+                        help='Full build: 1 serial; 2 overlaps R0; 3/4/6 schedule independent sources and parallel index checks')
     parser.add_argument(
         "--available-allocated-bytes",
         type=int,
@@ -1708,6 +1857,8 @@ def main():
         help="Optional budget for additional writes; defaults to output disk free minus reserve, capped by any explicit private storage policy",
     )
     args = parser.parse_args()
+    if args.worker_group and (args.jobs != 1 or WORKER_GROUPS[args.worker_group] != args.stage):
+        parser.error("a worker group requires its own parent stage and --jobs 1")
     if args.embedding_threads is not None and args.embedding_threads <= 0:
         parser.error("--embedding-threads must be positive")
     if not 0 <= args.textmap_cache_mib <= 1024:
@@ -1775,18 +1926,22 @@ def main():
         import fastembed
 
         check_model(args.model_cache)
-    allocated_start = allocated((ROOT, args.output_root))
+    # Only these stages use an allocation delta. Source workers must not
+    # inventory one another's transient files during concurrent publication.
+    allocated_start = allocated((ROOT, args.output_root)) if args.stage in ("all", "index", "semantic") else 0
     job = Rebuild(args.source, args.output_root, args.historical_source, source_version=args.source_version)
     job.available = args.available_allocated_bytes
     job.allocated_start = allocated_start
     job.with_semantic = with_semantic
+    job.overlap_embeddings = args.stage == "all" and args.jobs >= 3 and with_semantic
+    job.index_jobs = args.jobs if args.jobs >= 3 else 1
     job.model_cache = args.model_cache.resolve() if args.model_cache else None
     job.embedding_threads = args.embedding_threads
     job.compact_index = args.compact_index
     selected = (
         tuple(s for s in STAGES if s != "semantic" or with_semantic)
         if args.stage == "all"
-        else (args.stage,)
+        else (args.worker_group or args.stage,)
     )
     run_stages(job, selected, args.textmap_cache_mib, args.jobs)
 

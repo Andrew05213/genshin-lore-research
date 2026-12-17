@@ -2,6 +2,8 @@
 
 `scripts/build.py` 将固定来源重新解析为 35 个独立输入、Schema20 的 33 个 core providers 和统一 Research 索引。它不使用已部署数据库，不复制历史验收凭据，也不生成全游戏覆盖声明。
 
+Windows 桌面版的联网构建、个人离线包导入及 MCP 验收时间见 [Windows 完整安装实测](../windows-installer-performance.md)。
+
 最新固定来源新目录构建、非向量同条件对照和资源测量见 [非向量完整构建性能](../nonvector-build-performance.md)。更早执行见 [完整重建实验](../history/full-rebuild.md)、[Linux 性能记录](../linux-build-performance.md)；此前的整改与未通过范围见 [工程质量记录](../engineering-quality.md)。不同实现和运行的结果分别记录，不沿用历史成功。原 14 类基础组件入口和失败记录仍保留，不能代替完整链路的结果。
 
 ## 输入
@@ -45,9 +47,9 @@ Character 构建器与独立 oracle 各自按关系一次读取候选行，保�
 
 Research 的适用父项和正文投影使用流式 `executemany`，按原顺序逐行消费来源，不累积整表待写列表；父项查询按最多 512 个来源行分批。每次批量写入完成后才检查 coverage 或运行后续投影，全部物理身份、候选、SQLite 约束和完整独立 oracle 保留。512 行限制不是进程总内存上限，单行正文大小仍影响内存。构建报告的 `phase_seconds` 分别记录投影、FTS、独立 oracle、压缩和发布耗时，`component_seconds` 记录各输入的投影及 seal 检查耗时。
 
-Research 在目标目录创建独占的 `.research-*.sqlite` 私有磁盘库；SQLite 主缓存为 16 MiB、临时库缓存为 8 MiB，关闭写库 mmap，临时工作使用文件。主库 `max_page_count` 根据本阶段剩余额度限制，默认保留一个数据库映像和 16 MiB reserve；显式压缩模式为两个映像保留空间，压缩前再次核对页数及输出/系统临时卷空闲。保留原 `journal_mode=OFF` 与 `synchronous=FULL`，不引入未计入预算的全库回滚镜像。这些是 SQLite 缓存和页数限制，不是整个 Python 进程或独立 oracle 的 RAM 上限，仍需监测实际资源。
+Research 在目标目录创建独占的 `.research-*.sqlite` 私有磁盘库。SQLite 主缓存默认 16 MiB，`--jobs 3`、`--jobs 4` 或 `--jobs 6` 时为 256 MiB。临时库缓存为 8 MiB，关闭写库 mmap，临时工作使用文件。主库 `max_page_count` 根据本阶段剩余额度限制，默认保留一个数据库映像和 16 MiB reserve。显式压缩模式为两个映像保留空间，压缩前再次核对页数及输出和系统临时卷空闲。保留原 `journal_mode=OFF` 与 `synchronous=FULL`，不引入未计入预算的全库回滚镜像。以上限制适用于 SQLite 缓存和页数，整个 Python 进程及独立核验器的内存峰值仍需另行监测。
 
-投影边界、FTS、oracle、可选 VACUUM 和发布事件逐条刷盘到 `index-oracles/index-staging-*.jsonl`。完整 oracle 首次返回后立即持久化；旧 `index-memory-oracle-*.json` 文件名保留兼容，但现在核验的是磁盘 staging。随后关闭写连接并刷盘，以新的只读连接对最终映像再次执行相同完整 oracle，写入 `index-final-image-oracle-*.json`；两次结果必须一致，验证期间及发布后的字节 SHA 均须匹配。显式压缩模式还保留 `index-post-vacuum-oracle-*.json`。发布采用禁止覆盖的重命名。失败时保留已创建的私有/已发布数据库、现存 sidecar 和诊断，不以删除现场回滚；SQLite 关闭连接仍可能回滚未提交事务，失败字节不自动具备恢复或查询资格。
+投影边界、FTS、oracle、可选 VACUUM 和发布事件逐条刷盘到 `index-oracles/index-staging-*.jsonl`。两份完整核验报告分别保存。旧 `index-memory-oracle-*.json` 文件名保留兼容，但现在核验的是磁盘 staging。最终映像由新的只读连接执行同样的完整核验，写入 `index-final-image-oracle-*.json`；两次结果必须一致，验证期间及发布后的字节 SHA 均须匹配。显式压缩模式还保留 `index-post-vacuum-oracle-*.json`。发布采用禁止覆盖的重命名。失败时保留已创建的私有/已发布数据库、现存 sidecar 和诊断，不以删除现场回滚；SQLite 关闭连接仍可能回滚未提交事务，失败字节不自动具备恢复或查询资格。
 
 ## 构建
 
@@ -77,9 +79,19 @@ Event/Native 的实际调度签名与动态路径另由编排测试检查。
   --stage all
 ```
 
-主链顺序为 core、Character、NPC/Dialog/Reminder、独立文本组件、Quest/Talk、Codex、R0、Readable/Subtitle、Event、Native、统一索引和向量 overlay。默认 `--jobs 2` 提前以独立进程构建 R0；到主链 R0 屏障时等待，并核对其完整资格回执。`--jobs 3` 还提前运行不依赖 core/R0 的 Quest 链；使用之前须核对 Quest/Talk、派生叙事、Native Message、Review binding 和 Talk physical 六个产物。进程隔离 GC、输入缓存和 SQLite writer；不并行写同一数据库，统一索引和向量阶段仍等待全部必需输入。
+主链顺序为 core、Character、NPC/Dialog/Reminder、独立文本组件、Quest/Talk、Codex、R0、Readable/Subtitle、Event、Native、统一索引和向量 overlay。默认 `--jobs 2` 提前以独立进程构建 R0；到主链 R0 屏障时等待，并核对其完整资格回执。进程隔离 GC、输入缓存和 SQLite writer；不并行写同一数据库，统一索引和向量阶段仍等待全部必需输入。
 
-`--jobs 1` 保留完整串行路径，适用于内存受限环境或串行对照。worker 上限包含主进程；只支持这两条已声明的独立链，不自动推断其他依赖。失败会停止后续阶段，并终止、等待本次 worker 及其验证器后代退出：Linux 使用独立进程组，Windows 在释放启动门之前加入独立 Job Object。所有进程树先停止，随后才关闭和写入诊断；一个清理错误不会跳过另一个 worker。日志、未完成数据库和 sidecar 保留；退出码为零不代替来源核验。输出根目录仍只允许一个构建协调进程，不能对同一路径同时启动两个独立 `--stage all`。
+`--jobs 1` 保留完整串行路径，适用于内存受限环境或串行对照。`--jobs 3`、`--jobs 4` 和 `--jobs 6` 在全量构建中使用一个协调进程，分别启动最多三个、四个和六个独立来源进程，按声明的依赖启动十五组任务。R0、Quest/Talk 和 core 可以同时开始，第四个进程可同时处理叙事。Codex 等待 core，Readable 等待 R0 和独立文本。叙事就绪后可处理除 Event 12 以外的活动资料。Event 12、任务后续组件和 Talk 物理归档等候 Quest/Talk 来源组。Native 的三个分组分别等待所需的活动、任务和叙事产物。各组返回后协调进程重新核验依赖，全部通过后才进入统一索引。单独指定组件阶段时不会自动扩展任务。
+
+Windows 上的 R0、任务对白和可读文本扫描可并发预读小文件，每次扫描独立打开原始来源，仍按清单顺序解析和写入。每个扫描进程最多保留 32 个预读请求，每个请求最多缓存 256 KiB，大文件按顺序单独读取。预读队列上限不包括解析、数据库缓存和核验所需的内存。
+
+三路和四路模式下，统一索引仍由单个进程写入。提交后和最终映像发布前各运行一次完整核验。每次核验都从本轮数据库独立读取，上层进程核对覆盖范围、容器、关系和候选，分别由两个或三个只读子进程按连续 ID 区间逐条核对文本、来源坐标和归属。区间、总行数和文件身份都须匹配，两轮结果也须一致。一至两路模式执行同一套串行核验。
+
+六路模式下，未请求压缩时在最后一次写入提交并刷盘后，同时运行两次完整核验。每次核验各有一个主进程和两个只读文本进程。两组分别读取本机来源并比较完整报告，核验前、关闭写连接后和发布后的文件摘要必须一致。请求压缩时仍先核验原库，再核验压缩后的映像。
+
+三路、四路和六路全量向量构建可在全部文本行提交后，与查询索引、全文索引和两轮来源核验并行计算本次输入的文本向量。这部分计算只使用内存和显式指定的固定模型。只有索引完成核验和发布，并重新比对实现、模型、环境与按物理顺序提取的每个文本窗口后，才会写入语义文件。语义阶段仍须独立验证。失败时停止未完成推理，不从磁盘加载旧向量。此模式增加临时内存占用。Windows 显式使用至少 4 个推理线程时每批处理 16 条输入，其余情况保持 32 条。可用 `--embedding-threads` 指定线程数。
+
+失败会停止后续阶段，并终止、等待本次 worker 及其验证器后代退出。Linux 使用独立进程组，Windows 在释放启动门之前加入独立 Job Object。所有进程树先停止，随后才关闭和写入诊断。一个清理错误不会跳过另一个 worker。日志、未完成数据库和 sidecar 保留，退出码为零不代替来源核验。输出根目录仍只允许一个构建协调进程，不能对同一路径同时启动两个独立 `--stage all`。
 
 仅需基础数据时显式加 `--without-semantic`，不需要模型参数。生成的依赖绑定只引用本次输出；来源读取失败、scope 漂移或 seal 错配时停止，不寻找其他部署的数据库。
 

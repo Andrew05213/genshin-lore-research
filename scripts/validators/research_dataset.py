@@ -6,6 +6,7 @@ reader and hashing are shared utilities, not business projection functions.
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 import sqlite3
@@ -15,6 +16,7 @@ from pathlib import Path
 # Also support the documented source-checkout script invocation from any cwd.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from genshin_lore.research_index import sha256_file
+from genshin_lore.sealed_sqlite import open_immutable_readonly
 from genshin_lore.research_adapters import CANDIDATE_UNSUPPORTED_RELATIONS, RELATIONS
 from scripts.validators.research_index import expected_adapter_tables, explicit_text_tables
 
@@ -51,8 +53,15 @@ class SourceRows:
     def columns(self, src, table):
         return self.schema(src, table)[1]
 
-    def rows(self, index, query):
-        cursor = index.execute(query)
+    def rows(self, index, query, parameters=()):
+        cursor = index.execute(query, parameters)
+        result_names = tuple(field[0] for field in cursor.description)
+        # The oracle repeatedly accesses wide index rows by name. sqlite3.Row
+        # searches names linearly; a single positional conversion avoids those
+        # repeated scans. Preserve sqlite3.Row's first-name behavior if a
+        # caller ever supplies duplicate result column names.
+        unique_names = (len(result_names) >= 24 and
+                        len(set(result_names)) == len(result_names))
         while batch := cursor.fetchmany(self.batch_size):
             groups = {}
             result = {}
@@ -96,7 +105,7 @@ class SourceRows:
                     if any(ordinal not in result for ordinal, _ in selected):
                         raise ValueError('index source occurrence absent or ambiguous across exact runs')
             for ordinal, row in enumerate(batch):
-                yield row, result[ordinal]
+                yield (dict(zip(result_names, tuple(row))) if unique_names else row), result[ordinal]
 
 # Independent source contracts, not the builder's emitted coverage rows or
 # projection functions. None means that this adapter deliberately has no
@@ -271,7 +280,10 @@ def verify_projection_counts(index):
                                f'GROUP BY {source},r.source_table')
         for source_key, source_table, count in groups:
             actual[source_key, kind, source_table] = count
-        duplicates = index.execute(f'SELECT 1 FROM {table} r{relation_join} GROUP BY {source},'
+        # The text UNIQUE index lacks pk_column. Walking it still requires
+        # a full GROUP BY sort plus millions of non-sequential table lookups.
+        scan = ' NOT INDEXED' if kind == 'text' else ''
+        duplicates = index.execute(f'SELECT 1 FROM {table} r{scan}{relation_join} GROUP BY {source},'
             'r.source_table,r.pk_column,r.pk_value HAVING COUNT(*)>1 LIMIT 1').fetchone()
         if duplicates:
             raise ValueError('duplicate exact source occurrence in '+table)
@@ -337,25 +349,148 @@ def owner(src,table,record,reader=None):
     raise ValueError('independent owner rule not declared: '+table)
 
 
-def verify_connection(index,manifest,bindings):
+def _check_text_rows(index, reader, source_files, bounds=None):
+    """Reconcile a full ordered interval with its original physical records."""
+    sources = reader.sources
+    nt = 0
+    sql = """SELECT t.*,c.id AS __container_id,
+             c.pk_value AS __container_pk,c.occurrence_id AS __container_occurrence,
+             c.source_path AS __container_path FROM research_text t
+             LEFT JOIN research_container c ON c.id=t.container_id"""
+    if bounds is not None:
+        sql += " WHERE t.id BETWEEN ? AND ?"
+    for r,got in reader.rows(index, sql + " ORDER BY t.id", bounds or ()):
+        src=sources[r['source_key']]
+        raw=got.get('raw_text',got.get('raw_cue_text'))
+        if raw!=r['raw_text'] or hashlib.sha256(raw.encode()).hexdigest()!=r['text_sha256']:raise ValueError('independent fulltext/SHA mismatch')
+        parent,field,locale=owner(src,r['source_table'],got,reader)
+        if r['__container_id'] is None:raise ValueError('independent text container missing')
+        container={'pk_value':r['__container_pk'],'occurrence_id':r['__container_occurrence'],'source_path':r['__container_path']}
+        expected_parent=container['pk_value'] if r['source_key'].split('-',1)[-1].startswith('narrative_') else container['occurrence_id']
+        if str(parent)!=expected_parent or field!=r['owner_field'] or (locale is not None and locale!=r['locale']):raise ValueError('independent owner/container/locale mismatch')
+        path=got.get('source_path',got.get('relative_path'));ptr=got.get('pointer',got.get('source_pointer'));pair=got.get('pair_ordinal')
+        if path is None and 'source_file_id' in got:
+            path=src.execute('SELECT relative_path FROM source_file WHERE id=?',(got['source_file_id'],)).fetchone()[0]
+        if r['source_table']=='text_slot':
+            loc=json.loads(got['locators_json'])
+            if len(loc)!=1:raise ValueError('Talk candidates silently selected')
+            path,ptr,pair=loc[0]['path'],loc[0]['pointer'],loc[0]['pair_ordinal']
+        elif r['source_table']=='candidate':ptr='/'+got['source_key'];pair=got['physical_ordinal']
+        elif r['source_table']=='text_candidate' and 'hash' in got:ptr='/'+str(got['hash'])
+        elif r['source_table'] in ('readable_line','subtitle_record'):path=container['source_path']
+        if path!=r['text_source_path'] or ptr!=r['text_source_pointer'] or (pair is not None and pair!=r['physical_pair_ordinal']):raise ValueError('independent text source/pair coordinates mismatch')
+        if source_files.get(path)!=r['text_source_file_sha256']:raise ValueError('text snapshot-local file checksum mismatch')
+        nt+=1
+        if nt%500000==0:print('oracle texts',nt,flush=True)
+    return nt
+
+
+def _file_identity(path):
+    info = path.stat()
+    if not path.is_file() or path.is_symlink() or any(
+        Path(str(path) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")
+    ):
+        raise ValueError("invalid oracle input or SQLite sidecar")
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
+
+
+def _text_interval(index_path, provenance, paths, identities, bounds):
+    """Spawned readers share no connections, projections, or builder results."""
+    def check_files():
+        if any(_file_identity(p) != seal for p, seal in identities.items()):
+            raise ValueError("text oracle file changed during verification")
+
+    check_files()
+    with ExitStack() as stack:
+        # The first pass can still be on the committed staging database.
+        # Read it through normal SQLite locking, never immutable writer access.
+        db = sqlite3.connect(index_path.as_uri() + "?mode=ro", uri=True)
+        stack.callback(db.close)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA query_only=ON")
+        db.execute("PRAGMA cache_size=-32768")
+        db.execute("BEGIN")
+        prov = open_immutable_readonly(provenance)
+        try:
+            files = dict(prov.execute("SELECT relative_path,source_sha256 FROM source_file"))
+        finally:
+            prov.close()
+        sources = {}
+        for key, path in paths.items():
+            src = open_immutable_readonly(path)
+            stack.callback(src.close)
+            src.row_factory = sqlite3.Row
+            sources[key] = src
+        count = _check_text_rows(db, SourceRows(sources), files, bounds)
+    check_files()
+    return bounds, count
+
+
+def _start_text_checks(stack, index, bindings, source_keys, workers):
+    """Hold a read snapshot while other independent checks run in the parent."""
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+    # The CLI loads each oracle in a fresh runpy namespace. Spawn needs an
+    # importable module-level callable, independent of that parent namespace.
+    from scripts.validators.research_dataset import _text_interval as verify_interval
+
+    if index.in_transaction:
+        raise ValueError("text verification requires committed rows")
+    filename = next(row[2] for row in index.execute("PRAGMA database_list") if row[1] == "main")
+    if not filename:
+        raise ValueError("parallel text verification needs a disk database")
+    index_path = Path(filename)
+    provenance = Path(bindings["provenance_artifact"])
+    paths = {key: Path(bindings["artifacts"][key]) for key in source_keys}
+    identities = {p: _file_identity(p) for p in (index_path, provenance, *paths.values())}
+    index.execute("BEGIN")
+    stack.callback(index.rollback)
+    lo, hi, total = index.execute("SELECT min(id),max(id),count(*) FROM research_text").fetchone()
+    if not total:
+        return lambda: 0
+    width = (hi - lo + workers) // workers
+    intervals = [(start, min(hi, start + width - 1)) for start in range(lo, hi + 1, width)]
+    pool = stack.enter_context(ProcessPoolExecutor(
+        max_workers=len(intervals), mp_context=multiprocessing.get_context("spawn")
+    ))
+    tasks = [pool.submit(verify_interval, index_path, provenance, paths, identities, bounds)
+             for bounds in intervals]
+
+    def complete():
+        results = [task.result() for task in tasks]
+        if ([bounds for bounds, _ in results] != intervals
+                or sum(count for _, count in results) != total
+                or any(_file_identity(p) != seal for p, seal in identities.items())):
+            raise ValueError("text oracle coverage or input drift")
+        return total
+
+    return complete
+
+
+def verify_connection(index,manifest,bindings, *, text_workers=1):
+    if type(text_workers) is not int or not 1 <= text_workers <= 3:
+        raise ValueError("text worker count outside 1..3")
     index.row_factory=sqlite3.Row
     verify_source_declarations(index, manifest)
     provenance_path=Path(bindings['provenance_artifact']);provenance_seal=manifest['provenance_dependency']
     if provenance_path.stat().st_size!=provenance_seal['size_bytes'] or sha256_file(provenance_path)!=provenance_seal['sha256']:raise ValueError('independent snapshot-local provenance seal drift')
-    provenance=sqlite3.connect(provenance_path.as_uri()+'?mode=ro&immutable=1',uri=True)
+    provenance=open_immutable_readonly(provenance_path)
     source_files=dict(provenance.execute('SELECT relative_path,source_sha256 FROM source_file'));provenance.close()
     sources={};source_seals=[]
     for c in manifest['components']:
         key=c['source_key'];path=Path(bindings['artifacts'][key]);seal=c['artifact']
         if path.stat().st_size!=seal['size_bytes'] or sha256_file(path)!=seal['sha256'] or any(Path(str(path)+s).exists() for s in ('-wal','-shm','-journal')):
             raise ValueError('independent source artifact drift')
-        src=sqlite3.connect(path.as_uri()+'?mode=ro&immutable=1',uri=True);src.row_factory=sqlite3.Row;src.execute('PRAGMA temp_store=MEMORY');sources[key]=src
+        src=open_immutable_readonly(path);src.row_factory=sqlite3.Row;src.execute('PRAGMA temp_store=MEMORY');sources[key]=src
         source_seals.append({'source_key':key,'artifact':seal})
     nc=nt=nr=nk=0;terminal=[];family_sources={};reuse_rows=[];second_hops={'verified_indexed_targets':0,'verified_projection_reuse_targets':0,'not_index_addressable':0,'target_scope_unknown':0,'locator_not_declared_as_target_primary_native_id':0}
+    readers = ExitStack()
     try:
         verify_required_source_projections(index, manifest, sources)
-        verify_projection_counts(index)
         reader=SourceRows(sources)
+        text_checks = (_start_text_checks(readers, index, bindings, sources, text_workers)
+                       if text_workers > 1 else None)
+        verify_projection_counts(index)
         for r,got in reader.rows(index,'SELECT * FROM research_container ORDER BY id'):
             src=sources[r['source_key']]
             path=got.get('source_path',got.get('source_file_path'));ptr=got.get('pointer',got.get('source_pointer'))
@@ -385,32 +520,8 @@ def verify_connection(index,manifest,bindings):
             if got['raw_sha256']!=physical.get('raw_sha256',physical.get('raw_record_sha256')):raise ValueError('full projection reuse target raw SHA mismatch')
             second_hops['verified_projection_reuse_targets']+=1
         reuse_rows.clear()
-        for r,got in reader.rows(index,'''SELECT t.*,c.id AS __container_id,
-                c.pk_value AS __container_pk,c.occurrence_id AS __container_occurrence,
-                c.source_path AS __container_path FROM research_text t
-                LEFT JOIN research_container c ON c.id=t.container_id ORDER BY t.id'''):
-            src=sources[r['source_key']]
-            raw=got.get('raw_text',got.get('raw_cue_text'))
-            if raw!=r['raw_text'] or hashlib.sha256(raw.encode()).hexdigest()!=r['text_sha256']:raise ValueError('independent fulltext/SHA mismatch')
-            parent,field,locale=owner(src,r['source_table'],got,reader)
-            if r['__container_id'] is None:raise ValueError('independent text container missing')
-            container={'pk_value':r['__container_pk'],'occurrence_id':r['__container_occurrence'],'source_path':r['__container_path']}
-            expected_parent=container['pk_value'] if r['source_key'].split('-',1)[-1].startswith('narrative_') else container['occurrence_id']
-            if str(parent)!=expected_parent or field!=r['owner_field'] or (locale is not None and locale!=r['locale']):raise ValueError('independent owner/container/locale mismatch')
-            path=got.get('source_path',got.get('relative_path'));ptr=got.get('pointer',got.get('source_pointer'));pair=got.get('pair_ordinal')
-            if path is None and 'source_file_id' in got:
-                path=src.execute('SELECT relative_path FROM source_file WHERE id=?',(got['source_file_id'],)).fetchone()[0]
-            if r['source_table']=='text_slot':
-                loc=json.loads(got['locators_json'])
-                if len(loc)!=1:raise ValueError('Talk candidates silently selected')
-                path,ptr,pair=loc[0]['path'],loc[0]['pointer'],loc[0]['pair_ordinal']
-            elif r['source_table']=='candidate':ptr='/'+got['source_key'];pair=got['physical_ordinal']
-            elif r['source_table']=='text_candidate' and 'hash' in got:ptr='/'+str(got['hash'])
-            elif r['source_table'] in ('readable_line','subtitle_record'):path=container['source_path']
-            if path!=r['text_source_path'] or ptr!=r['text_source_pointer'] or (pair is not None and pair!=r['physical_pair_ordinal']):raise ValueError('independent text source/pair coordinates mismatch')
-            if source_files.get(path)!=r['text_source_file_sha256']:raise ValueError('text snapshot-local file checksum mismatch')
-            nt+=1
-            if nt%500000==0:print('oracle texts',nt,flush=True)
+        if text_checks is None:
+            nt = _check_text_rows(index, reader, source_files)
         for r,got in reader.rows(index,'''SELECT r.*,c.id AS __container_id,
                 c.pk_value AS __container_pk,c.occurrence_id AS __container_occurrence,
                 COALESCE(k.n,0) AS __candidate_count FROM research_relation r
@@ -495,8 +606,11 @@ def verify_connection(index,manifest,bindings):
                 for row in src.execute(f'SELECT * FROM "{table}" ORDER BY '+','.join('"'+x+'"' for x in ordered)):
                     h.update(canon(dict(row)).encode()+b'\n');n+=1
                 terminal.append({'source_key':a['source_key'],'table':table,'kind':a['projection_kind'],'source_rows':n,'rowset_sha256':h.hexdigest(),'research_rows':a['indexed_count'],'qualification':a['status']})
+        if text_checks is not None:
+            nt = text_checks()
         return {'status':'PASS_COMPLETE_SOURCE_ROWSETS','containers':nc,'texts':nt,'relations':nr,'candidates':nk,'full_relation_candidate_scope_rowsets':terminal,'source_seals':source_seals,'second_hops':second_hops,'representative_checks_not_used_as_denominator_proof':True}
     finally:
+        readers.close()
         for src in sources.values():src.close()
 
 

@@ -333,6 +333,77 @@ def test_build_threads_are_explicit_and_do_not_change_query_budget(tmp_path, syn
     assert report['config']['model']['threads'] == 2
 
 
+def test_windows_multithread_batch_is_recorded_and_independently_verified(
+    tmp_path, synthetic_model, monkeypatch
+):
+    monkeypatch.setattr(builder, "sys", SimpleNamespace(platform="win32"))
+    index, cache, scope = inputs(tmp_path)
+    output = tmp_path / "overlay"
+    report = builder.build(index, output, cache, scope_path=scope,
+                           available_allocated_bytes=3_000_000_000, embedding_threads=8)
+    assert report["build_parameters"]["batch_size"] == 16
+    assert report["embedding_batching"]["batch_size"] == 16
+    assert verify(index, output)["status"] == "PASS"
+
+
+def test_qualifying_index_may_overlap_only_current_in_memory_inference(tmp_path, synthetic_model):
+    index, cache, scope = inputs(tmp_path)
+    before = sha256_file(index)
+    with sqlite3.connect(index) as db:
+        pending = builder.PendingEmbeddings(db, tmp_path / "recipe.json", cache, 4)
+        assert db.row_factory is None and not db.in_transaction
+    try:
+        pending.future.result(timeout=10)
+        assert not list(tmp_path.rglob("vectors.npy"))
+        assert sha256_file(index) == before
+        serial = builder.build(index, tmp_path / "serial", cache, scope_path=scope,
+                               available_allocated_bytes=3_000_000_000, embedding_threads=4)
+        result = builder.build(index, tmp_path / "overlap", cache, scope_path=scope,
+                               available_allocated_bytes=3_000_000_000, embedding_threads=4, pending=pending)
+        assert verify(index, tmp_path / "overlap")["status"] == "PASS"
+        assert result["build_parameters"]["overlapped_index_verification"] is True
+        assert result["input_rowset_sha256"] == serial["input_rowset_sha256"]
+        assert result["vectors_sha256"] == serial["vectors_sha256"]
+        assert result["config"] == serial["config"]
+        assert pending.stop.is_set() and pending.values is None
+    finally:
+        pending.close()
+
+
+@pytest.mark.parametrize("mutation", ["text", "order", "threads", "recipe", "cancelled"])
+def test_pending_inference_rejects_drift_or_cancellation(tmp_path, synthetic_model, mutation):
+    index, cache, scope = inputs(tmp_path)
+    with sqlite3.connect(index) as db:
+        pending = builder.PendingEmbeddings(db, tmp_path / "recipe.json", cache, 4)
+    try:
+        texts, threads = list(pending.inputs), 4
+        selection = json.loads(scope.read_text())
+        if mutation == "text":
+            texts[0] += "变"
+        elif mutation == "order":
+            texts.reverse()
+            assert texts != pending.inputs
+        elif mutation == "threads":
+            threads += 1
+        elif mutation == "recipe":
+            selection["window_stride"] -= 1
+        else:
+            pending.close()
+        with pytest.raises(ValueError, match="input drift"):
+            pending.consume(texts, None, cache, threads, selection)
+        assert not list(tmp_path.rglob("vectors.npy"))
+    finally:
+        pending.close()
+
+
+def test_pending_inference_never_reads_uncommitted_rows(tmp_path, synthetic_model):
+    index, cache, _ = inputs(tmp_path)
+    with sqlite3.connect(index) as db:
+        db.execute("BEGIN")
+        with pytest.raises(ValueError, match="uncommitted"):
+            builder.PendingEmbeddings(db, tmp_path / "recipe.json", cache, 4)
+
+
 def test_independent_oracle_rejects_resealed_missing_source_window(
     tmp_path, synthetic_model
 ):

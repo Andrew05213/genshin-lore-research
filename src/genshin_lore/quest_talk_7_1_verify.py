@@ -13,6 +13,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from .platform_io import ordered_file_bytes
 from .sealed_sqlite import open_immutable_readonly
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -284,17 +285,16 @@ def verify(source_root: Path, scope_path: Path, artifact: Path, build_report: di
             require(release[field] == value, "release " + field)
         run = release["ingest_run_id"]
         required_sources = quest_set | talk_set | {MAIN}
-        seen_sources = set()
-        for row in conn.execute("SELECT * FROM source_file ORDER BY path"):
-            path = row["path"]
-            require(path in required_sources and path not in seen_sources, "source file extra or duplicate")
-            seen_sources.add(path)
-            raw = (root / path).read_bytes()
+        source_rows = iter(conn.execute("SELECT * FROM source_file ORDER BY path"))
+        # Read paths from the pinned tree, never from an unverified database.
+        for path, raw in ordered_file_bytes(root, sorted(required_sources)):
+            row = next(source_rows, None)
+            require(row is not None and row["path"] == path, "source file extra, duplicate or missing")
             blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
             kind = "quest" if path in quest_set else "talk" if path in talk_set else "main_quest"
             require(blob == blobs[path], "source Git blob differs from pinned tree")
             require((row["snapshot_id"], row["kind"], row["git_blob_sha1"], row["sha256"], row["size_bytes"], row["raw_bytes"]) == (SNAPSHOT, kind, blob, hash_bytes(raw), len(raw), raw), "source file physical bytes/provenance")
-        require(seen_sources == required_sources, "source file omissions")
+        require(next(source_rows, None) is None, "source file extra or duplicate")
 
         containers = {}
         children = {}
@@ -307,9 +307,8 @@ def verify(source_root: Path, scope_path: Path, artifact: Path, build_report: di
         source_states = Counter()
         observed_signatures = {"quest": set(), "talk": set()}
 
-        def put_container(path, pointer, kind, mapping, native, raw_value):
+        def put_container(path, pointer, kind, mapping, native, raw):
             cid = ident("qt71-container", run, path, pointer)
-            raw = (root / path).read_bytes() if pointer == "/" else enc(raw_value).encode()
             require(cid not in containers, "container identity collision")
             containers[cid] = (run, path, pointer, kind, mapping, None if native is None else str(native), hash_bytes(raw))
             if kind in ("talk_root", "mapping_unresolved") and native is not None:
@@ -334,8 +333,8 @@ def verify(source_root: Path, scope_path: Path, artifact: Path, build_report: di
             require(rid not in refs, "reference identity collision")
             refs[rid] = (cid, run, ref["pointer"], kind, str(ref["native_id"]), enc(ref["raw"]))
 
-        for path in quest_paths:
-            doc = json.loads((root / path).read_bytes().decode("utf-8-sig"))
+        for path, source_bytes in ordered_file_bytes(root, quest_paths):
+            doc = json.loads(source_bytes.decode("utf-8-sig"))
             signature = root_signature_digest(doc)
             require(signature in signatures["quest"], "unregistered pinned Quest root signature")
             observed_signatures["quest"].add(signature)
@@ -344,7 +343,7 @@ def verify(source_root: Path, scope_path: Path, artifact: Path, build_report: di
                 source_states["quest_child_field_absent"] += 1
             if (game_version == "7.2" and "talks" not in doc) or (game_version == "7.1" and "id" in doc and "DLLABGGCEBM" not in doc and ("JIJKODHIEED" in doc or child_field is None)):
                 source_states["quest_reference_field_absent"] += 1
-            cid = put_container(path, "/", "quest_root", f"{game_version}-versioned", native, doc)
+            cid = put_container(path, "/", "quest_root", f"{game_version}-versioned", native, source_bytes)
             for ordinal, child in enumerate(physical_children):
                 pointer = f"/{child_field}/{ordinal}"
                 raw = enc(child)
@@ -352,18 +351,18 @@ def verify(source_root: Path, scope_path: Path, artifact: Path, build_report: di
             for ref in references:
                 put_ref(path, cid, ref, "quest_to_talk")
             for field, mapping, embedded_nodes in embedded:
-                eid = put_container(path, "/" + field, "embedded_dialogue", mapping, None, doc[field])
+                eid = put_container(path, "/" + field, "embedded_dialogue", mapping, None, enc(doc[field]).encode())
                 for node in embedded_nodes:
                     put_node(path, eid, node)
-        for path in talk_paths:
-            doc = json.loads((root / path).read_bytes().decode("utf-8-sig"))
+        for path, source_bytes in ordered_file_bytes(root, talk_paths):
+            doc = json.loads(source_bytes.decode("utf-8-sig"))
             signature = root_signature_digest(doc)
             require(signature in signatures["talk"], "unregistered pinned Talk root signature")
             observed_signatures["talk"].add(signature)
             kind, mapping, native, physical_nodes_list, references = decode_talk_source(doc, old_contract, game_version)
             if kind == "talk_root" and native is None:
                 source_states["talk_root_no_native_id"] += 1
-            cid = put_container(path, "/", kind, mapping, native, doc)
+            cid = put_container(path, "/", kind, mapping, native, source_bytes)
             for node in physical_nodes_list:
                 put_node(path, cid, node)
             for ref in references:

@@ -6,6 +6,7 @@ creation is no-clobber. A/B are invoked separately for the storage gate.
 from __future__ import annotations
 
 import argparse
+from functools import partial
 import hashlib
 import json
 import sqlite3
@@ -17,6 +18,7 @@ from pathlib import Path
 from genshin_lore import research_index as old
 from genshin_lore.research71_candidate_adapters import SPECS, VERSION, adapt, character
 from genshin_lore.research71_candidate_relations import project, record_unsupported
+from genshin_lore.sealed_sqlite import open_immutable_readonly
 from scripts.build_support import require_success
 from scripts.builders import research_staging as staging
 
@@ -38,7 +40,7 @@ def write(path, value):
 
 
 def source(path):
-    db = sqlite3.connect(path.resolve().as_uri()+"?mode=ro&immutable=1", uri=True)
+    db = open_immutable_readonly(path)
     db.row_factory = sqlite3.Row
     return db
 
@@ -201,14 +203,34 @@ def project_component(src, out, component, r0, counts, *, corpus_path):
     return cs,ts,rs,ks
 
 
-def run_oracle(db, manifest, bindings):
+def run_oracle(db, manifest, bindings, *, text_workers=1):
     import runpy
-    return runpy.run_path(str(ROOT/'scripts/validators/research_dataset.py'))['verify_connection'](db, manifest, bindings)
+    verify = runpy.run_path(str(ROOT/'scripts/validators/research_dataset.py'))['verify_connection']
+    return verify(db, manifest, bindings, text_workers=text_workers)
 
 
-def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, reports_dir, compact=False):
+def _durable_oracle(path, manifest, bindings, cache_kib, text_workers):
+    final = open_immutable_readonly(path)
+    try:
+        if text_workers > 1:
+            final.execute(f"PRAGMA cache_size=-{cache_kib}")
+            return run_oracle(final, manifest, bindings, text_workers=text_workers)
+        return run_oracle(final, manifest, bindings)
+    finally:
+        final.close()
+
+
+def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, reports_dir, compact=False,
+          on_committed_texts=None, index_jobs=1):
     if type(compact) is not bool:
         raise ValueError('compact must be a boolean')
+    if type(index_jobs) is not int or index_jobs not in (1, 3, 4, 6):
+        raise ValueError('index_jobs must be 1, 3, 4 or 6')
+    cache_kib = staging.PARALLEL_CACHE_KIB if index_jobs > 1 else staging.CACHE_KIB
+    # The parent verifies coverage, containers and relations in its own slot.
+    paired = index_jobs == 6 and not compact
+    text_workers = 2 if paired else max(1, min(3, index_jobs - 1))
+    verify = partial(run_oracle, text_workers=text_workers) if index_jobs > 1 else run_oracle
     output = Path(output).absolute()
     corpus_path = Path(corpus_path)
     reports_dir = Path(reports_dir)
@@ -224,9 +246,10 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
         diagnostic = staging.Diagnostics(reports_dir, output.stem)
         diagnostic.record('staging_created', database=str(path), output=str(output),
             available_allocated_bytes=available_allocated_bytes)
-        out = staging.connect(path, available_allocated_bytes, image_copies=2 if compact else 1)
+        out = staging.connect(path, available_allocated_bytes, image_copies=2 if compact else 1,
+                              cache_kib=cache_kib)
         out.executescript(old.TABLE_SCHEMA)
-        diagnostic.record('connection_policy', cache_kib=staging.CACHE_KIB,
+        diagnostic.record('connection_policy', cache_kib=cache_kib, index_jobs=index_jobs,
             temp_cache_kib=staging.TEMP_CACHE_KIB, temp_store='FILE', mmap_bytes=0,
             max_page_count=out.execute('PRAGMA max_page_count').fetchone()[0],
             page_size=out.execute('PRAGMA page_size').fetchone()[0],
@@ -256,6 +279,14 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
                 seconds=component_seconds[key], containers=cs, texts=ts, relations=rs,
                 candidates=ks, database_bytes=staging.database_bytes(out))
         phase_seconds['projection_with_input_seal_checks']=time.perf_counter()-phase_started
+        if on_committed_texts is not None:
+            # The last component committed all text rows. Only the strings
+            # leave this thread. Index construction and both full-source
+            # oracles must still succeed before vectors can be published.
+            phase = 'collect_embedding_inputs'
+            phase_started = time.perf_counter()
+            on_committed_texts(out)
+            phase_seconds[phase] = time.perf_counter() - phase_started
         phase = 'query_indexes'
         phase_started=time.perf_counter()
         out.executescript(old.QUERY_INDEX_SCHEMA)
@@ -272,7 +303,25 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
         diagnostic.record('oracle_start', database_bytes=staging.database_bytes(out))
         print('independent complete source oracle starting',flush=True)
         phase_started=time.perf_counter()
-        oracle_result = run_oracle(out,manifest,bindings)
+        if paired:
+            # No VACUUM or other writes remain. Both complete passes can read
+            # this committed, fsynced image at once, with two text readers per
+            # pass. Seal it across both passes AND the writer's close.
+            import multiprocessing
+            from concurrent.futures import ProcessPoolExecutor
+            if out.in_transaction:
+                raise ValueError("paired oracles require committed rows")
+            staging.fsync_file(path)
+            paired_sha = old.sha256_file(path)
+            if any(Path(str(path)+s).exists() for s in ('-wal','-shm','-journal')):
+                raise ValueError('committed Research image has SQLite sidecars')
+            diagnostic.record('final_image_oracle_start', database_bytes=staging.database_bytes(out))
+            with ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context("spawn")) as pool:
+                durable = pool.submit(_durable_oracle, path, manifest, bindings, cache_kib, text_workers)
+                oracle_result = verify(out, manifest, bindings)
+                final_oracle = durable.result()
+        else:
+            oracle_result = verify(out,manifest,bindings)
         phase_seconds['independent_source_oracle']=time.perf_counter()-phase_started
         # Legacy filename retained for consumers. This report now describes
         # disk staging, and is durable BEFORE capacity checking or VACUUM.
@@ -297,23 +346,22 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
         staging.write_json(reports_dir/f'index-capacity-{output.stem}.json', capacity)
         if exact_bytes+16*1024**2>available_allocated_bytes:
             raise RuntimeError(f'hard storage gate: index {exact_bytes} B + 16 MiB publication reserve exceeds available {available_allocated_bytes} B')
-        # Verify the durable final image through a fresh read-only connection,
-        # including when no compaction is requested. No source checks skipped.
+        # Compaction always requires a new pass on the rewritten image.
         out.close();out=None
         staging.fsync_file(path)
         image_sha=old.sha256_file(path)
         if any(Path(str(path)+s).exists() for s in ('-wal','-shm','-journal')):
             raise ValueError('final Research image has SQLite sidecars')
         phase = 'final_image_oracle'
-        diagnostic.record('post_vacuum_oracle_start' if compact else 'final_image_oracle_start', database_bytes=exact_bytes)
         phase_started=time.perf_counter()
-        final = sqlite3.connect(path.resolve().as_uri()+'?mode=ro&immutable=1',uri=True)
-        try:
-            final.execute('PRAGMA query_only=ON')
-            final_oracle = run_oracle(final,manifest,bindings)
-        finally:
-            final.close()
-        phase_seconds['final_image_independent_oracle']=time.perf_counter()-phase_started
+        if paired:
+            if image_sha != paired_sha:
+                raise ValueError("paired Research image changed during verification")
+            phase_seconds['paired_independent_oracles'] = phase_seconds.pop('independent_source_oracle')
+        else:
+            diagnostic.record('post_vacuum_oracle_start' if compact else 'final_image_oracle_start', database_bytes=exact_bytes)
+            final_oracle = _durable_oracle(path, manifest, bindings, cache_kib, text_workers)
+            phase_seconds['final_image_independent_oracle']=time.perf_counter()-phase_started
         require_success(final_oracle)
         if old.sha256_file(path)!=image_sha or any(Path(str(path)+s).exists() for s in ('-wal','-shm','-journal')):
             raise ValueError('final Research image changed during verification')

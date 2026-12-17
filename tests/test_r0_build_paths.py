@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sqlite3
+import stat
 from types import SimpleNamespace
 
 import pytest
@@ -63,6 +64,56 @@ def test_actual_rebuild_r0_default_temp_and_independent_oracle(real_job):
     assert real_job.checks and (directory/'verified.json').is_file()
     with sqlite3.connect(directory/'artifact.sqlite') as db:
         assert db.execute("SELECT count(*) FROM physical_occurrence p JOIN source_file s USING(source_file_id) WHERE s.root='TextMap'").fetchone()[0]==2
+
+
+def test_late_malformed_json_rolls_back_partial_physical_rows(real_job):
+    malformed = real_job.job.source/'BinOutput/late-invalid.json'
+    malformed.write_bytes(b'[{"id":1},{"id":2}, nope]')
+    real_job.job.r0()
+    with sqlite3.connect(real_job.job.path('r0')) as db:
+        file_row = db.execute(
+            "SELECT parse_status,layout,record_status,occurrence_count "
+            "FROM source_file WHERE relative_path=?", ('BinOutput/late-invalid.json',)
+        ).fetchone()
+        assert file_row == ('unparsed_container','json_parse_failed','unparsed_container',0)
+        assert db.execute(
+            "SELECT COUNT(*) FROM physical_occurrence WHERE source_file_id="
+            "(SELECT source_file_id FROM source_file WHERE relative_path=?)",
+            ('BinOutput/late-invalid.json',)
+        ).fetchone()[0] == 0
+    # The independent verifier completed during build and independently
+    # classified this malformed file as file-only evidence.
+    verified = json.loads((real_job.job.output/'r0/verify.json').read_text())
+    assert verified['status'] == 'PASS'
+
+
+@pytest.mark.parametrize('kind',['root','directory','file'])
+def test_source_inventory_rejects_nonregular_or_junction_entries(real_job,monkeypatch,kind):
+    import genshin_lore.batch_m3_physical as module
+    if kind=='root':
+        entry=real_job.job.source/'BinOutput'
+        original=Path.is_junction
+        monkeypatch.setattr(Path,'is_junction',lambda self: self==entry or original(self))
+        expected='fixed source root is unavailable'
+    elif kind=='directory':
+        entry=real_job.job.source/'BinOutput/junction'
+        entry.mkdir()
+        original=Path.is_junction
+        monkeypatch.setattr(Path,'is_junction',lambda self: self==entry or original(self))
+        expected='symlink directory'
+    else:
+        entry=real_job.job.source/'BinOutput/not-regular.json'
+        entry.write_text('[]',encoding='utf-8')
+        original=Path.lstat
+        def fake_lstat(self):
+            if self==entry:
+                from types import SimpleNamespace
+                return SimpleNamespace(st_mode=stat.S_IFLNK)
+            return original(self)
+        monkeypatch.setattr(Path,'lstat',fake_lstat)
+        expected='non-regular file'
+    with pytest.raises(module.BatchM3PhysicalError,match=expected):
+        list(module._iter_source_files(real_job.job.source,('BinOutput',)))
 
 
 @pytest.mark.parametrize('kind',['canonical','inventory'])
@@ -191,8 +242,9 @@ def test_standalone_r0_oracle_rejects_changes_during_verification(real_job, monk
     original = oracle.scan
     changed = []
 
-    def drift(path, relative):
-        expected = original(path, relative)
+    def drift(path, relative, *, raw):
+        assert raw == path.read_bytes()
+        expected = original(path, relative, raw=raw)
         if not changed:
             if mutation == 'artifact':
                 with artifact.open('ab') as stream:

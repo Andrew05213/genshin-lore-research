@@ -17,6 +17,7 @@ def source_pin(snapshot):
 R0_IMPLEMENTATION_PATHS = (
     'src/genshin_lore/batch_m3_physical.py',
     'src/genshin_lore/batch_m0_baseline.py',
+    'recipes/textmap-layout-7.2.json',
 )
 
 

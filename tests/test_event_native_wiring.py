@@ -115,7 +115,8 @@ def test_event_native_stages_use_own_metadata_and_real_completion_contracts(tmp_
             return fake
 
         def scope_command(argv,**kwargs):
-            assert Path(argv[1]).name == 'native_book_music_scope.py'
+            assert argv[1:3] == ["-X", "utf8"]
+            assert Path(argv[3]).name == 'native_book_music_scope.py'
             assert Path(argv[argv.index('--message-runtime')+1]) == job.metadata_path(
                 'manifests/native-archive-7.1/message-runtime-v1.json')
             Path(argv[argv.index('--output')+1]).write_text('{}')
@@ -123,8 +124,16 @@ def test_event_native_stages_use_own_metadata_and_real_completion_contracts(tmp_
         monkeypatch.setattr(driver,'module',module)
         with monkeypatch.context() as command_patch:
             command_patch.setattr(driver.subprocess,'run',scope_command)
-            job.events()
-            job.native()
+            if arm == 'a':
+                job.events()
+                job.native()
+            else:
+                # No implicit Event 12 / Native bulk dependency for 21 or 26.
+                job.event_sources()
+                job.native_high_value()
+                job.native_successor()
+                job.event_quest()
+                job.native_base()
         for name in ('event_13','event_16','event_18','native_successor','native_high_value'):
             receipt = json.loads((job.output/name/'verified.json').read_text())
             result = json.loads((job.output/name/'verify.json').read_text())

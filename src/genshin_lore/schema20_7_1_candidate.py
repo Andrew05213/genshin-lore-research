@@ -13,6 +13,7 @@ import subprocess
 from pathlib import Path
 
 from .db import Database
+from .sealed_sqlite import open_immutable_readonly
 from .m3_7_1_provider_integration import historical_status
 from .research_index import sha256_file
 from .schema20_7_1_guards import install as install_guards, CONTRACT as GUARD_CONTRACT
@@ -35,7 +36,7 @@ def identity(*parts):
 
 
 def readonly(path):
-    db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+    db = open_immutable_readonly(path)
     db.row_factory = sqlite3.Row
     return db
 
@@ -107,6 +108,7 @@ def build(source: Path, output: Path, *, include_special=False, metadata_root=No
             conn = db.conn
             install_guards(conn)
             conn.execute("PRAGMA journal_mode=DELETE")
+            conn.execute("PRAGMA cache_size=-262144")
             # Freeze deterministic lifecycle metadata, not evidence timestamps.
             conn.execute("UPDATE schema_migration SET applied_at=?", (STAMP,))
             conn.execute("INSERT INTO source_catalog VALUES(?,?,?,?)", ("anime-game-data", "primary", "https://github.com/Dimbreath/AnimeGameData", "upstream source evidence"))

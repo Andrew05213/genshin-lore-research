@@ -8,6 +8,24 @@ from scripts.build_support import pipeline_identity, code_scope, RECEIPT_CONTRAC
 from test_build_trust import job, builder
 
 
+def test_parallel_code_seals_are_fresh_ordered_and_fail_closed(tmp_path, monkeypatch):
+    from scripts import build_support as support
+
+    paths = {f"file-{i}": tmp_path / f"{i}.py" for i in reversed(range(45))}
+    for name, path in paths.items():
+        path.write_text(name, encoding="utf-8")
+    expected = {name: support.file_seal(path) for name, path in paths.items()}
+    monkeypatch.setattr(support.sys, "platform", "win32")
+    assert list(support._implementation_seals(paths).items()) == list(expected.items())
+    paths["file-30"].write_text("changed", encoding="utf-8")
+    assert support._implementation_seals(paths)["file-30"] != expected["file-30"]
+    paths["file-29"].unlink()
+    paths["file-1"].unlink()
+    with pytest.raises(FileNotFoundError) as problem:
+        support._implementation_seals(paths)
+    assert Path(problem.value.filename) == paths["file-29"]
+
+
 def scoped_job(tmp_path):
     result = job(tmp_path)
     root = result.identity_root

@@ -15,6 +15,7 @@ from typing import Any
 
 from .batch_m1_textmap import iter_textmap_pairs
 from .batch_m5c_projection import _iter_array
+from .sealed_sqlite import open_immutable_readonly
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -326,7 +327,7 @@ def verify(source_root: str | Path, family: str, artifact_path: str | Path, *, c
         "research_accepted": False, "logical_identity_created": False,
     }
     expected["release"].append((1, _json(release)))
-    conn = sqlite3.connect(f"file:{artifact}?mode=ro", uri=True)
+    conn = open_immutable_readonly(artifact)
     try:
         if conn.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("SQLite integrity failure")

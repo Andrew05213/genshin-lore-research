@@ -192,7 +192,8 @@ def pipeline(output, source_version="7.1"):
         receipt = output/key/'verified.json'
         components.append({'source_key':key,'family':family,'adapter':mode,
             'contract':'synthetic-contract','parser':'synthetic-parser-'+arm,'run':'synthetic-run-'+arm,
-            'artifact':seal(path),'runtime_manifest':str(receipt),'runtime_manifest_sha256':seal(receipt)['sha256']})
+            'artifact':seal(path),'runtime_manifest':f'../{key}/verified.json' if source_version == '7.2' else str(receipt),
+            'runtime_manifest_sha256':seal(receipt)['sha256']})
     write(bundle, {'components':components,'product_accepted':False})
     manifest = {'corpus_ref':'synthetic-'+arm,'snapshot':{'id':job.snapshot,'version':source_version},
         'components':components,'adapter_registry':'research-explicit-adapters-v2',
@@ -207,7 +208,8 @@ def pipeline(output, source_version="7.1"):
     reports = output/'index-oracles'
     inputs = job.dependency_inputs('core','tips')+[provenance,corpus,bundle,output/'bindings.json']
     job.task('research_index',lambda p:build(manifest,bindings,p,100_000_000,
-        corpus_path=corpus,reports_dir=reports),
+        corpus_path=corpus,reports_dir=reports,
+        index_jobs=(6 if source_version == '7.2' else 4) if output.name == 'b' else 1),
         lambda p,_:json.loads((reports/f'index-memory-oracle-{p.stem}.json').read_text()),inputs=inputs)
     with sqlite3.connect(job.path('research_index')) as db:
         counts = {t:db.execute('SELECT COUNT(*) FROM '+t).fetchone()[0] for t in
@@ -229,7 +231,7 @@ def pipeline(output, source_version="7.1"):
 @pytest.mark.parametrize('source_version', ['7.1', '7.2'])
 @pytest.mark.parametrize('utf8_mode', ['1', '0'])
 def test_actual_index_oracle_receipt_and_mcp_read_from_two_outputs(tmp_path, utf8_mode, source_version):
-    work = tmp_path / '中文 space'
+    work = tmp_path / '中文 space # 100%'
     work.mkdir()
     outputs = [pipeline(work/arm, source_version) for arm in ('a','b')]
 

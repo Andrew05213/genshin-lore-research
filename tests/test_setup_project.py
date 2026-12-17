@@ -1,5 +1,6 @@
 """Installer orchestration uses synthetic paths only; never downloads game data."""
 
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -10,6 +11,47 @@ from types import SimpleNamespace
 import pytest
 
 from scripts import setup_project as setup
+
+
+def test_release_history_plan_contains_only_pinned_file_identities(tmp_path):
+    plan = setup.history_plan(setup.ROOT)
+    assert set(plan) == {'contract', 'commit', 'tree', 'source', 'files'}
+    assert len(plan['files']) == 43
+    assert all(set(entry) == {'blob', 'sha256'} for entry in plan['files'].values())
+    plan['files']['../other'] = {}
+    with pytest.raises(ValueError, match='sparse checkout plan'):
+        setup.checkout(tmp_path / 'destination', setup.HISTORY, setup.HISTORY_TREE, history=plan)
+    assert not (tmp_path / 'destination').exists()
+
+
+def test_sparse_checkout_leaves_unrelated_files_out_and_rechecks_bytes(tmp_path, monkeypatch):
+    repo = tmp_path / 'synthetic'
+    repo.mkdir()
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(repo), *args], text=True).strip()
+    git('init')
+    git('config', 'uploadpack.allowFilter', 'true')
+    name = 'TextMap/example.json'
+    (repo / 'TextMap').mkdir()
+    (repo / name).write_bytes(b'{}')
+    (repo / 'other.json').write_bytes(b'[]')
+    git('add', '.')
+    git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false',
+        'commit', '-m', 'synthetic')
+    commit, tree = git('rev-parse', 'HEAD'), git('rev-parse', 'HEAD^{tree}')
+    plan = {'files': {name: {'blob': git('rev-parse', 'HEAD:' + name),
+                             'sha256': hashlib.sha256(b'{}').hexdigest()}}}
+    monkeypatch.setattr(setup, 'UPSTREAM', repo.as_uri())
+    monkeypatch.setattr(setup, 'HISTORY', commit)
+    monkeypatch.setattr(setup, 'HISTORY_TREE', tree)
+    monkeypatch.setattr(setup, 'history_plan', lambda _: plan)
+    target = tmp_path / 'history'
+    setup.checkout(target, commit, tree, history=plan)
+    assert (target / name).read_bytes() == b'{}' and not (target / 'other.json').exists()
+    plan['files'][name]['sha256'] = '0' * 64
+    with pytest.raises(ValueError, match='checksum mismatch'):
+        setup.checkout(target, commit, tree, history=plan)
+    assert (target / name).read_bytes() == b'{}'
 
 
 def test_project_config_round_trip_backup_and_idempotence(tmp_path):

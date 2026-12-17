@@ -1,6 +1,7 @@
 """Small, explicit qualification rules for local build stages."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from fnmatch import fnmatchcase
 from importlib.metadata import PackageNotFoundError, version
@@ -77,6 +78,16 @@ def code_scope(root, stage):
     return selected, policy
 
 
+def _implementation_seals(paths):
+    """Read all selected files afresh on both sides of every stage."""
+    if sys.platform != 'win32' or len(paths) < 32:
+        return {name: file_seal(path) for name, path in paths.items()}
+    # Windows file-open latency dominates the hundreds of small code and
+    # contract files. map preserves inventory order, including the first error.
+    with ThreadPoolExecutor(max_workers=4, thread_name_prefix='code-seal') as pool:
+        return dict(zip(paths, pool.map(file_seal, paths.values()), strict=True))
+
+
 def pipeline_identity(root, source, history, *, inputs=(), parameters=None):
     """Stage-scoped code plus full source/input/environment/report bindings."""
     root = Path(root).resolve()
@@ -89,7 +100,7 @@ def pipeline_identity(root, source, history, *, inputs=(), parameters=None):
                 if any(c in directory for c in '*?['):
                     raise ValueError('build ownership requires explicit directories')
                 patterns.setdefault(directory, []).append((name, filename))
-    files = {}
+    paths = {}
     for directory, pattern in (("src", "*.py"), ("scripts", "*.py"), ("schemas", "*.sql"),
                                ("migrations", "*.sql"), ("recipes", "*.json"),
                                ("manifests", "*.json")):
@@ -101,10 +112,11 @@ def pipeline_identity(root, source, history, *, inputs=(), parameters=None):
             if len(owners) > 1:
                 raise ValueError('overlapping build code ownership: '+relative)
             if selected is None or not owners or owners[0] in selected:
-                files[relative] = file_seal(path)
+                paths[relative] = path
     for name in ("pyproject.toml", "requirements-build.txt"):
         if (root/name).is_file():
-            files[name] = file_seal(root/name)
+            paths[name] = root/name
+    files = _implementation_seals(paths)
     declared = {str(Path(path).resolve()): file_seal(path) for path in inputs}
     return {"contract": RECEIPT_CONTRACT, "implementation_and_contracts": files,
             "code_scope": sorted(selected) if selected is not None else 'conservative_full',

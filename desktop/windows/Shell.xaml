@@ -1,0 +1,323 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Genshin Lore Research"
+ Width="930" Height="670" MinWidth="710" MinHeight="510"
+ WindowStartupLocation="CenterScreen" Background="#F7F7F3"
+ FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Foreground="#193339"
+ TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="10"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ScrollBar">
+      <Track Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+       <Track.DecreaseRepeatButton>
+        <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+       </Track.DecreaseRepeatButton>
+       <Track.Thumb>
+        <Thumb MinHeight="26" Background="#B1C3BB">
+         <Thumb.Template>
+          <ControlTemplate TargetType="Thumb">
+           <Border x:Name="Grip" Width="6" HorizontalAlignment="Center" Background="{TemplateBinding Background}" CornerRadius="3"/>
+           <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#62958A"/></Trigger>
+           </ControlTemplate.Triggers>
+          </ControlTemplate>
+         </Thumb.Template>
+        </Thumb>
+       </Track.Thumb>
+       <Track.IncreaseRepeatButton>
+        <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+       </Track.IncreaseRepeatButton>
+      </Track>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Expander">
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Expander">
+      <StackPanel>
+       <ToggleButton HorizontalContentAlignment="Left" Content="{TemplateBinding Header}" Cursor="Hand"
+                     IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+        <ToggleButton.Template>
+         <ControlTemplate TargetType="ToggleButton">
+          <DockPanel Background="Transparent" MinHeight="34">
+           <Path x:Name="Chevron" Data="M1,1 L6,6 1,11" Stroke="#336F63" StrokeThickness="1.8" Margin="5,0,12,0"
+                 StrokeLineJoin="Round" VerticalAlignment="Center" RenderTransformOrigin=".5,.5"/>
+           <ContentPresenter VerticalAlignment="Center" TextElement.Foreground="#29594F"/>
+          </DockPanel>
+          <ControlTemplate.Triggers>
+           <Trigger Property="IsChecked" Value="True">
+            <Setter TargetName="Chevron" Property="RenderTransform"><Setter.Value><RotateTransform Angle="90"/></Setter.Value></Setter>
+           </Trigger>
+          </ControlTemplate.Triggers>
+         </ControlTemplate>
+        </ToggleButton.Template>
+       </ToggleButton>
+       <ContentPresenter x:Name="More" Visibility="Collapsed" Margin="0,4,0,0"/>
+      </StackPanel>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsExpanded" Value="True"><Setter TargetName="More" Property="Visibility" Value="Visible"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#506A63"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Border x:Name="Tab" Background="Transparent" CornerRadius="6" Padding="3,6"
+              BorderBrush="Transparent" BorderThickness="1">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Tab" Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="#126357"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+       </Trigger>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="BorderBrush" Value="#659C90"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tab" Property="BorderBrush" Value="#AB7729"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Tab" Property="Opacity" Value="0.76"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="20,10"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Background" Value="#E6ECE8"/><Setter Property="Foreground" Value="#264B47"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Shape" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}"
+       BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9">
+       <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="Tag" Value="choice"><Setter TargetName="Shape" Property="CornerRadius" Value="13"/></Trigger>
+       <Trigger Property="Tag" Value="compact"><Setter TargetName="Shape" Property="CornerRadius" Value="6"/></Trigger>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shape" Property="BorderBrush" Value="#659C90"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Shape" Property="Opacity" Value="0.76"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Shape" Property="BorderBrush" Value="#AB7729"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Shape" Property="Opacity" Value="0.48"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style x:Key="FieldFrame" TargetType="Border">
+   <Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="10"/>
+   <Setter Property="BorderBrush" Value="#CCD8D2"/><Setter Property="BorderThickness" Value="1"/>
+   <Style.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter Property="BorderBrush" Value="#82A69B"/></Trigger>
+    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#137369"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="Editor" TargetType="Control">
+   <Setter Property="Padding" Value="12,9"/><Setter Property="BorderBrush" Value="#CCD8D2"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="Background" Value="White"/>
+   <Setter Property="MinHeight" Value="42"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Foreground" Value="#1C3738"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Control">
+      <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}"
+              BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="10">
+       <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden"
+                     VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#82A69B"/></Trigger>
+       <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#137369"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value=".65"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="TextBox" BasedOn="{StaticResource Editor}">
+   <Setter Property="SelectionBrush" Value="#459687"/><Setter Property="CaretBrush" Value="#14665D"/>
+  </Style>
+  <ControlTemplate x:Key="ModelList" TargetType="Control">
+   <Grid x:Name="Anchor">
+    <Border Style="{StaticResource FieldFrame}">
+     <DockPanel>
+      <Button Name="OpenList" DockPanel.Dock="Right" Width="36" Margin="3" Focusable="False" Tag="compact"
+              Background="Transparent" Padding="4" ToolTip="搜索并选择模型" AutomationProperties.Name="搜索并选择模型">
+       <Path Data="M0,0 L5,5 10,0" Stroke="#236F64" StrokeThickness="1.7" StrokeLineJoin="Round"/>
+      </Button>
+      <TextBox Name="ModelName" BorderThickness="0" Background="Transparent"
+               MinHeight="40" Padding="12,8" AutomationProperties.Name="模型名称"/>
+     </DockPanel>
+    </Border>
+    <Popup Name="Choices" Placement="Bottom" AllowsTransparency="True" StaysOpen="False"
+           PlacementTarget="{Binding ElementName=Anchor}">
+     <Border Width="{Binding ActualWidth, ElementName=Anchor}" Background="White" BorderBrush="#96B9AE"
+             BorderThickness="1" CornerRadius="10" Padding="6" Margin="0,3">
+      <DockPanel KeyboardNavigation.TabNavigation="Cycle">
+       <Border DockPanel.Dock="Top" CornerRadius="6" Background="#EFF5F2" Margin="0,0,0,4">
+        <DockPanel>
+         <Path Data="M1,7 A6,6 0 1 1 13,7 A6,6 0 1 1 1,7 M11,11 L16,16" Margin="11,0,0,0"
+               VerticalAlignment="Center" Stroke="#47736B" StrokeThickness="1.5" StrokeEndLineCap="Round"/>
+         <Button Name="ClearFilter" DockPanel.Dock="Right" Focusable="False" Tag="compact" Width="28"
+                 Margin="0,4,4,4" Background="Transparent" Padding="4" ToolTip="清空搜索" AutomationProperties.Name="清空搜索">
+          <Path Data="M0,0 L9,9 M9,0 L0,9" Stroke="#37635B" StrokeThickness="1.5" StrokeEndLineCap="Round"/>
+         </Button>
+         <TextBlock Name="MatchCount" DockPanel.Dock="Right" Foreground="#47736B" FontSize="12"
+                    VerticalAlignment="Center" Margin="4,0,6,0"/>
+         <Grid>
+          <TextBox Name="ModelFilter" MinHeight="36" BorderThickness="0" Padding="9,6" Background="Transparent"
+                   AutomationProperties.Name="搜索模型" MaxLength="200"/>
+          <TextBlock Name="FilterHint" Text="搜索模型" IsHitTestVisible="False" Margin="10,0,0,0"
+                     Foreground="#59746E" VerticalAlignment="Center"/>
+         </Grid>
+        </DockPanel>
+       </Border>
+       <Grid>
+        <ListBox Name="Matches" BorderThickness="0" Background="Transparent" IsTextSearchEnabled="False"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 VirtualizingStackPanel.VirtualizationMode="Recycling" AutomationProperties.Name="匹配的模型">
+         <ListBox.ItemContainerStyle>
+          <Style TargetType="ListBoxItem">
+           <Setter Property="Cursor" Value="Hand"/>
+           <Setter Property="Template">
+            <Setter.Value>
+             <ControlTemplate TargetType="ListBoxItem">
+              <Border x:Name="Row" Background="Transparent" CornerRadius="6" Height="34" Padding="10,0" Margin="0,1">
+               <TextBlock Text="{TemplateBinding Content}" TextTrimming="CharacterEllipsis"
+                          VerticalAlignment="Center" ToolTip="{TemplateBinding Content}"/>
+              </Border>
+              <ControlTemplate.Triggers>
+               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#EFF5F2"/></Trigger>
+               <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#DDEFE8"/>
+                <Setter Property="Foreground" Value="#126357"/>
+               </Trigger>
+              </ControlTemplate.Triggers>
+             </ControlTemplate>
+            </Setter.Value>
+           </Setter>
+          </Style>
+         </ListBox.ItemContainerStyle>
+        </ListBox>
+        <TextBlock Name="NoMatches" Text="没有匹配的模型，试试其他关键词" Foreground="#59746E" FontSize="13"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+       </Grid>
+      </DockPanel>
+     </Border>
+    </Popup>
+   </Grid>
+   <ControlTemplate.Triggers>
+    <Trigger SourceName="ModelFilter" Property="Text" Value="">
+     <Setter TargetName="ClearFilter" Property="Visibility" Value="Hidden"/>
+    </Trigger>
+    <Trigger SourceName="Choices" Property="IsOpen" Value="True">
+     <Setter TargetName="OpenList" Property="IsHitTestVisible" Value="False"/>
+    </Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style TargetType="PasswordBox" BasedOn="{StaticResource Editor}">
+   <Setter Property="SelectionBrush" Value="#459687"/><Setter Property="CaretBrush" Value="#14665D"/>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Margin" Value="0,0,21,2"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="CheckBox">
+      <DockPanel Background="Transparent" MinHeight="28">
+       <Border x:Name="Box" Width="18" Height="18" Background="White" BorderBrush="#96ACA4"
+               BorderThickness="1" CornerRadius="5" Margin="0,0,9,0" VerticalAlignment="Center">
+        <Grid>
+         <Path x:Name="Tick" Visibility="Hidden" Data="M1,5 L4.5,8.5 11,1.5" Width="12" Height="10"
+               Stroke="White" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+         <Ellipse x:Name="Knob" Width="14" Height="14" HorizontalAlignment="Left" Margin="2,0"
+                  Fill="White" Visibility="Collapsed"/>
+        </Grid>
+       </Border>
+       <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True"/>
+      </DockPanel>
+      <ControlTemplate.Triggers>
+       <Trigger Property="Tag" Value="switch">
+        <Setter TargetName="Box" Property="Width" Value="36"/><Setter TargetName="Box" Property="Height" Value="20"/>
+        <Setter TargetName="Box" Property="CornerRadius" Value="10"/><Setter TargetName="Box" Property="Background" Value="#A0B1AB"/>
+        <Setter TargetName="Knob" Property="Visibility" Value="Visible"/>
+       </Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Box" Property="BorderBrush" Value="#14665D"/><Setter TargetName="Box" Property="Background" Value="#14665D"/>
+        <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+        <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+       </Trigger>
+       <Trigger Property="Tag" Value="switch"><Setter TargetName="Tick" Property="Visibility" Value="Collapsed"/></Trigger>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#15685D"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#BC8834"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".65"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Background="#F7F7F3">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="0.36*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Grid ClipToBounds="True">
+   <Grid.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="0.5,1">
+     <GradientStop Color="#0D2432" Offset="0"/><GradientStop Color="#16494F" Offset=".72"/><GradientStop Color="#5D9289" Offset="1"/>
+    </LinearGradientBrush>
+   </Grid.Background>
+   <Viewbox VerticalAlignment="Bottom" Stretch="Uniform" MaxHeight="310" IsHitTestVisible="False">
+    <Canvas Height="300" Width="250">
+     <Ellipse Canvas.Left="41" Canvas.Top="64" Width="176" Height="176" Stroke="#597E79" StrokeThickness="0.7"/>
+     <Ellipse Canvas.Left="57" Canvas.Top="80" Width="144" Height="144" Stroke="#89A094" StrokeThickness="0.65"/>
+     <Canvas Name="Dial" Width="250" Height="300">
+      <Path Stroke="#8DA89B" StrokeThickness=".8" Data="M20 152H238 M129 46V260 M64 87L194 217 M64 217L194 87"/>
+      <Path Fill="#F4DBA5" Data="M129 34l2 11 7 3 -7 2 -2 12 -2 -12 -7 -2 7 -3Z M56 79l9 4 2 7 -7 -2Z M201 79l-9 4 -2 7 7 -2Z"/>
+     </Canvas>
+     <Ellipse Name="Sun" Canvas.Left="84" Canvas.Top="107" Width="90" Height="90" Fill="#ECD6A4"/>
+     <Path Name="Stars" Fill="#EAD8B1" Data="M45 65l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z M199 28l2 6 4 2 -4 1 -2 6 -1 -6 -5 -1 5 -2Z"/>
+     <Path Fill="#73998B" Data="M0 175L24 158 49 185 68 166 89 179 120 134 138 157 147 151 178 192 221 159 250 181V300H0Z"/>
+     <Path Fill="#407472" Data="M0 210L25 179 57 204 94 176 131 198 160 175 184 192 223 145 250 167V300H0Z"/>
+     <Path Fill="#24565C" Data="M0 157L26 179 43 214 75 223 88 214 136 238 165 210 184 207 208 183 250 211V300H0Z"/>
+     <Path Fill="#113440" Data="M0 204L51 232 103 253 133 258 172 242 200 228 250 184V300H0Z"/>
+     <Path Stroke="#91B3A6" StrokeThickness="1" Data="M101 253H147 M115 258H154 M99 264H142 M107 270H121 M124 275H139"/>
+    </Canvas>
+   </Viewbox>
+   <StackPanel Margin="25,35,12,0">
+    <TextBlock Text="✦  GENSHIN LORE" FontSize="16" Foreground="#EAD3A4" FontWeight="SemiBold"/>
+    <TextBlock Text="RESEARCH" Margin="21,1,0,0" FontSize="16" Foreground="#EAD3A4" FontWeight="SemiBold"/>
+    <Grid Margin="0,36,0,0">
+     <Border Name="StepMark" Width="3" Height="18" HorizontalAlignment="Left" VerticalAlignment="Top"
+       Margin="-12,1,0,0" Background="#EAD3A4" CornerRadius="1.5"/>
+     <StackPanel Name="Nav"/>
+    </Grid>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Column="1" Margin="34,28,34,24">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel Name="Intro">
+    <TextBlock Name="Kicker" Foreground="#39796F" FontWeight="SemiBold" FontSize="13"/>
+    <TextBlock Name="Heading" FontSize="26" FontWeight="SemiBold" Margin="0,8,0,5" TextWrapping="Wrap"/>
+    <TextBlock Name="Subtitle" Foreground="#576D6B" TextWrapping="Wrap" LineHeight="22"/>
+   </StackPanel>
+   <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" Grid.Row="1" Margin="0,17,0,15">
+    <StackPanel Name="Page" Margin="0,0,8,0"/>
+   </ScrollViewer>
+   <DockPanel Grid.Row="2" LastChildFill="False">
+    <Button Name="Back" DockPanel.Dock="Left" Content="上一步"/>
+    <Button Name="Next" DockPanel.Dock="Right" Content="下一步  →" Background="#14665D" Foreground="White" FontWeight="SemiBold" IsDefault="True"/>
+    <Button Name="Extra" DockPanel.Dock="Right" Margin="0,0,10,0" Visibility="Collapsed"/>
+   </DockPanel>
+  </Grid>
+ </Grid>
+</Window>

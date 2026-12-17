@@ -8,6 +8,8 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from .platform_io import ordered_file_bytes
+
 ROOT = Path(__file__).resolve().parents[2]
 COMMIT = "9587d1afbd9ab0419cdd00dc05ecd114b9e3fe99"
 TREE = "aa578c08c402af39b41f1ffc95124d10f5410272"
@@ -99,7 +101,7 @@ def verify(source_root, scope_path, artifact_path, r0_artifact, document_artifac
     require(len(paths) == scope["readable"]["file_count"] and path_blob_seal == scope["readable"]["path_blob_set_sha256"], "Readable path/blob denominator")
     actual_paths = {path.relative_to(root).as_posix() for path in (root / "Readable").rglob("*.txt")}
     require(actual_paths == set(paths), "Readable checkout file set")
-    r0 = sqlite3.connect("file:" + str(r0_artifact) + "?mode=ro&immutable=1", uri=True)
+    r0 = sqlite3.connect(r0_artifact.absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
     r0_rows = r0.execute("SELECT relative_path,source_file_id,source_sha256,snapshot_id,ingest_run_id FROM source_file WHERE root='Readable'").fetchall()
     r0.close()
     require(len(r0_rows) == len(paths) and {row[0] for row in r0_rows} == set(paths), "R0 Readable physical set")
@@ -107,8 +109,8 @@ def verify(source_root, scope_path, artifact_path, r0_artifact, document_artifac
         require(snapshot == SNAPSHOT and run == scope["r0_dependency"]["ingest_run_id"], "R0 snapshot/run " + path)
     r0_map = {path: ("file:" + str(row_id), source_sha) for path, row_id, source_sha, _, _ in r0_rows}
     file_rows, line_rows, files = [], [], {}
-    for path, blob in sorted(paths.items()):
-        raw = (root / path).read_bytes()
+    for path, raw in ordered_file_bytes(root, sorted(paths)):
+        blob = paths[path]
         computed_blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
         require(computed_blob == blob and r0_map[path][1] == digest(raw), "source/R0 bytes " + path)
         file_id = identity("readable71-file", run_id, path)
@@ -143,7 +145,7 @@ def verify(source_root, scope_path, artifact_path, r0_artifact, document_artifac
             add("source_localization", None, None, None, f"localization:{ordinal}",
                 "ExcelBinOutput/LocalizationExcelConfigData.json", f"/{ordinal}/{key}",
                 "localization_readable_path", value, f"all pinned {version} Readable paths; exact exported path + .txt", target)
-    document = sqlite3.connect("file:" + str(document_artifact) + "?mode=ro&immutable=1", uri=True)
+    document = sqlite3.connect(document_artifact.absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
     document.row_factory = sqlite3.Row
     release_row = document.execute("SELECT manifest_json FROM document_release WHERE id=1").fetchone()
     require(release_row is not None, "Document release missing")
@@ -159,7 +161,8 @@ def verify(source_root, scope_path, artifact_path, r0_artifact, document_artifac
             row["id"], row["source_path"], row["pointer"], "document_localization_readable", row["raw_value"],
             "exact same-snapshot Document candidate path", target)
     document.close()
-    db = sqlite3.connect("file:" + str(artifact) + "?mode=ro&immutable=1", uri=True)
+    db = sqlite3.connect(artifact.absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
+    db.execute("PRAGMA cache_size=-65536")
     try:
         require(db.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "SQLite integrity")
         require(not db.execute("PRAGMA foreign_key_check").fetchall(), "SQLite FK")

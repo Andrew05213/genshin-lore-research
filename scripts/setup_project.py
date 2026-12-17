@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tomllib
@@ -18,6 +20,8 @@ SOURCE_VERSION = '7.2'
 SOURCE = 'd54f6f0d423ded9d055bb740a3e5f3aa8f2667f1'
 TREE = '5b334e711319726c504da95dbfe6ebb26baaa7d3'
 HISTORY = '26df1dfbdf05a82bbb1d97506859f3e1c40718d8'
+HISTORY_TREE = 'd891ef1d95fdd6c27a1da8a32ea7a61b483647a6'
+HISTORY_PLAN = 'desktop/backend/history-7.2.json'
 SERVER = 'genshin-lore-research71'
 PEAK = 22_000_000_000
 
@@ -32,14 +36,56 @@ def run(args, *, capture=False):
     return result.stdout.strip() if capture else None
 
 
-def checkout(path, commit, tree=None):
+def history_plan(root):
+    """Compile the four Event oracles and the Quest Review field proof, without any checkout."""
+    files = {}
+
+    def add(path, blob, digest):
+        # Anchored literal sparse-checkout patterns. Never forward a glob, option
+        # or relative traversal from an input manifest to Git.
+        if (not re.fullmatch(r'(?:ExcelBinOutput|TextMap|BinOutput/Talk/(?:Activity|Quest))/[A-Za-z0-9_]+\.json', path)
+                or not re.fullmatch('[0-9a-f]{40}', blob)
+                or not re.fullmatch('[0-9a-f]{64}', digest)):
+            raise ValueError('Invalid historical source declaration')
+        item = {'blob': blob, 'sha256': digest}
+        if files.setdefault(path, item) != item:
+            raise ValueError('Conflicting historical file seals: ' + path)
+
+    for name in ('scope', 'successor-scope', 'filmfest-scope', 'tps-glasses-chat-scope'):
+        scope = json.loads((root / f'manifests/event-narrative/{name}.json').read_bytes())
+        if (scope['source_commit'], scope['source_tree']) != (HISTORY, HISTORY_TREE):
+            raise ValueError('Historical Event pin mismatch')
+        for item in scope['files']:
+            add(item['path'], item['blob'], item['sha256'])
+    proof = json.loads((root / f'manifests/quest-derived-{SOURCE_VERSION}/review-field-continuity-v1.json').read_bytes())
+    if (proof['old_source_commit'], proof['new_source_commit']) != (HISTORY, SOURCE):
+        raise ValueError('Historical Quest Review pin mismatch')
+    for path, item in proof['source_seals'].items():
+        add(path, item['old_git_blob'], item['old_sha256'])
+    if len(files) != 43:
+        raise ValueError('Historical file scope changed')
+    return {'contract': 'desktop-history-v1', 'source': SOURCE, 'commit': HISTORY,
+            'tree': HISTORY_TREE, 'files': dict(sorted(files.items()))}
+
+
+def checkout(path, commit, tree=None, *, workers=None, history=None):
+    if history is not None and ((commit, tree) != (HISTORY, HISTORY_TREE) or history != history_plan(ROOT)):
+        raise ValueError('Unexpected sparse checkout plan')
     if not path.exists():
         path.mkdir(parents=True)
         run(['git', 'init', path])
         run(['git', '-C', path, 'config', 'core.autocrlf', 'false'])
         run(['git', '-C', path, 'remote', 'add', 'origin', UPSTREAM])
-        run(['git', '-C', path, 'fetch', '--depth', '1', 'origin', commit])
-        run(['git', '-C', path, 'checkout', '--detach', 'FETCH_HEAD'])
+        filters = []
+        if history is not None:
+            run(['git', '-C', path, 'config', 'remote.origin.promisor', 'true'])
+            run(['git', '-C', path, 'config', 'remote.origin.partialclonefilter', 'blob:none'])
+            run(['git', '-C', path, 'sparse-checkout', 'set', '--no-cone', '--',
+                 *('/' + name for name in history['files'])])
+            filters = ['--filter=blob:none']
+        run(['git', '-C', path, 'fetch', '--depth', '1', *filters, 'origin', commit])
+        parallel = ['-c', f'checkout.workers={workers}'] if workers else []
+        run(['git', '-C', path, *parallel, 'checkout', '--detach', 'FETCH_HEAD'])
     # Existing or interrupted checkouts are never reset, cleaned or rewritten.
     actual = run(['git', '-C', path, 'rev-parse', '--show-toplevel'], capture=True)
     if Path(actual).resolve() != path.resolve():
@@ -50,6 +96,14 @@ def checkout(path, commit, tree=None):
         raise ValueError(f'Dirty source; preserved: {path}')
     if tree and run(['git', '-C', path, 'rev-parse', 'HEAD^{tree}'], capture=True) != tree:
         raise ValueError(f'Source tree differs: {path}')
+    if history is not None:
+        for name, item in history['files'].items():
+            file = path / name
+            if file.is_symlink() or not file.resolve().is_relative_to(path.resolve()) or not file.is_file():
+                raise ValueError('Missing or unsafe historical source: ' + name)
+            with file.open('rb') as stream:
+                if hashlib.file_digest(stream, 'sha256').hexdigest() != item['sha256']:
+                    raise ValueError('Historical source checksum mismatch: ' + name)
 
 
 def configure_codex(root, python, config):
