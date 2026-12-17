@@ -65,6 +65,20 @@ def test_new_source_contract_is_not_historical_acceptance(version):
             assert "ingest_run_id" not in row
 
 
+@pytest.mark.parametrize("version", ["7.1", "7.2", "7.3"])
+def test_special_provider_rules_cover_the_pinned_historical_families(version):
+    root = Path(__file__).resolve().parents[1] / "manifests" / f"special-core-{version}"
+    scope = json.loads((root / "input-contract-v1.json").read_bytes())
+    rules = json.loads((root / "historical-rules-v1.json").read_bytes())
+    assert rules["source_snapshot"] == scope["source_snapshot"]
+    assert source_pin(rules["source_snapshot"]) == (version, *PINS[version])
+    historical = {item["family"]: item["provider_contract"] for item in scope["contracts"]
+                  if item["kind"] == "HISTORICAL_SPECIAL"}
+    assert set(historical) == {"quest_codex_archive", "world_archive"}
+    for name, contract in historical.items():
+        assert rules[name]["provider_contract"] == contract
+
+
 def test_special_contract_pin_cannot_be_forged(tmp_path):
     from genshin_lore.special_core_7_1_build import build
     contract = tmp_path / "contract.json"
