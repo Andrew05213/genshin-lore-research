@@ -17,6 +17,17 @@ def test_registered_exact_source(version):
     assert source_pin(snapshot) == (version, commit, tree)
 
 
+@pytest.mark.parametrize("version", sorted(PINS))
+def test_book_music_worker_accepts_the_registered_snapshot(version, tmp_path):
+    from scripts.maintenance.native_book_music_scope import parse_args
+    target = tmp_path / "bound-scopes/native-book-music.json"
+    args = parse_args(["--source-version", version, "--message-artifact", "message.sqlite",
+                       "--output", str(target)])
+    assert args.source_version == version
+    assert args.output == target
+    assert args.message_runtime.parent.name == f"native-archive-{version}"
+
+
 @pytest.mark.parametrize("snapshot", [
     "anime-game-data:7.3:" + PINS["7.2"][0], "anime-game-data:7.2:" + PINS["7.3"][0],
     "latest", "anime-game-data:7.2:latest", "anime-game-data:7.2:" + PINS["7.1"][0],

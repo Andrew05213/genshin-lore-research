@@ -448,6 +448,9 @@ def prepare_73(source, previous, output):
                 value['talk_candidates'] = []
             if 'event13_snez_binding_sha256' in value:
                 value['event13_snez_binding_sha256'] = None
+                value['semantic_owner_mapping_unresolved_fields'] = len({
+                    owner['field'] for spec in value['sources'] for owner in spec['text_owners']
+                    if owner['owner_role_status'] == 'mapping_unresolved'})
             if 'event16_artifact' in value:
                 value['event16_artifact'] = None
                 for key in ('event16_parser', 'event16_run', 'event16_manifest_sha256'):

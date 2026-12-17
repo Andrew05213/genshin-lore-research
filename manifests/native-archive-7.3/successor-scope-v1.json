@@ -296,7 +296,7 @@
     "semantic_roles_inferred": false,
     "status": "source_contract_generated_not_qualified"
   },
-  "semantic_owner_mapping_unresolved_fields": 9,
+  "semantic_owner_mapping_unresolved_fields": 10,
   "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
   "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
   "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",

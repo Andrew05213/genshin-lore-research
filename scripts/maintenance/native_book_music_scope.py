@@ -10,9 +10,25 @@ def seal(root,path,commit=COMMIT):
  return {'path':path,'size_bytes':p.stat().st_size,'sha256':sha(p),'blob':blob}
 def artifact(path):
  p=Path(path).resolve();return {'path':str(p),'size_bytes':p.stat().st_size,'sha256':sha(p)}
-def main(argv=None):
- p=argparse.ArgumentParser();p.add_argument('--message-runtime',type=Path,default=ROOT/'manifests/native-archive-7.1/message-runtime-v1.json');p.add_argument('--source',type=Path,default=ROOT/'cache/upstream-agd-git');p.add_argument('--message-artifact',type=Path,required=True);p.add_argument('--output',type=Path,default=ROOT/'manifests/native-archive-7.1/book-music-scope-v1.json');p.add_argument('--source-version',choices=('7.1','7.2'),default='7.1');a=p.parse_args(argv)
+def parse_args(argv=None):
  from genshin_lore.source_versions import PINS
+ p=argparse.ArgumentParser()
+ p.add_argument('--message-runtime',type=Path)
+ p.add_argument('--source',type=Path,default=ROOT/'cache/upstream-agd-git')
+ p.add_argument('--message-artifact',type=Path,required=True)
+ p.add_argument('--output',type=Path)
+ p.add_argument('--source-version',choices=tuple(PINS),default='7.1')
+ a=p.parse_args(argv)
+ folder=ROOT/f'manifests/native-archive-{a.source_version}'
+ if a.message_runtime is None:a.message_runtime=folder/'message-runtime-v1.json'
+ if a.output is None:
+  if a.source_version!='7.1':p.error('--output is required for a versioned runtime scope outside the static contracts')
+  a.output=folder/'book-music-scope-v1.json'
+ return a
+
+def main(argv=None):
+ from genshin_lore.source_versions import PINS
+ a=parse_args(argv)
  version=a.source_version;commit,tree=PINS[version];snapshot=f'anime-game-data:{version}:{commit}'
  sp=ROOT/f'manifests/native-archive-{version}/book-music-selection-v1.json';selection=json.loads(sp.read_text())
  if subprocess.check_output(['git','-C',str(a.source),'rev-parse','HEAD'],text=True).strip()!=commit or subprocess.check_output(['git','-C',str(a.source),'rev-parse','HEAD^{tree}'],text=True).strip()!=tree:raise ValueError('pinned source mismatch')

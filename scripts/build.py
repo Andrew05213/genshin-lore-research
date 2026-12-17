@@ -1109,6 +1109,8 @@ class Rebuild:
             target_parser=r["parser_build_id"],
             target_run=r["ingest_run_id"],
         )
+        if self.version == "7.3":
+            binding.update(target_contract=r["contract"], source_scope_sha256=r["scope_sha256"])
         self.bind(
             "manifests/event-narrative-7.1/component-13-snez-physical-binding-v1.json",
             binding,

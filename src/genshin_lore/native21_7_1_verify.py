@@ -120,8 +120,22 @@ def verify(root: Path, scope_path: Path, artifact: Path, *, metadata_root=None):
                     if type(row[field]) is not int:
                         raise ValueError('Native21 source relation type')
                     wanted[rel['relation_kind']].add(str(row[field]))
-    if len(source_rows) != (1045 if scope['snapshot_id'].split(':')[1]=='7.1' else sum(s['source_row_count'] for s in scope['sources'])) or len(binding['occurrences']) != (9 if scope['snapshot_id'].split(':')[1]=='7.1' else 14):
+    version = scope['snapshot_id'].split(':')[1]
+    snez_count = sum(path == 'ExcelBinOutput/SnezBookOfferingGameplayExcelConfigData.json'
+                     for path, _ in raw_rows)
+    if (len(source_rows) != (1045 if version == '7.1' else sum(s['source_row_count'] for s in scope['sources']))
+            or snez_count != {'7.1': 9, '7.2': 14, '7.3': 15}[version]
+            or len(binding['occurrences']) != snez_count):
         raise ValueError('Native21 source/binding row denominator')
+    unresolved = 9
+    if version == '7.3':
+        unresolved = len({owner['field'] for spec in scope['sources'] for owner in spec['text_owners']
+                          if owner['owner_role_status'] == 'mapping_unresolved'})
+        if (scope['semantic_owner_mapping_unresolved_fields'] != unresolved
+                or binding['snapshot'] != scope['snapshot_id']
+                or binding['target_contract'] != event['family_contract_version']
+                or binding['source_scope_sha256'] != sha(ROOT / 'manifests/event-narrative-7.3/component-13-physical-scope-v1.json')):
+            raise ValueError('Native21 7.3 owner count or Event13 scope mismatch')
     implementation = {path: sha(ROOT / path) for path in (
         'src/genshin_lore/native21_7_1_build.py', 'schemas/native21-7.1-projection-v1.sql')}
     implementation.update({path: sha(metadata / path.replace('7.1',scope['snapshot_id'].split(':')[1])) for path in SOURCES})
@@ -251,7 +265,7 @@ def verify(root: Path, scope_path: Path, artifact: Path, *, metadata_root=None):
         'parser_build_id': parser, 'ingest_run_id': run, 'scope_sha256': sha(scope_path),
         'implementation': implementation, 'counts': {table: len(expected[table]) for table in TABLES},
         'text_states': dict(sorted(text_states.items())), 'relation_states': dict(sorted(relation_states.items())),
-        'snez_exact_reuse_count': len(binding['occurrences']), 'semantic_owner_mapping_unresolved_fields': 9,
+        'snez_exact_reuse_count': len(binding['occurrences']), 'semantic_owner_mapping_unresolved_fields': unresolved,
         'historical_exact_replacement': False, 'product_accepted': False,
     }
     with sqlite3.connect(artifact) as db, sqlite3.connect(':memory:') as schema:
