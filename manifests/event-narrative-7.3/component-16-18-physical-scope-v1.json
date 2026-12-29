@@ -27,7 +27,7 @@
   },
   "contract": "event16-18-7.3-physical-selection-v1",
   "event15_scope": "manifests/event-narrative-7.3/component-15-scope-v1.json",
-  "event15_scope_sha256": "71fd99e0710c337c2104caea275e4bf6cdbe045b390c6ddb5be48b89e622f617",
+  "event15_scope_sha256": "1d24ff843292a3d2f3738d7adea435f44700383037e43803ff26c3f456b7a43b",
   "files": [
     {
       "blob": "c9b441e6f6e59d855cf6e8ebb8429f9803cdbc89",
@@ -75,7 +75,7 @@
     "16": "photograph complement plus EchoShell-derived Dialog/Reminder/TalkExcel support",
     "18": "complete Dialog/Reminder physical complement of component16"
   },
-  "snapshot_id": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
-  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
-  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79"
+  "snapshot_id": "anime-game-data:7.3:660786898272e87b5c80560aa4b1e0f6b7cd908c",
+  "source_commit": "660786898272e87b5c80560aa4b1e0f6b7cd908c",
+  "source_tree": "e71f095c6d92fe8b4b29d9edccb725e946936f03"
 }

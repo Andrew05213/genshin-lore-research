@@ -47,6 +47,13 @@ SOURCE_FILE_TABLE = "source_file"
 PHYSICAL_OCCURRENCE_TABLE = "physical_occurrence"
 METADATA_TABLE = "metadata"
 
+# File identity is checked once per file, and every occurrence is checked
+# against its exact file. Pin the view before reading the compact backing rows.
+_COMPACT_VIEW = """CREATE VIEW physical_occurrence AS
+        SELECT p.occurrence_id,p.source_file_id,s.snapshot_id,s.parser_build_id,
+               s.ingest_run_id,p.ordinal,p.pointer,lower(hex(p.value_sha256_bytes)) AS value_sha256
+        FROM physical_occurrence_data p JOIN source_file s USING(source_file_id)"""
+
 
 class BatchM3PhysicalError(RuntimeError):
     """An R0 artifact cannot be safely built or verified."""
@@ -89,10 +96,9 @@ def _selected_roots(selected_roots: Sequence[str] | None) -> tuple[str, ...]:
     return tuple(root for root in SOURCE_ROOTS if root in requested)
 
 
-def _iter_source_files(source_root: Path, roots: Sequence[str]) -> Iterator[tuple[str, Path]]:
-    """Yield regular source files in stable bytewise relative-path order."""
-
-    paths: list[tuple[str, Path]] = []
+def _iter_source_files(source_root: Path, roots: Sequence[str]) -> Iterator[str]:
+    """Return only relative names; do not retain a Path for every source file."""
+    paths: list[str] = []
     for root in roots:
         root_path = source_root / root
         try:
@@ -101,28 +107,30 @@ def _iter_source_files(source_root: Path, roots: Sequence[str]) -> Iterator[tupl
             raise BatchM3PhysicalError(f"fixed source root is unavailable: {root}") from exc
         if not stat.S_ISDIR(root_info.st_mode) or root_path.is_junction():
             raise BatchM3PhysicalError(f"fixed source root is unavailable: {root}")
-        for current, directories, files in os.walk(root_path, topdown=True, followlinks=False):
-            current_path = Path(current)
-            for name in directories:
-                directory = current_path / name
-                try:
-                    directory_info = directory.lstat()
-                except OSError as exc:
-                    raise BatchM3PhysicalError(f"cannot inspect source directory: {directory}") from exc
-                if stat.S_ISLNK(directory_info.st_mode) or directory.is_junction():
-                    raise BatchM3PhysicalError(f"source tree contains a symlink directory: {directory}")
-            directories.sort(key=_path_sort_key)
-            for name in files:
-                path = current_path / name
-                try:
-                    info = path.lstat()
-                except OSError as exc:
-                    raise BatchM3PhysicalError(f"cannot inspect source file: {path}") from exc
-                if not stat.S_ISREG(info.st_mode):
-                    raise BatchM3PhysicalError(f"source tree contains a non-regular file: {path}")
-                paths.append((path.relative_to(source_root).as_posix(), path))
-    for relative, path in sorted(paths, key=lambda item: _path_sort_key(item[0])):
-        yield relative, path
+        pending = [(root_path, root)]
+        while pending:
+            directory, prefix = pending.pop()
+            try:
+                # On Windows DirEntry already carries the no-follow file
+                # attributes. Do not issue a second OS query per regular file.
+                with os.scandir(directory) as entries:
+                    for entry in entries:
+                        relative = prefix + "/" + entry.name
+                        mode = entry.stat(follow_symlinks=False).st_mode
+                        if stat.S_ISREG(mode):
+                            paths.append(relative)
+                        elif stat.S_ISDIR(mode):
+                            child = directory / entry.name
+                            if child.is_junction():
+                                raise BatchM3PhysicalError(f"source tree contains a symlink directory: {child}")
+                            pending.append((child, relative))
+                        else:
+                            raise BatchM3PhysicalError(f"source tree contains a non-regular file: {relative}")
+            except OSError as exc:
+                raise BatchM3PhysicalError(f"cannot inspect source directory: {directory}") from exc
+    paths.sort(key=_path_sort_key)
+    yield from paths
+
 
 def _skip_json_ws(text: str, position: int) -> int:
     while position < len(text) and text[position] in " \t\r\n":
@@ -242,10 +250,9 @@ def _iter_top_level_lexical_occurrences(
 
 
 def _source_contents(root: Path, roots: Sequence[str], exclude: Path | None = None):
-    names = (
-        name for name, path in _iter_source_files(root, roots)
-        if exclude is None or path.absolute() != exclude
-    )
+    names = _iter_source_files(root, roots)
+    if exclude is not None and exclude.is_relative_to(root):
+        names = (name for name in names if root / name != exclude)
     try:
         yield from ordered_file_bytes(root, names)
     except (OSError, UnicodeError) as exc:
@@ -401,11 +408,8 @@ def _create_schema(connection: sqlite3.Connection, *, compact_storage: bool = Fa
             value_sha256_bytes BLOB NOT NULL
                 CHECK(typeof(value_sha256_bytes)='blob' AND length(value_sha256_bytes)=32)
         );
-        CREATE VIEW physical_occurrence AS
-        SELECT p.occurrence_id,p.source_file_id,s.snapshot_id,s.parser_build_id,
-               s.ingest_run_id,p.ordinal,p.pointer,lower(hex(p.value_sha256_bytes)) AS value_sha256
-        FROM physical_occurrence_data p JOIN source_file s USING(source_file_id);
         """)
+        connection.execute(_COMPACT_VIEW)
 
 
 def _put_metadata(connection: sqlite3.Connection, values: Mapping[str, Any]) -> None:
@@ -560,9 +564,12 @@ def _write_artifact(
                 if staging.stat().st_size > artifact_limit_bytes:
                     raise BatchM3PhysicalError("R0 artifact exceeds the explicit candidate limit")
         connection.commit()
-        connection.execute("CREATE INDEX idx_source_file_relative_path ON source_file(relative_path)")
-        table = 'physical_occurrence_data' if compact_storage else 'physical_occurrence'
-        connection.execute(f"CREATE INDEX idx_physical_occurrence_file_ordinal ON {table}(source_file_id,ordinal)")
+        # The compact build is consumed by relative_path (already UNIQUE)
+        # and by ordered scans of occurrence_id (already the rowid). Neither
+        # consumer needs a second copy of all file/ordinal pairs.
+        if not compact_storage:
+            connection.execute("CREATE INDEX idx_source_file_relative_path ON source_file(relative_path)")
+            connection.execute("CREATE INDEX idx_physical_occurrence_file_ordinal ON physical_occurrence(source_file_id,ordinal)")
         denominator = record_denominator
         dynamic = {
             "file_denominator": files,
@@ -674,12 +681,15 @@ def verify_r0_artifact(
         if connection.execute('PRAGMA user_version').fetchone()[0] != (2 if compact else 1):
             raise BatchM3PhysicalError('R0 storage version mismatch')
         if compact:
+            view = connection.execute(
+                "SELECT sql FROM sqlite_master WHERE type='view' AND name='physical_occurrence'"
+            ).fetchone()
+            if not view or ' '.join(view[0].split()) != ' '.join(_COMPACT_VIEW.split()):
+                raise BatchM3PhysicalError('R0 compact occurrence view mismatch')
             if connection.execute('PRAGMA foreign_key_check').fetchone() is not None:
                 raise BatchM3PhysicalError('R0 compact source-file reference mismatch')
             if connection.execute('SELECT COUNT(*) FROM physical_occurrence_data').fetchone()[0] != summary['record_numerator']:
                 raise BatchM3PhysicalError('R0 compact row closure mismatch')
-            if connection.execute("SELECT 1 FROM physical_occurrence_data WHERE typeof(value_sha256_bytes)!='blob' OR length(value_sha256_bytes)!=32 LIMIT 1").fetchone():
-                raise BatchM3PhysicalError('R0 compact hash shape mismatch')
         expected_metadata = {
             "schema_version": COMPACT_SCHEMA_VERSION if compact else SCHEMA_VERSION,
             "snapshot_id": snapshot_id,
@@ -700,9 +710,15 @@ def verify_r0_artifact(
         file_cursor = connection.execute(
             "SELECT source_file_id,relative_path,root,source_sha256,size_bytes,snapshot_id,parser_build_id,ingest_run_id,parse_status,layout,record_status,occurrence_count FROM source_file ORDER BY source_file_id"
         )
-        occurrence_cursor = connection.execute(
-            "SELECT occurrence_id,source_file_id,snapshot_id,parser_build_id,ingest_run_id,ordinal,pointer,value_sha256 FROM physical_occurrence ORDER BY occurrence_id"
-        )
+        if compact:
+            occurrence_cursor = connection.execute(
+                "SELECT occurrence_id,source_file_id,ordinal,pointer,value_sha256_bytes "
+                "FROM physical_occurrence_data ORDER BY occurrence_id"
+            )
+        else:
+            occurrence_cursor = connection.execute(
+                "SELECT occurrence_id,source_file_id,snapshot_id,parser_build_id,ingest_run_id,ordinal,pointer,value_sha256 FROM physical_occurrence ORDER BY occurrence_id"
+            )
         next_occurrence = occurrence_cursor.fetchone()
         previous_path: str | None = None
         file_count = 0
@@ -735,15 +751,23 @@ def verify_r0_artifact(
                 expected_file, expected_occurrences = _scan_file(expected_relative, Path(expected_relative), raw=raw)
                 del raw
             seen_for_file = 0
-            while next_occurrence is not None and int(next_occurrence[1]) == int(file_id):
-                occurrence_id, _file_id, occurrence_snapshot, occurrence_parser, occurrence_run, ordinal, pointer, value_sha = next_occurrence
-                if int(occurrence_id) != record_numerator + 1:
+            while next_occurrence is not None and next_occurrence[1] == file_id:
+                if compact:
+                    occurrence_id, _file_id, ordinal, pointer, digest = next_occurrence
+                    if not isinstance(digest, bytes) or len(digest) != 32:
+                        raise BatchM3PhysicalError('R0 compact hash shape mismatch')
+                    value_sha = digest.hex() if expected_occurrences is not None else None
+                else:
+                    occurrence_id, _file_id, occurrence_snapshot, occurrence_parser, occurrence_run, ordinal, pointer, value_sha = next_occurrence
+                    if (occurrence_snapshot, occurrence_parser, occurrence_run) != (snapshot_id, parser_build_id, ingest_run_id):
+                        raise BatchM3PhysicalError("R0 occurrence identity mismatch")
+                    if not isinstance(value_sha, str) or len(value_sha) != 64:
+                        raise BatchM3PhysicalError("R0 occurrence coordinate/hash shape mismatch")
+                if occurrence_id != record_numerator + 1:
                     raise BatchM3PhysicalError("R0 occurrence IDs are not deterministic")
-                if (occurrence_snapshot, occurrence_parser, occurrence_run) != (snapshot_id, parser_build_id, ingest_run_id):
-                    raise BatchM3PhysicalError("R0 occurrence identity mismatch")
-                if int(ordinal) != seen_for_file:
+                if ordinal != seen_for_file:
                     raise BatchM3PhysicalError(f"R0 occurrence ordinals are not contiguous: {relative_path}")
-                if not isinstance(pointer, str) or not isinstance(value_sha, str) or len(value_sha) != 64:
+                if not isinstance(pointer, str):
                     raise BatchM3PhysicalError("R0 occurrence coordinate/hash shape mismatch")
                 if expected_occurrences is not None:
                     try:
@@ -752,7 +776,7 @@ def verify_r0_artifact(
                         raise BatchM3PhysicalError("R0 source occurrence reconstruction is shorter than artifact") from exc
                     except _R0JsonParseError as exc:
                         raise BatchM3PhysicalError("R0 source occurrence reconstruction has invalid JSON") from exc
-                    if (int(expected_item["ordinal"]), str(expected_item["pointer"]), str(expected_item["value_sha256"])) != (int(ordinal), str(pointer), str(value_sha)):
+                    if (expected_item["ordinal"], expected_item["pointer"], expected_item["value_sha256"]) != (ordinal, pointer, value_sha):
                         raise BatchM3PhysicalError("R0 physical occurrence reconstruction mismatch")
                 seen_for_file += 1
                 record_numerator += 1

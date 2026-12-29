@@ -88,42 +88,83 @@ def _implementation_seals(paths):
         return dict(zip(paths, pool.map(file_seal, paths.values()), strict=True))
 
 
-def pipeline_identity(root, source, history, *, inputs=(), parameters=None):
-    """Stage-scoped code plus full source/input/environment/report bindings."""
-    root = Path(root).resolve()
-    selected, policy = code_scope(root, (parameters or {}).get('stage'))
-    patterns = {}
-    if selected is not None:
-        for name, group in policy['groups'].items():
-            for pattern in group['files']:
-                directory, filename = pattern.rsplit('/', 1)
-                if any(c in directory for c in '*?['):
-                    raise ValueError('build ownership requires explicit directories')
-                patterns.setdefault(directory, []).append((name, filename))
+def _implementation_paths(root):
     paths = {}
     for directory, pattern in (("src", "*.py"), ("scripts", "*.py"), ("schemas", "*.sql"),
                                ("migrations", "*.sql"), ("recipes", "*.json"),
                                ("manifests", "*.json")):
         for path in sorted((root / directory).rglob(pattern)):
-            relative = str(path.relative_to(root)).replace('\\', '/')
-            directory, filename = relative.rsplit('/', 1)
-            owners = list({name for name, pattern in patterns.get(directory, ())
-                           if fnmatchcase(filename, pattern)})
-            if len(owners) > 1:
-                raise ValueError('overlapping build code ownership: '+relative)
-            if selected is None or not owners or owners[0] in selected:
-                paths[relative] = path
+            paths[path.relative_to(root).as_posix()] = path
     for name in ("pyproject.toml", "requirements-build.txt"):
         if (root/name).is_file():
             paths[name] = root/name
-    files = _implementation_seals(paths)
-    declared = {str(Path(path).resolve()): file_seal(path) for path in inputs}
-    return {"contract": RECEIPT_CONTRACT, "implementation_and_contracts": files,
-            "code_scope": sorted(selected) if selected is not None else 'conservative_full',
-            "environment": environment_identity(),
-            "source_root": str(Path(source).resolve()),
-            "historical_source_root": str(Path(history).resolve()) if history else None,
-            "stage_inputs": declared, "parameters": parameters or {}}
+    return paths
+
+
+def _scope_files(root, available, stage):
+    selected, policy = code_scope(root, stage)
+    if selected is None:
+        return 'conservative_full', list(available)
+    patterns = {}
+    for name, group in policy['groups'].items():
+        for pattern in group['files']:
+            directory, filename = pattern.rsplit('/', 1)
+            if any(c in directory for c in '*?['):
+                raise ValueError('build ownership requires explicit directories')
+            patterns.setdefault(directory, []).append((name, filename))
+    names = []
+    for relative in available:
+        directory, _, filename = relative.rpartition('/')
+        owners = {name for name, pattern in patterns.get(directory, ()) if fnmatchcase(filename, pattern)}
+        if len(owners) > 1:
+            raise ValueError('overlapping build code ownership: '+relative)
+        if not owners or selected.intersection(owners):
+            names.append(relative)
+    return sorted(selected), names
+
+
+def _input_seals(paths):
+    if len(paths) < 4:
+        return {name: file_seal(path) for name, path in paths.items()}
+    # Large component inputs can be hashed independently. As with code seals,
+    # map yields results (including the first failure) in declaration order.
+    with ThreadPoolExecutor(max_workers=4, thread_name_prefix='input-seal') as pool:
+        return dict(zip(paths, pool.map(file_seal, paths.values()), strict=True))
+
+
+def _identity_batch(root, source, history, requests):
+    """One fresh inventory for a single dependency qualification boundary.
+
+    Read the union of the required bytes once. Keep each stage's own code
+    scope, declared input paths and parameters. No seals survive this call.
+    """
+    root = Path(root).resolve()
+    available = _implementation_paths(root)
+    code = {}
+    declared = {}
+    plans = []
+    for inputs, parameters in requests:
+        scope, names = _scope_files(root, available, parameters.get('stage'))
+        for name in names:
+            code[name] = available[name]
+        paths = {str(Path(path).resolve()): path for path in inputs}
+        declared.update(paths)
+        plans.append((scope, names, paths, parameters))
+    files = _implementation_seals(code)
+    inputs = _input_seals(declared)
+    environment = environment_identity()
+    return [{"contract": RECEIPT_CONTRACT,
+             "implementation_and_contracts": {name: files[name] for name in names},
+             "code_scope": scope, "environment": environment,
+             "source_root": str(Path(source).resolve()),
+             "historical_source_root": str(Path(history).resolve()) if history else None,
+             "stage_inputs": {path: inputs[path] for path in paths}, "parameters": parameters}
+            for scope, names, paths, parameters in plans]
+
+
+def pipeline_identity(root, source, history, *, inputs=(), parameters=None):
+    """Stage-scoped code plus full source/input/environment/report bindings."""
+    return _identity_batch(root, source, history, [(inputs, parameters or {})])[0]
 
 
 def environment_identity():
@@ -144,10 +185,7 @@ def load_object(path):
     return value
 
 
-def qualify_stage_dependency(root, source, history, directory, name, snapshot):
-    """Check an exact current dependency; shared by orchestration and consumers."""
-    directory = Path(directory)
-    artifact = directory / "artifact.sqlite"
+def _dependency_receipt(directory, name, snapshot):
     receipt = load_object(directory / "verified.json")
     if receipt.get("contract") != RECEIPT_CONTRACT or receipt.get("independent_verifier_completed") is not True:
         raise ValueError("dependency requires current complete verification: " + name)
@@ -161,12 +199,33 @@ def qualify_stage_dependency(root, source, history, directory, name, snapshot):
             or invocation.get("stage") != name or invocation.get("identity") != identity
             or receipt.get("source_snapshot") != snapshot or invocation.get("source_snapshot") != snapshot):
         raise ValueError("dependency stage identity mismatch: " + name)
-    actual = pipeline_identity(root, source, history, inputs=identity.get("stage_inputs", {}),
-                               parameters=identity.get("parameters"))
-    if actual != identity:
-        raise ValueError("dependency implementation/input identity drift: " + name)
-    if file_seal(artifact) != receipt.get("artifact"):
-        raise ValueError("dependency artifact drift: " + name)
-    if any(Path(str(artifact) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
-        raise ValueError("dependency SQLite sidecar: " + name)
-    return [artifact, directory / "verified.json"]
+    return receipt
+
+
+def qualify_stage_dependencies(root, source, history, dependencies, snapshot):
+    """Reconcile every v3 receipt against a new, jointly measured set of files."""
+    entries = [(Path(directory), name) for directory, name in dependencies]
+    if not entries:
+        return []
+    receipts = [_dependency_receipt(directory, name, snapshot) for directory, name in entries]
+    identities = _identity_batch(root, source, history, [
+        (r['identity'].get('stage_inputs', {}), r['identity']['parameters']) for r in receipts
+    ])
+    artifacts = {directory / 'artifact.sqlite': directory / 'artifact.sqlite' for directory, _ in entries}
+    seals = _input_seals(artifacts)
+    paths = []
+    for (directory, name), receipt, actual in zip(entries, receipts, identities, strict=True):
+        artifact = directory / 'artifact.sqlite'
+        if actual != receipt['identity']:
+            raise ValueError("dependency implementation/input identity drift: " + name)
+        if seals[artifact] != receipt.get("artifact"):
+            raise ValueError("dependency artifact drift: " + name)
+        if any(Path(str(artifact) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
+            raise ValueError("dependency SQLite sidecar: " + name)
+        paths.extend([artifact, directory / 'verified.json'])
+    return paths
+
+
+def qualify_stage_dependency(root, source, history, directory, name, snapshot):
+    """Check an exact current dependency; shared by orchestration and consumers."""
+    return qualify_stage_dependencies(root, source, history, [(directory, name)], snapshot)

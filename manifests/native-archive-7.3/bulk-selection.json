@@ -8,8 +8,8 @@
     "JP"
   ],
   "selection_semantics": "complete top-level-array physical rows and declared scalar TextMap owners for 49 pinned native preview/tips/catalog/guide/archive/UI-text sources; no ID slicing and no inferred cross-family relation",
-  "source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
-  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "source_commit": "660786898272e87b5c80560aa4b1e0f6b7cd908c",
+  "source_tree": "e71f095c6d92fe8b4b29d9edccb725e946936f03",
   "sources": [
     {
       "boundary": "native_text_bulk_preview",

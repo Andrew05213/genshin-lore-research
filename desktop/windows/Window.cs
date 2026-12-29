@@ -480,7 +480,7 @@ namespace Lore
                 {
                     Require(Detected("git"), "请先安装 Git for Windows，或选择稍后准备。");
                     Require(Absolute(opt.dataDir), "请指定本地数据目录。");
-                    opt.config = Path.Combine(opt.dataDir, @"rebuilt-7.3\runtime-config.json");
+                    opt.config = Path.Combine(opt.dataDir, @"rebuilt-7.3-v2\runtime-config.json");
                 }
                 else if (opt.dataMode == "quick") ValidateQuick();
                 else if (opt.dataMode == "pack")

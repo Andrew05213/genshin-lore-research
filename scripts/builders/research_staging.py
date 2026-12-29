@@ -17,6 +17,7 @@ import time
 from genshin_lore.batch_release import (
     assert_output_paths, create_private_staging, fsync_file, publish_absent,
 )
+from genshin_lore.research_text_storage import CompactIndex
 
 CACHE_KIB = 16 * 1024
 PARALLEL_CACHE_KIB = 256 * 1024
@@ -42,7 +43,7 @@ def connect(path, budget, *, image_copies=2, cache_kib=CACHE_KIB):
         raise ValueError('Research image reservation must be one or two copies')
     if type(cache_kib) is not int or cache_kib not in (CACHE_KIB, PARALLEL_CACHE_KIB):
         raise ValueError('unrecognized Research cache budget')
-    db = sqlite3.connect(path)
+    db = sqlite3.connect(path, factory=CompactIndex)
     try:
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA page_size=4096')

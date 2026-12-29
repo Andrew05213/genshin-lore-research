@@ -2,9 +2,11 @@
 
 ## 可执行入口
 
-Windows 与 Linux 源码安装器默认显式选择固定 7.3 来源，使用独立的来源和输出目录。手动重建传入 `--source-version 7.3`。范围为 35 个输入和 33 个 Schema20 core providers，保留候选、歧义及未解析状态。详见 [7.3 迁移记录](reviews/migration-7.3.md) 和[构建指南](guides/building-dataset.md#显式构建-73)。
+7.3 v2 的 Windows 桌面版和 Windows、Linux 源码安装器固定到 [12 月 24 日的 7.3.0 快照](https://github.com/DimbreathBot/AnimeGameData/commit/660786898272e87b5c80560aa4b1e0f6b7cd908c)。新构建使用独立的来源和输出目录。v1 数据库可按原快照读取，旧回执不能用于 v2 构建。手动重建传入 `--source-version 7.3`。范围为 35 个输入和 33 个 Schema20 core providers，保留候选、歧义及未解析状态。详见 [7.3 迁移记录](reviews/migration-7.3.md) 和[构建指南](guides/building-dataset.md#显式构建-73)。
 
-原生 Windows 已从固定 7.3 来源在空目录完成全部 35 个输入、统一索引及向量构建。3,797,656 条文本与 106,203 条向量窗口映射通过核验。桌面安装器连接新库后通过了真实 MCP 五工具检查。使用已有本地来源和模型缓存的这次构建用时约 25 分 39 秒，不含下载和客户端配置。
+原生 Windows 从 7.3 v1 固定来源在空目录完成全部 35 个输入、统一索引及向量构建。3,797,656 条文本与 106,203 条向量窗口映射通过核验。[7.3 v1 发布时的验证](reviews/migration-7.3.md#最终验证)中，使用已有来源和模型缓存构建用时约 25 分 39 秒。
+
+[首次构建与检索对照](reviews/first-build-7.3-windows.md)中，优化后源码的四路完整构建及桌面端检查合计 18 分 02 秒，对照组 35 分 21 秒。输出从 16.68 GB 降至 12.88 GB。新程序也通过了对照组旧库的真实 MCP 检查。两组均不含下载、解包和客户端配置，已发布的安装包与已有数据库不会自动变化。
 
 [Windows 7.2 正式版](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.2-v1) 已独立发布。其来源验证见 [Windows 7.2 复验](reviews/migration-7.2-windows.md) 和 [Linux 迁移记录](reviews/migration-7.2.md)。既有资料与客户端不自动切换。
 

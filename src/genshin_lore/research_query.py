@@ -1,11 +1,15 @@
 """Evidence-first five-tool query facade over a frozen research corpus."""
 
 from __future__ import annotations
-import base64, hashlib, json, sqlite3, threading, time
+import base64, hashlib, json, os, sqlite3, threading, time
+from bisect import bisect_right
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 from .research_index import sha256_file
+from .research_text_storage import IndexReader, trigram_candidates
+from .sealed_sqlite import MMAP_LIMIT_BYTES
 from .research_navigation import relations_for
 from .research_refs import decode_ref, encode_ref
 from .semantic_discovery import SemanticDiscovery, SemanticUnavailable
@@ -24,6 +28,8 @@ MAX_WIRE = 262_144
 # under the 262,144-byte contract.
 SEARCH_DATA_BUDGET = 90_000
 MAX_SCOPE_CACHE_ENTRIES = 128
+MAX_SCAN_WINDOWS = 16
+SCAN_WINDOW_ROWS = 256  # Includes lookahead beyond the maximum page of 100.
 
 
 class ResearchUnavailable(RuntimeError):
@@ -53,6 +59,35 @@ def _sha_bound(path: Path, expected: dict[str, Any], label: str):
         raise ResearchUnavailable(label + " identity mismatch")
 
 
+def _source_fingerprint(key, path, seal):
+    """Hash each dependency afresh and bind the result to the same file."""
+    if path is None:
+        return None
+    try:
+        before = path.stat()
+        _sha_bound(path, seal, key)
+        after = path.stat()
+    except (ResearchUnavailable, FileNotFoundError):
+        return None
+    if (not os.path.samestat(before, after) or before.st_size != after.st_size
+            or before.st_mtime_ns != after.st_mtime_ns or any(
+                Path(str(path) + s).exists() for s in ("-wal", "-shm", "-journal"))):
+        return None
+    return (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, seal["sha256"])
+
+
+def _require_current_file(path, fingerprint, label):
+    """Recheck a required image just before opening it after parallel hashing."""
+    try:
+        stat = path.stat()
+    except FileNotFoundError as exc:
+        raise ResearchUnavailable(label + " is absent") from exc
+    if (fingerprint is None or fingerprint[:4] !=
+            (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns) or
+            any(Path(str(path) + s).exists() for s in ("-wal", "-shm", "-journal"))):
+        raise ResearchUnavailable(label + " identity mismatch")
+
+
 def _locale_known(path: str) -> str | None:
     bits = path.split("/")
     return (
@@ -65,6 +100,8 @@ def _locale_known(path: str) -> str | None:
 
 
 class ResearchQuery:
+    _has_text_sources = False
+
     def __init__(
         self,
         manifest_path: Path,
@@ -146,29 +183,29 @@ class ResearchQuery:
         self.fingerprints = {}
         self.sources = {}
         self.source_lock = threading.RLock()
-        for k, c in self.components.items():
-            p = self.paths.get(k)
-            try:
-                _sha_bound(p, c["artifact"], k)
-            except (ResearchUnavailable, AttributeError):
-                self.unavailable.append(k)
-                continue
-            if any(Path(str(p) + s).exists() for s in ("-wal", "-shm", "-journal")):
-                self.unavailable.append(k)
-            else:
-                s = p.stat()
-                self.fingerprints[k] = (
-                    s.st_dev,
-                    s.st_ino,
-                    s.st_size,
-                    s.st_mtime_ns,
-                    c["artifact"]["sha256"],
-                )
-        t3 = time.perf_counter()
+        if not index_path.exists():
+            raise ResearchUnavailable("derived research index is absent")
         prov = Path(self.bindings.get("provenance_artifact", ""))
-        _sha_bound(
-            prov, self.manifest["provenance_dependency"], "R0 provenance dependency"
-        )
+        # Start the largest images first. Only file bytes are read in the
+        # pool. Keep all SQLite access and failure decisions on this thread.
+        with ThreadPoolExecutor(max_workers=4, thread_name_prefix="source-seal") as pool:
+            index_check = pool.submit(_source_fingerprint, "derived research index", index_path,
+                                      profile.get("derived_index", {}))
+            provenance_check = pool.submit(_source_fingerprint, "R0 provenance dependency", prov,
+                                           self.manifest["provenance_dependency"])
+            pending = {
+                key: pool.submit(_source_fingerprint, key, self.paths.get(key), c["artifact"])
+                for key, c in sorted(self.components.items(),
+                                     key=lambda item: -item[1]["artifact"]["size_bytes"])
+            }
+            for key in self.components:
+                fingerprint = pending[key].result()
+                if fingerprint is None:
+                    self.unavailable.append(key)
+                else:
+                    self.fingerprints[key] = fingerprint
+        t3 = time.perf_counter()
+        _require_current_file(prov, provenance_check.result(), "R0 provenance dependency")
         r0db = sqlite3.connect(prov.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
         self.r0_provenance = {
             str(p): str(s)
@@ -178,17 +215,19 @@ class ResearchQuery:
         }
         r0db.close()
         t4 = time.perf_counter()
-        if not index_path.exists():
-            raise ResearchUnavailable("derived research index is absent")
-        _sha_bound(
-            index_path, profile.get("derived_index", {}), "derived research index"
-        )
+        _require_current_file(index_path, index_check.result(), "derived research index")
         self.index_path = index_path
         self.index_sha256 = profile["derived_index"]["sha256"]
         self.db = sqlite3.connect(
-            index_path.resolve().as_uri() + "?mode=ro&immutable=1", uri=True, check_same_thread=False
+            index_path.resolve().as_uri() + "?mode=ro&immutable=1",
+            uri=True, check_same_thread=False, factory=IndexReader,
         )
+        self.db.execute(f"PRAGMA mmap_size={MMAP_LIMIT_BYTES}")
         self.db.row_factory = sqlite3.Row
+        self._has_text_sources = self.db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_text_source'"
+        ).fetchone() is not None
+        self.db.compact = self._has_text_sources
         rel = self.db.execute("select * from corpus_release where id=1").fetchone()
         msha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
         if (
@@ -240,6 +279,7 @@ class ResearchQuery:
         # No persisted cache or TTL; a new corpus gets a fresh instance. Bound
         # entries because callers may supply arbitrarily many locale/scopes.
         self._scope_source_cache = OrderedDict()
+        self._scan_windows = OrderedDict()
         self.semantic = None
         self.lexicon = None
         self.production_retrieval = None
@@ -371,6 +411,7 @@ class ResearchQuery:
         self.timings = {
             "corpus_profile_parse": t1 - t0,
             "product_bundle_runtime_manifest_verification": t2 - t1,
+            # This wall interval includes overlapping R0 and index hashing.
             "source_artifact_sha_qualification": t3 - t2,
             "r0_provenance_qualification": t4 - t3,
             "derived_index_qualification": t5 - t4,
@@ -384,6 +425,7 @@ class ResearchQuery:
 
     def close(self):
         self._scope_source_cache.clear()
+        self._scan_windows.clear()
         for c in self.sources.values():
             c.close()
         if self.lexicon:
@@ -846,7 +888,14 @@ class ResearchQuery:
         unavailable = sorted(set(self.unavailable) & keys)
         unknown = []
         filtered = []
-        if locale:
+        if locale and self._has_text_sources:
+            # One covering-index probe per declared source/field, including
+            # the unknown-locale case. No need to join every body to its file.
+            present = ("SELECT DISTINCT s.source_key FROM research_text_source s WHERE EXISTS ("
+                       "SELECT 1 FROM research_text_data d WHERE d.source_id=s.id AND d.locale IS ?)")
+            filtered = sorted(self._scope_source_keys(present, (locale,)) & keys)
+            unknown = sorted(self._scope_source_keys(present, (None,)) & keys)
+        elif locale:
             filtered = sorted(self._scope_source_keys(
                 "select distinct source_key from research_text where locale=?", (locale,)
             ) & keys)
@@ -962,6 +1011,49 @@ class ResearchQuery:
             )
         return None, "ambiguous_or_absent_intent", []
 
+    def _scan_page(self, scope, after, sql, args):
+        """Reuse only ordered positions from an immutable literal scan.
+
+        SQLite cannot use trigrams for one- or two-character searches. Keep
+        the next few pages of (rank, id) pairs, never bodies or responses.
+        The cursor is self-contained, so an eviction or restart is harmless.
+        """
+        key = hashlib.sha256(json.dumps(scope, sort_keys=True).encode()).digest()
+        position = (int(after["rank"]), int(after["id"])) if after else (-1, 0)
+        take = scope["limit"] + 1
+        page = None
+        with self.source_lock:
+            window = self._scan_windows.get(key)
+            if window is not None and position >= window[0]:
+                positions = window[1]
+                offset = bisect_right(positions, position)
+                if len(positions) < SCAN_WINDOW_ROWS or offset + take <= len(positions):
+                    page = positions[offset:offset + take]
+                    self._scan_windows.move_to_end(key)
+        if page is None:
+            # Do not hold the shared lock during a full scan. Each result
+            # starts strictly after the position in this request's cursor.
+            positions = tuple((rank, row_id) for rank, row_id in
+                              self.db.execute(sql, [*args, SCAN_WINDOW_ROWS]))
+            with self.source_lock:
+                self._scan_windows[key] = (position, positions)
+                self._scan_windows.move_to_end(key)
+                if len(self._scan_windows) > MAX_SCAN_WINDOWS:
+                    self._scan_windows.popitem(last=False)
+            page = positions[:take]
+
+        # Ordinary source rechecks, snippets, byte budget and cursor creation
+        # run for every call, including a hit. A missing ID must fail closed.
+        rows = []
+        for pair in page:
+            row = self.db.execute(
+                "SELECT t.*, ? AS research_rank FROM research_text t WHERE t.id=?", pair
+            ).fetchone()
+            if row is None:
+                raise ResearchUnavailable("literal scan row missing")
+            rows.append(row)
+        return rows
+
     def search(
         self,
         corpus_ref,
@@ -1035,24 +1127,36 @@ class ResearchQuery:
             rank_args = []
             order = "t.id"
         else:
-            if after == 0:
-                after = {"rank": -1, "id": 0}
-            if not isinstance(after, dict) or set(after) != {"rank", "id"}:
-                raise ValueError("cursor position mismatch")
-            where.append("(research_rank>? or (research_rank=? and id>?))")
-            args.extend((int(after["rank"]), int(after["rank"]), int(after["id"])))
+            if after != 0:
+                if not isinstance(after, dict) or set(after) != {"rank", "id"}:
+                    raise ValueError("cursor position mismatch")
+                where.append("(research_rank>? or (research_rank=? and id>?))")
+                args.extend((int(after["rank"]), int(after["rank"]), int(after["id"])))
             rank_args = [query, query, query, query, query]
             order = "research_rank,id"
         filters = " and ".join(where) if where else "1=1"
         if len(query) >= 3 and all(ch.isalnum() or ch.isspace() for ch in query):
-            inner = f"select t.*,{rank} research_rank from research_text_fts f join research_text t on t.id=f.rowid where f.raw_text match ?"
+            if self._has_text_sources:
+                # A posting intersection is only a candidate set. Verify the
+                # exact contiguous string before ranking, pagination and LIMIT.
+                match = "research_text_fts MATCH ? AND instr(t.raw_text,?)>0"
+                terms = [trigram_candidates(query), query]
+            else:
+                match = "f.raw_text MATCH ?"
+                terms = ['"' + query.replace('"', '""') + '"']
+            inner = f"select t.*,{rank} research_rank from research_text_fts f join research_text t on t.id=f.rowid where {match}"
             sql = f"select * from ({inner}) t where {filters} order by {order} limit ?"
-            args = [*rank_args, '"' + query.replace('"', '""') + '"', *args, limit + 1]
+            args = [*rank_args, *terms, *args, limit + 1]
+            rows = self.db.execute(sql, args).fetchall()
         else:
             inner = f"select t.*,{rank} research_rank from research_text t where instr(t.raw_text,?)>0"
-            sql = f"select * from ({inner}) t where {filters} order by {order} limit ?"
-            args = [*rank_args, query, *args, limit + 1]
-        rows = self.db.execute(sql, args).fetchall()
+            args = [*rank_args, query, *args]
+            if legacy_cursor:
+                sql = f"select * from ({inner}) t where {filters} order by {order} limit ?"
+                rows = self.db.execute(sql, [*args, limit + 1]).fetchall()
+            else:
+                sql = f"select research_rank,id from ({inner}) t where {filters} order by {order} limit ?"
+                rows = self._scan_page(scope, after, sql, args)
         items = []
         for row in rows[:limit]:
             raw = self._recheck_text(row)

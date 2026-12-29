@@ -124,7 +124,7 @@ def test_talk_physical_explicit_projection_is_not_also_declared_unsupported():
     out.close()
 
 
-def pipeline(output, source_version="7.1"):
+def pipeline(output, source_version="7.1", *, suffixes=('1', '2')):
     """Two tiny source artifacts + real derived-index publication and receipts."""
     output.mkdir()
     job = object.__new__(Rebuild)
@@ -144,16 +144,17 @@ def pipeline(output, source_version="7.1"):
                 CREATE TABLE loading_tip_slot(id TEXT PRIMARY KEY,row_id,field,locale);
                 CREATE TABLE loading_tip_text(id TEXT PRIMARY KEY,slot_id,raw_text,source_path,pointer);
             ''')
-            for n in (1, 2):
+            for n, suffix in enumerate(suffixes, 1):
                 db.execute('INSERT INTO loading_tip_row VALUES(?,?,?)', (str(n),'synthetic.json','/'+str(n)))
                 db.execute('INSERT INTO loading_tip_slot VALUES(?,?,?,?)', (str(n),str(n),'body','CHS'))
                 db.execute('INSERT INTO loading_tip_text VALUES(?,?,?,?,?)',
-                    (str(n),str(n),body+' '+str(n),'synthetic.json','/'+str(n)+'/body'))
+                    (str(n),str(n),body+' '+suffix,'synthetic.json','/'+str(n)+'/body'))
         return {'artifact':seal(path)}
 
     def source_oracle(path, _):
         with sqlite3.connect(path.resolve().as_uri()+'?mode=ro&immutable=1',uri=True) as db:
-            if db.execute('SELECT raw_text FROM loading_tip_text ORDER BY id').fetchall() != [(body+' 1',),(body+' 2',)]:
+            expected = [(body+' '+suffix,) for suffix in suffixes]
+            if db.execute('SELECT raw_text FROM loading_tip_text ORDER BY CAST(id AS INTEGER)').fetchall() != expected:
                 raise ValueError('synthetic source stage mismatch')
         return {'status':'PASS'}
 
@@ -226,6 +227,83 @@ def pipeline(output, source_version="7.1"):
         'profile':'metadata/manifests/research/profile.json',
         'bindings':'bindings.json','index':'research_index/artifact.sqlite'})
     return job, manifest, bindings, config
+
+
+def test_positionless_trigrams_filter_noncontiguous_hits_before_limit(tmp_path):
+    from scripts.serve_dialogue import open_query
+
+    # All early distractors contain every required trigram, in the wrong
+    # order or with gaps. Neither a page nor its lookahead may include them.
+    values = ['def cde bcd abc', 'abc bcd cde def', 'abcde def', 'ABCDEF',
+              'abcdef', 'abcdef', 'abcdeF', '重复重复', 'A B C', '𝟙𠀀𠀁𠀂']
+    _, _, _, config = pipeline(tmp_path/'postings', '7.3', suffixes=values)
+    q = open_query(config)
+    try:
+        for term in ['abcdef', 'ABCDEF', 'abcdeF', 'abc', '重复重复', 'A B C', '𠀀𠀁𠀂',
+                     '𝟙𠀀𠀁𠀂', 'absent', 'a' * 5000]:
+            expected = q.db.execute('SELECT count(*) FROM research_text WHERE instr(raw_text,?)>0',
+                                    (term,)).fetchone()[0]
+            refs = []
+            cursor = None
+            while True:
+                result = q.search(q.corpus_ref, term, locale='CHS', limit=1, cursor=cursor)
+                for item in result['items']:
+                    assert term in item['snippet'] and item['evidence_ref'] not in refs
+                    refs.append(item['evidence_ref'])
+                cursor = result['next_cursor']
+                if cursor is None:
+                    assert result['scope_complete']
+                    break
+            assert len(refs) == expected
+    finally:
+        q.close()
+
+
+def test_short_literal_pages_keep_only_positions_and_recheck_the_live_source(tmp_path, monkeypatch):
+    from genshin_lore import research_query
+    from scripts.serve_dialogue import open_query
+
+    monkeypatch.setattr(research_query, 'SCAN_WINDOW_ROWS', 5)
+    monkeypatch.setattr(research_query, 'MAX_SCAN_WINDOWS', 2)
+    job, _, _, config = pipeline(tmp_path/'pages', '7.3', suffixes=list('123456789'))
+    q = open_query(config)
+    scans = []
+    q.db.set_trace_callback(lambda sql: scans.append(sql) if 'instr(t.raw_text,' in sql else None)
+
+    def page(cursor=None, locale='CHS', **options):
+        return q.search(q.corpus_ref, '合成', locale=locale, limit=2, cursor=cursor, **options)
+
+    try:
+        first = page()
+        assert page() == first
+        second = page(first['next_cursor'])
+        assert len(scans) == 1
+        assert all(isinstance(n, int) for _, positions in q._scan_windows.values()
+                   for pair in positions for n in pair)
+        with pytest.raises(ValueError, match='cursor scope mismatch'):
+            page(first['next_cursor'], locale='EN')
+        # A cursor remains usable across a window boundary, eviction or restart.
+        pages = [first, second]
+        while pages[-1]['next_cursor']:
+            pages.append(page(pages[-1]['next_cursor']))
+        refs = [item['evidence_ref'] for result in pages for item in result['items']]
+        assert len(refs) == len(set(refs)) == 9 and pages[-1]['scope_complete']
+        assert len(scans) == 3
+        assert not page(locale='EN')['items']
+        assert not page(families=['absent'])['items']
+        assert len(q._scan_windows) == 2
+        assert page(first['next_cursor']) == second
+        assert len(scans) == 6
+        assert page() == first
+        assert not page(source_prefix='absent')['items']
+        n = len(scans)
+        Path(str(job.path('tips'))+'-wal').touch()
+        with pytest.raises(research_query.ResearchUnavailable, match='drifted'):
+            page()
+        assert len(scans) == n
+    finally:
+        q.close()
+    assert not q._scan_windows
 
 
 @pytest.mark.parametrize('source_version', ['7.1', '7.2', '7.3'])

@@ -274,10 +274,10 @@
       "size_bytes": 52660111
     },
     {
-      "git_blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "git_blob": "0c2e5e9376400ac82551412af866d71dbbe22b22",
       "path": "TextMap/TextMapEN.json",
-      "sha256": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3",
-      "size_bytes": 58875976
+      "sha256": "7f521c5827ce9a868c58d2af8239b27840afd353b61b275d92bf09526c241458",
+      "size_bytes": 58875987
     },
     {
       "git_blob": "76528df9bf77193d8be77fc610d2411d73d3b9fd",
@@ -286,9 +286,9 @@
       "size_bytes": 67107307
     },
     {
-      "git_blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "git_blob": "55d2054be90795d184783c80681fa93b6e355e95",
       "path": "TextMap/TextMap_MediumCHS.json",
-      "sha256": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a",
+      "sha256": "1e49d59ae983294ce8e5be7f1f2b2e833bb281d574f227b0b0cde50efdc1b601",
       "size_bytes": 19405201
     },
     {
@@ -305,7 +305,7 @@
     }
   ],
   "reminder_numeric_policy": "all_top_level_integer_scalars_except_id_and_nextReminderId_are_uninterpreted_numeric_TextMap_candidate_observations; not_semantic_text_owners",
-  "snapshot": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
-  "source_tree": "d1878ccdd3c4d233ba80303be258e77050cf0f79",
+  "snapshot": "anime-game-data:7.3:660786898272e87b5c80560aa4b1e0f6b7cd908c",
+  "source_tree": "e71f095c6d92fe8b4b29d9edccb725e946936f03",
   "textmap_policy": "retain_all_main_and_medium_physical_candidates; no_cross_snapshot_fallback"
 }

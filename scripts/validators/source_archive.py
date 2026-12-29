@@ -117,25 +117,35 @@ def source_paths(source: Path) -> list[str]:
     """Enumerate the fixed source boundary independently of artifact row claims."""
     paths = []
 
-    def unreadable(error):
-        raise SystemExit("source inventory cannot traverse: " + str(error))
+    def visit(directory: Path, prefix: str):
+        # Independently enumerate the source, without following junctions or
+        # links. DirEntry.stat reuses a Windows enumeration's file metadata.
+        children = []
+        try:
+            with os.scandir(directory) as entries:
+                for entry in entries:
+                    name = prefix + '/' + entry.name
+                    info = entry.stat(follow_symlinks=False)
+                    if stat.S_ISDIR(info.st_mode):
+                        child = directory / entry.name
+                        if child.is_junction():
+                            raise SystemExit("source inventory junction: " + name)
+                        children.append((child, name))
+                    elif stat.S_ISREG(info.st_mode):
+                        paths.append(name)
+                    else:
+                        raise SystemExit("source inventory non-regular file: " + name)
+        except OSError as exc:
+            raise SystemExit("source inventory cannot traverse: " + str(exc)) from exc
+        for child, name in children:
+            visit(child, name)
 
     for name in ROOTS:
         root = source / name
         info = root.lstat()
-        if not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode):
+        if not stat.S_ISDIR(info.st_mode) or root.is_junction():
             raise SystemExit("fixed source root unavailable: " + name)
-        for current, directories, files in os.walk(root, followlinks=False, onerror=unreadable):
-            for directory in directories:
-                path = Path(current) / directory
-                info = path.lstat()
-                if not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode):
-                    raise SystemExit("source inventory non-directory: " + str(path))
-            for file in files:
-                path = Path(current) / file
-                if not stat.S_ISREG(path.lstat().st_mode):
-                    raise SystemExit("source inventory non-regular file: " + str(path))
-                paths.append(path.relative_to(source).as_posix())
+        visit(root, name)
     return sorted(paths, key=lambda value: value.encode("utf-8", "surrogateescape"))
 
 

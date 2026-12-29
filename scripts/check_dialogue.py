@@ -14,12 +14,14 @@ sys.path[:0] = [str(ROOT)]
 from scripts.check import payload
 
 
-async def check(config, released_runtime_root=None, source_cards=None):
+async def check(config, released_runtime_root=None, source_cards=None, check_sources=False):
     from scripts.runtime_config import load_runtime_paths
     config = Path(config).resolve()
     profile = json.loads(load_runtime_paths(config)['profile'].read_text())
     corpus = profile['corpus_ref']
     args = [str(ROOT/'scripts/serve_dialogue.py'), '--config', str(config)]
+    if check_sources:
+        args.append('--check-before-serve')
     if released_runtime_root:
         args += ['--released-runtime-root', str(released_runtime_root)]
     if source_cards:
@@ -69,6 +71,7 @@ async def check(config, released_runtime_root=None, source_cards=None):
             if invalid['status'] != 'invalid_request':
                 raise ValueError('MCP accepted a cursor with the wrong page limit')
             return {'status':'PASS_DIALOGUE_MCP', 'tools':names, 'pages':2,
+                    'dialogue_source_probes_verified':check_sources,
                     'body_and_provenance_equivalence':True,'cursor_mismatch_rejected':True,
                     'source_cards_readback_verified':True,
                     'reading_extension_release_accepted':False}
@@ -78,4 +81,8 @@ if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--config',type=Path,required=True)
     p.add_argument('--released-runtime-root',type=Path)
     p.add_argument('--source-cards',type=Path,help='optional writable private card directory; same option as serve_dialogue')
-    a=p.parse_args();print(json.dumps(anyio.run(check,a.config,a.released_runtime_root,a.source_cards),ensure_ascii=False))
+    p.add_argument('--check-sources',action='store_true',
+                   help='run the full local dialogue check on the same freshly qualified server')
+    a=p.parse_args()
+    print(json.dumps(anyio.run(check,a.config,a.released_runtime_root,a.source_cards,a.check_sources),
+                     ensure_ascii=False))

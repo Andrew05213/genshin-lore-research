@@ -6,8 +6,10 @@ CREATE TABLE source_file(
   sha256 TEXT NOT NULL,
   git_blob_oid TEXT NOT NULL
 ) WITHOUT ROWID;
+-- Large source records and candidates belong in table leaves. Keep their
+-- text identities explicit, unique and non-null independently of rowid.
 CREATE TABLE v1_row(
-  occurrence_id TEXT PRIMARY KEY,
+  occurrence_id TEXT NOT NULL PRIMARY KEY,
   snapshot_id TEXT NOT NULL,
   parser_build_id TEXT NOT NULL,
   ingest_run_id TEXT NOT NULL,
@@ -19,9 +21,9 @@ CREATE TABLE v1_row(
   raw_key_observations_json TEXT NOT NULL,
   UNIQUE(source_path,source_ordinal),
   UNIQUE(source_path,source_pointer)
-) WITHOUT ROWID;
+);
 CREATE TABLE v2_row(
-  occurrence_id TEXT PRIMARY KEY,
+  occurrence_id TEXT NOT NULL PRIMARY KEY,
   snapshot_id TEXT NOT NULL,
   parser_build_id TEXT NOT NULL,
   ingest_run_id TEXT NOT NULL,
@@ -32,7 +34,7 @@ CREATE TABLE v2_row(
   raw_record_sha256 TEXT NOT NULL,
   UNIQUE(source_path,source_ordinal),
   UNIQUE(source_path,source_pointer)
-) WITHOUT ROWID;
+);
 CREATE TABLE v2_owner(
   owner_id TEXT PRIMARY KEY,
   row_occurrence_id TEXT NOT NULL REFERENCES v2_row(occurrence_id),
@@ -54,7 +56,7 @@ CREATE TABLE v2_resolution(
   UNIQUE(owner_id,locale)
 ) WITHOUT ROWID;
 CREATE TABLE v2_candidate(
-  candidate_id TEXT PRIMARY KEY,
+  candidate_id TEXT NOT NULL PRIMARY KEY,
   owner_id TEXT NOT NULL REFERENCES v2_owner(owner_id),
   textmap_snapshot_id TEXT NOT NULL,
   textmap_parser_build_id TEXT NOT NULL,
@@ -73,15 +75,14 @@ CREATE TABLE v2_candidate(
   raw_record_sha256 TEXT NOT NULL,
   rendered_text_sha256 TEXT NOT NULL,
   UNIQUE(owner_id,source_path,pair_ordinal)
-) WITHOUT ROWID;
+);
 CREATE TABLE release(
   id INTEGER PRIMARY KEY CHECK(id=1),
   manifest_json TEXT NOT NULL
 ) WITHOUT ROWID;
-CREATE INDEX v1_source_order ON v1_row(source_path,source_ordinal);
-CREATE INDEX v2_source_order ON v2_row(source_path,source_ordinal);
-CREATE INDEX v2_owner_field ON v2_owner(field_name,row_occurrence_id);
-CREATE INDEX v2_candidate_text ON v2_candidate(raw_text,locale,owner_id);
+-- UNIQUE(source_path,source_ordinal) covers both ordered source reads.
+-- Assembly scans owners and candidates by primary key. Literal queries
+-- run against the assembled Research index, not the provider's raw_text.
 CREATE TRIGGER source_file_sealed_insert BEFORE INSERT ON source_file WHEN EXISTS(SELECT 1 FROM release WHERE id=1) BEGIN SELECT RAISE(ABORT,'immutable M3 evidence'); END;
 CREATE TRIGGER source_file_sealed_update BEFORE UPDATE ON source_file WHEN EXISTS(SELECT 1 FROM release WHERE id=1) BEGIN SELECT RAISE(ABORT,'immutable M3 evidence'); END;
 CREATE TRIGGER source_file_sealed_delete BEFORE DELETE ON source_file WHEN EXISTS(SELECT 1 FROM release WHERE id=1) BEGIN SELECT RAISE(ABORT,'immutable M3 evidence'); END;

@@ -16,6 +16,7 @@ import traceback
 from pathlib import Path
 
 from genshin_lore import research_index as old
+from genshin_lore.research_text_storage import CompactIndex, TEXT_INDEXES, TEXT_SCHEMA
 from genshin_lore.research71_candidate_adapters import SPECS, VERSION, adapt, character
 from genshin_lore.research71_candidate_relations import project, record_unsupported
 from genshin_lore.sealed_sqlite import open_immutable_readonly
@@ -163,7 +164,8 @@ def apply_core_contracts(out, source_key, mappings):
     try:
         out.executemany('INSERT INTO core_contract_binding VALUES(?,?,?)', [
             (parser, run, contract) for (parser, run), contract in bindings.items()])
-        for table in ('research_container','research_text'):
+        text_table = 'research_text_context' if isinstance(out, CompactIndex) else 'research_text'
+        for table in ('research_container', text_table):
             out.execute(f'''UPDATE {table} SET evidence_contract=(
                 SELECT contract FROM core_contract_binding b
                 WHERE b.parser={table}.evidence_parser AND b.run={table}.evidence_run)
@@ -203,7 +205,7 @@ def project_component(src, out, component, r0, counts, *, corpus_path):
     return cs,ts,rs,ks
 
 
-def run_oracle(db, manifest, bindings, *, text_workers=1):
+def run_oracle(db, manifest, bindings, *, text_workers=None):
     import runpy
     verify = runpy.run_path(str(ROOT/'scripts/validators/research_dataset.py'))['verify_connection']
     return verify(db, manifest, bindings, text_workers=text_workers)
@@ -212,7 +214,7 @@ def run_oracle(db, manifest, bindings, *, text_workers=1):
 def _durable_oracle(path, manifest, bindings, cache_kib, text_workers):
     final = open_immutable_readonly(path)
     try:
-        if text_workers > 1:
+        if text_workers is not None:
             final.execute(f"PRAGMA cache_size=-{cache_kib}")
             return run_oracle(final, manifest, bindings, text_workers=text_workers)
         return run_oracle(final, manifest, bindings)
@@ -228,8 +230,8 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
         raise ValueError('index_jobs must be 1, 3, 4 or 6')
     cache_kib = staging.PARALLEL_CACHE_KIB if index_jobs > 1 else staging.CACHE_KIB
     # The parent verifies coverage, containers and relations in its own slot.
-    paired = index_jobs == 6 and not compact
-    text_workers = 2 if paired else max(1, min(3, index_jobs - 1))
+    paired = index_jobs in (4, 6) and not compact
+    text_workers = index_jobs // 2 - 1 if paired else min(3, index_jobs - 1) or None
     verify = partial(run_oracle, text_workers=text_workers) if index_jobs > 1 else run_oracle
     output = Path(output).absolute()
     corpus_path = Path(corpus_path)
@@ -248,7 +250,7 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
             available_allocated_bytes=available_allocated_bytes)
         out = staging.connect(path, available_allocated_bytes, image_copies=2 if compact else 1,
                               cache_kib=cache_kib)
-        out.executescript(old.TABLE_SCHEMA)
+        out.executescript(old.COMPACT_BASE_TABLES + TEXT_SCHEMA + old.RELATION_TABLES)
         diagnostic.record('connection_policy', cache_kib=cache_kib, index_jobs=index_jobs,
             temp_cache_kib=staging.TEMP_CACHE_KIB, temp_store='FILE', mmap_bytes=0,
             max_page_count=out.execute('PRAGMA max_page_count').fetchone()[0],
@@ -289,13 +291,13 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
             phase_seconds[phase] = time.perf_counter() - phase_started
         phase = 'query_indexes'
         phase_started=time.perf_counter()
-        out.executescript(old.QUERY_INDEX_SCHEMA)
+        out.executescript(old.COMPACT_CONTAINER_INDEXES + TEXT_INDEXES + old.RELATION_INDEXES)
         phase_seconds['query_indexes']=time.perf_counter()-phase_started
         diagnostic.record('query_indexes_complete', seconds=phase_seconds['query_indexes'])
         phase = 'fts'
         diagnostic.record('fts_start', database_bytes=staging.database_bytes(out))
         phase_started=time.perf_counter()
-        out.execute("INSERT INTO research_text_fts(rowid,raw_text) SELECT id,raw_text FROM research_text")
+        out.execute("INSERT INTO research_text_fts(rowid,raw_text) SELECT id,raw_text FROM research_text_data")
         out.execute("INSERT INTO research_text_fts(research_text_fts,rank) VALUES('integrity-check',1)")
         out.execute("INSERT INTO corpus_release VALUES(1,?,?,?,?,?,?,?,?,?)",(old.sha256_file(corpus_path),manifest["corpus_ref"],"research-explicit-adapters-v2","deterministic-no-wall-clock",len(manifest["components"]),cs,ts,rs,ks));out.commit()
         phase_seconds['fts_integrity_and_release']=time.perf_counter()-phase_started
@@ -305,7 +307,7 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
         phase_started=time.perf_counter()
         if paired:
             # No VACUUM or other writes remain. Both complete passes can read
-            # this committed, fsynced image at once, with two text readers per
+            # this committed, fsynced image at once, with 1-2 text readers per
             # pass. Seal it across both passes AND the writer's close.
             import multiprocessing
             from concurrent.futures import ProcessPoolExecutor

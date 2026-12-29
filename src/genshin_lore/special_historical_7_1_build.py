@@ -10,10 +10,11 @@ import json
 import os
 import re
 import sqlite3
-import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+from .source_versions import qualified_blob_ids
 
 from .batch_m1_textmap import iter_textmap_pairs
 from .batch_m5c_projection import _iter_array
@@ -48,17 +49,9 @@ def _id(*parts: Any) -> str:
     return _sha(_json(parts).encode())[:40]
 
 
-def _git(root: Path, *args: str) -> str:
-    return subprocess.check_output(["git", "--no-optional-locks", "-C", str(root), *args], text=True).strip()
-
-
 def _qualify(root: Path, frozen: dict, rule: dict) -> dict[str, bytes]:
-    if (_git(root, "rev-parse", "HEAD"), _git(root, "rev-parse", "HEAD^{tree}")) != (
-            frozen["source_commit"], frozen["source_tree"]):
-        raise ValueError("7.1 source pin mismatch")
-    if _git(root, "status", "--porcelain", "--untracked-files=all"):
-        raise ValueError("7.1 source checkout dirty")
     paths = sorted(set(rule["primary_paths"] + rule["lookup_paths"] + frozen["textmap_paths"]))
+    blobs = qualified_blob_ids(root, frozen["source_commit"], frozen["source_tree"], paths)
     files = {}
     for relative in paths:
         path = root / relative
@@ -66,7 +59,7 @@ def _qualify(root: Path, frozen: dict, rule: dict) -> dict[str, bytes]:
             raise ValueError("source path unavailable: " + relative)
         raw = path.read_bytes()
         seal = frozen["source_files"][relative]
-        if (len(raw), _sha(raw), _git(root, "rev-parse", "HEAD:" + relative)) != (
+        if (len(raw), _sha(raw), blobs[relative]) != (
                 seal["size_bytes"], seal["sha256"], seal["git_blob_oid"]):
             raise ValueError("source file seal mismatch: " + relative)
         files[relative] = raw

@@ -78,7 +78,10 @@ def check(query):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, required=True)
-    p.add_argument('--check', action='store_true')
+    checks = p.add_mutually_exclusive_group()
+    checks.add_argument('--check', action='store_true')
+    checks.add_argument('--check-before-serve', action='store_true',
+                        help='require all local dialogue probes before accepting MCP requests')
     p.add_argument('--released-runtime-root', type=Path,
                    help='optional retained v1.1 code root; runs its original formal qualification, never falls back')
     p.add_argument('--citation-receipts', type=Path,
@@ -90,6 +93,13 @@ def main():
     try:
         if a.check:
             print(json.dumps(check(query), ensure_ascii=False)); return
+        if a.check_before_serve:
+            # Keep stdout exclusive to the MCP transport. Any failed source
+            # probe aborts before initialization and still closes the query.
+            result = check(query)
+            if result['status'] != 'PASS_LOCAL_DIALOGUE_SOURCE_EQUIVALENCE':
+                raise ValueError('dialogue source equivalence failed')
+            print(result['status'], file=sys.stderr, flush=True)
         import anyio
         if a.released_runtime_root:
             import importlib.util

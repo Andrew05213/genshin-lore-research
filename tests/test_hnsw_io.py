@@ -133,6 +133,36 @@ def test_load_exact_bytes_and_native_options(tmp_path, private, monkeypatch):
     assert not private.exists()
 
 
+def test_unicode_prefix_uses_existing_ascii_relative_name_without_copy(tmp_path, monkeypatch):
+    monkeypatch.setattr(hnsw_io, "_WINDOWS", True)
+    root = tmp_path / "安装目录"
+    parent = root / "semantic"
+    parent.mkdir(parents=True)
+    monkeypatch.chdir(root)
+    source = parent / "index.hnsw"
+    alias = hnsw_io._native_path(parent)
+    assert alias.isascii() and Path(alias).parent.samefile(parent)
+    source.write_bytes(BinaryIndex.payload)
+    monkeypatch.setattr(hnsw_io, "tempfile", SimpleNamespace(
+        mkdtemp=lambda **kwargs: pytest.fail("unnecessary temporary HNSW copy")))
+    index = BinaryIndex()
+    hnsw_io.load_index(index, source, max_elements=7)
+    assert index.loaded == (BinaryIndex.payload, {"max_elements": 7})
+    assert Path.cwd().samefile(root)
+
+
+def test_ascii_relative_name_rejects_changed_parent_or_other_volume(tmp_path, monkeypatch):
+    source = tmp_path / "other" / "index.hnsw"
+    source.parent.mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(os.path, 'relpath', lambda _: 'index.hnsw')
+    assert hnsw_io._ascii_relative(source) is None
+    def cross_volume(_):
+        raise ValueError('other volume')
+    monkeypatch.setattr(os.path, 'relpath', cross_volume)
+    assert hnsw_io._ascii_relative(source) is None
+
+
 def test_load_error_is_propagated_and_bytes_retained(tmp_path, private, monkeypatch):
     monkeypatch.setattr(hnsw_io, "_WINDOWS", True)
     source = tmp_path / "中文.hnsw"

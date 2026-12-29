@@ -5,12 +5,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Andrew05213/genshin-lore-research/releases/download/windows-7.3-v1/Genshin-Lore-Research-Setup.exe"><img height="36" src="https://img.shields.io/badge/Windows_x64-%E4%B8%8B%E8%BD%BD_7.3_%C2%B7_EXE-146B61?style=for-the-badge&amp;labelColor=102F3C" alt="下载 Windows x64 安装包 · 7.3"></a>
+  <a href="https://github.com/Andrew05213/genshin-lore-research/releases/download/windows-7.3-v2/Genshin-Lore-Research-Setup.exe"><img height="36" src="https://img.shields.io/badge/Windows_x64-%E4%B8%8B%E8%BD%BD_7.3_%C2%B7_EXE-146B61?style=for-the-badge&amp;labelColor=102F3C" alt="下载 Windows x64 安装包 · 7.3"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.3-v1">发布说明</a> ·
-  <a href="https://github.com/Andrew05213/genshin-lore-research/releases/download/windows-7.3-v1/Genshin-Lore-Research-Setup.exe.sha256">SHA-256</a> ·
+  <a href="https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.3-v2">发布说明</a> ·
+  <a href="https://github.com/Andrew05213/genshin-lore-research/releases/download/windows-7.3-v2/Genshin-Lore-Research-Setup.exe.sha256">SHA-256</a> ·
   <a href="docs/guides/windows-desktop.md">桌面指南</a> ·
   <a href="#从源码安装">源码安装</a>
 </p>
@@ -27,7 +27,7 @@
 
 ## 快速开始
 
-[下载 Windows 7.3 安装包](https://github.com/Andrew05213/genshin-lore-research/releases/download/windows-7.3-v1/Genshin-Lore-Research-Setup.exe)（约 122 MiB），双击运行并选择新目录。支持 Windows 10 / 11 x64，需 .NET Framework 4.8。安装包自带 Python 和 Node.js。
+[下载 Windows 7.3 v2 安装包](https://github.com/Andrew05213/genshin-lore-research/releases/download/windows-7.3-v2/Genshin-Lore-Research-Setup.exe)（约 122 MiB），双击运行并选择新目录。支持 Windows 10 / 11 x64，需 .NET Framework 4.8。安装包自带 Python 和 Node.js。
 
 | 想怎么用 | 在安装向导中选择 |
 | :--- | :--- |
@@ -37,13 +37,13 @@
 
 **第一次使用**，在「研究数据」中选「本机构建 7.3」。需要 Git for Windows 和网络，建议预留 **39 GB** 磁盘空间。默认按字面检索，需要语义检索时再勾选向量索引。
 
-**已有 7.3 数据库**，选「使用已有数据库」，指定原目录里的 `runtime-config.json`。从旧版升级请使用新目录，旧库、向量和客户端配置不会自动切换。
+**从 7.3 v1 升级**，想使用[12 月 24 日修订的游戏数据](https://github.com/DimbreathBot/AnimeGameData/commit/660786898272e87b5c80560aa4b1e0f6b7cd908c)和更小的索引，请选「本机构建 7.3」。只想升级程序，可选「使用已有数据库」并指定旧库的 `runtime-config.json`。原库仍使用原来的快照和索引，客户端配置不会自动切换。
 
 <details>
 <summary>其他安装方式、安装耗时与文件校验</summary>
 
 - 可以[导入个人离线包](docs/guides/windows-desktop.md#制作与导入个人离线包)，也可以先装程序，稍后准备资料。持有对应版本下载凭证时，可选[在线快速安装](docs/guides/windows-desktop.md#在线快速安装)，支持暂停和续传。
-- 一次 [Windows 7.3 实测](docs/reviews/migration-7.3.md#最终验证)中，使用本地来源和模型缓存构建完整数据库及向量索引用时 **25 分 39 秒**，不含下载、依赖准备和客户端配置。使用已有数据库安装并配置 MCP 用时约 **51 秒**。实际用时取决于硬件和网络。
+- [同机对照实测](docs/reviews/first-build-7.3-windows.md)使用 v1 的来源快照。优化后基础构建和桌面检查合计 **15 分 52 秒**，输出 **11.92 GB**。启用向量并指定四路时合计 **18 分 02 秒**，输出 **12.88 GB**。用时不含下载、解包和客户端配置。内存紧张时安装器会降低并发，实际耗时可能更长。
 - 当前安装包未做代码签名。可将 PowerShell 命令 `Get-FileHash .\Genshin-Lore-Research-Setup.exe` 的结果与发布页的 SHA-256 文件比对，核对下载内容是否一致。
 
 </details>
@@ -69,7 +69,7 @@ $genshin-lore-research
 <details>
 <summary>源码目录、手动构建与单组件验证</summary>
 
-源码环境需要 Python 3.12+ 和 Git。安装脚本将来源放在 `data/AnimeGameData-7.3/`，输出写入 `data/rebuilt-7.3/`，日志位于 `data/setup-logs/`。再次运行会核验已有构建回执，保留失败现场。遇到同名但配置不同的 MCP 连接时会停止，保留原配置。
+源码环境需要 Python 3.12+ 和 Git。安装脚本将来源放在 `data/AnimeGameData-7.3-v2/`，输出写入 `data/rebuilt-7.3-v2/`，日志位于 `data/setup-logs/`。再次运行会核验已有构建回执，保留失败现场。遇到同名但配置不同的 MCP 连接时会停止，保留原配置。
 
 - [手动构建 7.3](docs/guides/building-dataset.md#显式构建-73) 时显式传入 `--source-version 7.3`。`--stage all` 默认包含向量阶段，需先[取得固定模型](docs/guides/building-semantic.md)并指定 `--model-cache`。只构建基础数据可用 `--without-semantic`。
 - [基础组件指南](docs/guides/building-components.md)保留了 7.1 固定快照的最小示例。可用 `python scripts/build_component.py --list` 查看 14 类组件。`activity_archive` 示例只处理两条活动配置，适合验证构建环境。

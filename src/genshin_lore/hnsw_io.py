@@ -16,10 +16,28 @@ from .platform_io import sync_directory
 _WINDOWS = os.name == "nt"
 
 
+def _ascii_relative(path: Path) -> str | None:
+    """Use a shared Unicode path prefix without changing process cwd."""
+    try:
+        relative = os.path.relpath(path)
+        # The private save target need not exist yet. Check the existing
+        # parent by identity and never change the chosen file name.
+        if (relative.isascii() and Path(relative).name == path.name
+                and Path(relative).parent.samefile(path.parent)):
+            return relative
+    except (OSError, ValueError):
+        # Different drives or inaccessible parents cannot supply this alias.
+        pass
+    return None
+
+
 def _native_path(directory: Path) -> str:
     """Return an ASCII filename, using a short directory alias if necessary."""
     native = str(directory / "index.hnsw")
     if _WINDOWS and not native.isascii():
+        relative = _ascii_relative(directory / "index.hnsw")
+        if relative is not None:
+            return relative
         import ctypes
         from ctypes import wintypes
 
@@ -86,6 +104,10 @@ def load_index(index, path: str | Path, **kwargs) -> None:
     source = require_existing_file(path, "HNSW artifact")
     if not _WINDOWS or str(source.resolve()).isascii():
         index.load_index(str(source), **kwargs)
+        return
+    relative = _ascii_relative(source)
+    if relative is not None:
+        index.load_index(relative, **kwargs)
         return
     work = Path(tempfile.mkdtemp(prefix="genshin-lore-hnsw-"))
     staged = work / "index.hnsw"

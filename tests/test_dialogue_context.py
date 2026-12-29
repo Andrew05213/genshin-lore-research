@@ -44,6 +44,7 @@ def fixture(dialog_bodies=None):
     q.sources = sources
     q.coverage = []
     q._scope_source_cache = OrderedDict()
+    q._scan_windows = OrderedDict()
     q.source_lock = threading.RLock()
 
     def physical(key, ordinal, native, original):

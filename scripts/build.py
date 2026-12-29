@@ -21,13 +21,13 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from scripts.build_component import qualify, sha
-from scripts.build_workers import WorkerTree
+from scripts.build_workers import PARALLEL_MIN_BYTES, WorkerTree, available_memory
 from scripts.build_support import (
     RECEIPT_CONTRACT,
     load_object,
     pipeline_identity,
     require_success,
-    qualify_stage_dependency,
+    qualify_stage_dependencies,
 )
 
 SNAPSHOT = "anime-game-data:7.1:9587d1afbd9ab0419cdd00dc05ecd114b9e3fe99"
@@ -91,6 +91,21 @@ def allocated(paths):
 
     seen = set()
     return sum(_walk_bytes(Path(root), seen)[1] for root in paths)
+
+
+def accounting_root(output):
+    """Only an explicit project policy needs unrelated checkout allocations."""
+    from genshin_lore import storage_policy
+
+    if storage_policy.PROJECT_HARD_LIMIT_BYTES is not None or storage_policy.PROJECT_WARNING_BYTES is not None:
+        return ROOT
+    return Path(output)
+
+
+def build_allocation(output):
+    # The default budget covers writes under this output, even when the
+    # source and a previous release are both inside the installation tree.
+    return allocated(tuple(dict.fromkeys((accounting_root(output), Path(output)))))
 
 
 def release(path):
@@ -208,18 +223,21 @@ class Rebuild:
         return target
 
     def dependency_inputs(self, *names):
-        paths = []
-        for name in names:
-            paths.extend(qualify_stage_dependency(
-                getattr(self, "identity_root", ROOT), self.source, self.history,
-                self.output / name, name, self.snapshot,
-            ))
-        return paths
+        return qualify_stage_dependencies(
+            getattr(self, "identity_root", ROOT), self.source, self.history,
+            [(self.output / name, name) for name in names], self.snapshot,
+        )
+
+    def remaining_headroom(self):
+        from genshin_lore.storage_policy import available_headroom
+
+        used = max(0, build_allocation(self.output) - self.allocated_start)
+        # External allocations count against the live volume even when there
+        # is no private project ceiling. Never enlarge the initial budget.
+        return available_headroom(ROOT, self.output, explicit_budget=max(0, self.available - used))
 
     def index_headroom(self):
-        remaining = self.available - max(
-            0, allocated((ROOT, self.output)) - self.allocated_start
-        )
+        remaining = self.remaining_headroom()
         required = VACUUM_INDEX_PEAK_BYTES if getattr(self,'compact_index',False) else INDEX_BUILD_PEAK_BYTES
         if remaining < required:
             raise ValueError(
@@ -559,7 +577,7 @@ class Rebuild:
             self.task(
                 "narrative_" + family,
                 lambda p, f=family: module("narrative_7_1_build").build(
-                    f, self.source, p, ROOT, scope_path=scope
+                    f, self.source, p, accounting_root(p.parent), scope_path=scope
                 ),
                 lambda p, r: module("narrative_7_1_verify").verify(self.source, p, r, scope_path=scope),
             )
@@ -743,7 +761,7 @@ class Rebuild:
             report = b.build_r0_artifact(
                 self.source,
                 path,
-                repo_root=ROOT,
+                repo_root=accounting_root(path.parent),
                 snapshot_id=self.snapshot,
                 parser_build_id=parser,
                 ingest_run_id=run,
@@ -1196,9 +1214,42 @@ class Rebuild:
             "native_high_value_physical": "native_high_value",
         }
 
+        capability_sources = []
+        for cap in caps["capabilities"]:
+            cid = cap["capability_id"]
+            if cid.startswith("character_"):
+                continue
+            name = names.get(cid, cid)
+            if cid.startswith(("event_narrative_", "event_physical_")):
+                name = "event_" + cid.rsplit("_", 1)[1]
+            capability_sources.append((cap, name))
+        character_roles = ("foundation", "text", "lore", "voice")
+        extra_sources = (
+            (
+                "quest_review_binding",
+                "7.1-quest-review-binding",
+                "quest_review_archive",
+                "quest_review_binding",
+            ),
+            ("gcg_card", "7.1-gcg-card", "gcg_card_archive", "formal_compatible"),
+            ("subtitle", "7.1-subtitle", "subtitle_archive", "formal_compatible"),
+            (
+                "talk_physical",
+                "7.1-talk-physical",
+                "talk_physical_archive",
+                "talk_physical",
+            ),
+        )
+        # Qualify the whole set before any component metadata is used. The
+        # second check at task entry takes a fresh inventory after binding.
+        self.dependency_inputs(
+            "schema20_core", *(name for _, name in capability_sources),
+            *("character_" + role for role in character_roles),
+            *(name for name, *_ in extra_sources),
+        )
+
         def component(name, key, family, contract, adapter, **extra):
             receipt = self.output / name / "verified.json"
-            self.dependency_inputs(name)
             r = release(self.path(name)) if name != "schema20_core" else {}
             key = key.replace("7.1", self.version)
             c = {
@@ -1234,13 +1285,8 @@ class Rebuild:
             f"schema20-{self.version}-core33-materialization-v1",
             "core33",
         )
-        for cap in caps["capabilities"]:
+        for cap, name in capability_sources:
             cid = cap["capability_id"]
-            if cid.startswith("character_"):
-                continue
-            name = names.get(cid, cid)
-            if cid.startswith(("event_narrative_", "event_physical_")):
-                name = "event_" + cid.rsplit("_", 1)[1]
             r = release(self.path(name))
             contract = cap["contract"] if self.version == "7.1" else r.get("family_contract_version", r.get("contract"))
             if self.version in ("7.2", "7.3") and cid == "event_narrative_15":
@@ -1256,7 +1302,7 @@ class Rebuild:
                 registered_capability_id=cid,
                 limitations=cap["limitations"],
             )
-        for role in ("foundation", "text", "lore", "voice"):
+        for role in character_roles:
             r = release(self.path("character_" + role))
             component(
                 "character_" + role,
@@ -1268,22 +1314,7 @@ class Rebuild:
                 else "dependency_only",
                 derived_role=role,
             )
-        for name, key, family, adapter in (
-            (
-                "quest_review_binding",
-                "7.1-quest-review-binding",
-                "quest_review_archive",
-                "quest_review_binding",
-            ),
-            ("gcg_card", "7.1-gcg-card", "gcg_card_archive", "formal_compatible"),
-            ("subtitle", "7.1-subtitle", "subtitle_archive", "formal_compatible"),
-            (
-                "talk_physical",
-                "7.1-talk-physical",
-                "talk_physical_archive",
-                "talk_physical",
-            ),
-        ):
+        for name, key, family, adapter in extra_sources:
             r = release(self.path(name))
             component(
                 name,
@@ -1455,6 +1486,11 @@ class Rebuild:
 
     def start_embeddings(self, db):
         """Keep work private until the source oracles and index seal have passed."""
+        if not _parallel_memory_available():
+            # semantic() also supports computing the same sealed windows after
+            # the index closes. Do not keep ONNX resident during verification.
+            print("DEFER embedding inference until index publication (memory pressure)", flush=True)
+            return
         from scripts.builders.semantic import PendingEmbeddings
 
         recipe, parameters, files = self.semantic_settings()
@@ -1527,9 +1563,7 @@ class Rebuild:
             report = load(directory / "build.json")
         else:
             try:
-                remaining = self.available - max(
-                    0, allocated((ROOT, self.output)) - self.allocated_start
-                )
+                remaining = self.remaining_headroom()
                 report = builder.build(
                     index,
                     directory,
@@ -1631,10 +1665,17 @@ class Rebuild:
         )
 
 
+def _parallel_memory_available():
+    free = available_memory()
+    return free is None or free >= PARALLEL_MIN_BYTES
+
+
 def _parallel_sources(job, workers, start_worker, slots):
     """Fixed full-build dependencies. Never infer scheduler edges from names."""
     # All children use isolated reader state. Only core needs the TextMap
     # cache. The large index and embedding steps stay outside this pool.
+    # This insertion order also sets priority among ready tasks. Start the
+    # longer fan-out chains first and leave short leaf checks to fill gaps.
     prerequisites = {
         "r0": (),
         "quest_sources": (),
@@ -1643,14 +1684,14 @@ def _parallel_sources(job, workers, start_worker, slots):
         "event_sources": ("narrative",),
         "quest_followup": ("quest_sources",),
         "native_high_value": ("event_sources", "quest_sources"),
-        "native_successor": ("event_sources", "quest_followup"),
+        "codex": ("core",),
         "native_base": ("quest_followup",),
         "simple": (),
+        "character": (),
         "readable": ("r0", "simple"),
-        "codex": ("core",),
         "talk_physical": ("quest_sources",),
         "event_quest": ("quest_sources",),
-        "character": (),
+        "native_successor": ("event_sources", "quest_followup"),
     }
     outputs = {
         "r0": ("r0",),
@@ -1670,6 +1711,7 @@ def _parallel_sources(job, workers, start_worker, slots):
         "character": ("character_foundation", "character_text", "character_lore", "character_voice"),
     }
     ready = set()
+    throttled = False
     started = time.monotonic()
     while len(ready) < len(prerequisites):
         for stage, entry in workers.items():
@@ -1691,6 +1733,16 @@ def _parallel_sources(job, workers, start_worker, slots):
             if len(workers) - len(ready) >= slots:
                 break
             if stage not in workers and ready.issuperset(required):
+                # The installer chooses a ceiling at startup. Other programs
+                # can consume Windows commit headroom during a long build.
+                # Drain active workers under pressure, always allowing one
+                # ready stage to make progress when the pool becomes empty.
+                if len(workers) > len(ready) and not _parallel_memory_available():
+                    if not throttled:
+                        print("DEFER additional source workers (memory pressure)", flush=True)
+                    throttled = True
+                    break
+                throttled = False
                 start_worker(stage)
         if len(workers) == len(ready) < len(prerequisites):
             raise RuntimeError("incomplete source build dependency graph")
@@ -1930,7 +1982,7 @@ def main():
         check_model(args.model_cache)
     # Only these stages use an allocation delta. Source workers must not
     # inventory one another's transient files during concurrent publication.
-    allocated_start = allocated((ROOT, args.output_root)) if args.stage in ("all", "index", "semantic") else 0
+    allocated_start = build_allocation(args.output_root) if args.stage in ("all", "index", "semantic") else 0
     job = Rebuild(args.source, args.output_root, args.historical_source, source_version=args.source_version)
     job.available = args.available_allocated_bytes
     job.allocated_start = allocated_start
@@ -1948,5 +2000,29 @@ def main():
     run_stages(job, selected, args.textmap_cache_mib, args.jobs)
 
 
+def configure_build_git(env):
+    """Use one Git for Windows directory cache per invocation, without preload threads.
+
+    Each status still inspects the full worktree and untracked paths. Only
+    the build CLI and descendants get these options. Keep any unrelated
+    caller-provided command settings and avoid appending again in workers.
+    """
+    if sys.platform != 'win32':
+        return
+    options = (('core.preloadindex', 'false'), ('core.fscache', 'true'))
+    count = int(env.get('GIT_CONFIG_COUNT', '0'))
+    if count < 0 or count > len(env):
+        raise ValueError('invalid Git configuration count')
+    configured = {env.get(f'GIT_CONFIG_KEY_{i}', '').lower() for i in range(count)}
+    if configured.isdisjoint(key for key, _ in options):
+        for key, value in options:
+            env[f'GIT_CONFIG_KEY_{count}'] = key
+            env[f'GIT_CONFIG_VALUE_{count}'] = value
+            count += 1
+        env['GIT_CONFIG_COUNT'] = str(count)
+    env.setdefault('GIT_OPTIONAL_LOCKS', '0')
+
+
 if __name__ == "__main__":
+    configure_build_git(os.environ)
     main()

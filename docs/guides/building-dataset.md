@@ -2,7 +2,7 @@
 
 `scripts/build.py` 将固定来源重新解析为 35 个独立输入、Schema20 的 33 个 core providers 和统一 Research 索引。它不使用已部署数据库，不复制历史验收凭据，也不生成全游戏覆盖声明。
 
-Windows 7.2 桌面版的联网构建、个人离线包导入及 MCP 验收时间见 [Windows 完整安装实测](../windows-installer-performance.md)。
+Windows 7.3 从空目录重建、输出空间及字面查询的同机对照见[首次构建与检索实测](../reviews/first-build-7.3-windows.md)。7.2 桌面版的联网构建、个人离线包导入及 MCP 验收时间见 [Windows 完整安装实测](../windows-installer-performance.md)。
 
 早期固定来源新目录构建、非向量同条件对照和资源测量见 [非向量完整构建性能](../nonvector-build-performance.md)。更早执行见 [完整重建实验](../history/full-rebuild.md)、[Linux 性能记录](../linux-build-performance.md)；此前的整改与未通过范围见 [工程质量记录](../engineering-quality.md)。不同实现和运行的结果分别记录，不沿用历史成功。原 14 类基础组件入口和失败记录仍保留，不能代替完整链路的结果。
 
@@ -19,15 +19,15 @@ git -C data/AnimeGameData worktree add --detach ../AnimeGameData-history \
 
 ### 显式构建 7.3
 
-当前源码安装器固定到 [7.3 来源](https://github.com/DimbreathBot/AnimeGameData/commit/663f2f3ea151be236d223b7fc3860df101edfac4)。提交为 `663f2f3ea151be236d223b7fc3860df101edfac4`，文件树为 `d1878ccdd3c4d233ba80303be258e77050cf0f79`。手动重建时可用以下命令取得独立快照。历史来源仍使用上方指定的提交，向量阶段须先按[模型准备指南](building-semantic.md)取得固定模型。
+当前源码安装器固定到 [7.3 来源](https://github.com/DimbreathBot/AnimeGameData/commit/660786898272e87b5c80560aa4b1e0f6b7cd908c)。提交为 `660786898272e87b5c80560aa4b1e0f6b7cd908c`，文件树为 `e71f095c6d92fe8b4b29d9edccb725e946936f03`。手动重建时可用以下命令取得独立快照。历史来源仍使用上方指定的提交，向量阶段须先按[模型准备指南](building-semantic.md)取得固定模型。
 
 ```sh
-git init data/AnimeGameData-7.3
-git -C data/AnimeGameData-7.3 config core.autocrlf false
-git -C data/AnimeGameData-7.3 remote add origin https://github.com/DimbreathBot/AnimeGameData.git
-git -C data/AnimeGameData-7.3 fetch --depth 1 origin 663f2f3ea151be236d223b7fc3860df101edfac4
-git -C data/AnimeGameData-7.3 checkout --detach FETCH_HEAD
-.venv/bin/python scripts/build.py --source-version 7.3 --source data/AnimeGameData-7.3 --historical-source data/AnimeGameData-history --output-root data/rebuilt-7.3 --model-cache data/model-cache --stage all
+git init data/AnimeGameData-7.3-v2
+git -C data/AnimeGameData-7.3-v2 config core.autocrlf false
+git -C data/AnimeGameData-7.3-v2 remote add origin https://github.com/DimbreathBot/AnimeGameData.git
+git -C data/AnimeGameData-7.3-v2 fetch --depth 1 origin 660786898272e87b5c80560aa4b1e0f6b7cd908c
+git -C data/AnimeGameData-7.3-v2 checkout --detach FETCH_HEAD
+.venv/bin/python scripts/build.py --source-version 7.3 --source data/AnimeGameData-7.3-v2 --historical-source data/AnimeGameData-history --output-root data/rebuilt-7.3-v2 --model-cache data/model-cache --stage all
 ```
 
 Windows 将 Python 路径替换为 `.venv/Scripts/python.exe`。输出中的 `runtime-config.json` 属于新库，已有 MCP 项目不会被手动构建切换。详情见 [7.3 迁移记录](../reviews/migration-7.3.md)。
@@ -50,7 +50,7 @@ Windows 将 Python 路径替换为 `.venv/Scripts/python.exe`。输出中的 `ru
 
 ## 容量
 
-公开源码不设置固定项目容量上限。默认按输出卷真实空闲空间扣除1 GB余量，检查本次构建的预计新增空间；系统临时卷和依赖下载也须有足够空间。
+公开源码不设置固定项目容量上限。默认按输出卷真实空闲空间扣除 1 GB 余量，检查本次构建的预计新增空间。进入统一索引和向量阶段时，重新检查磁盘余量，并从初始预算中扣除本次输出目录的新增占用。已有的来源和旧版本目录无需反复遍历。设置私有项目上限或预警线后，继续统计整个项目及输出目录，按文件身份去重。系统临时卷和依赖下载也须有足够空间。
 
 可用 `--available-allocated-bytes` 显式给本次新增写入设定更小预算。若开发机器另有项目额度，将 `hard_limit_bytes`、`warning_bytes` 写入未跟踪的私有 JSON（正整数字节或 `null`），通过环境变量 `GENSHIN_LORE_STORAGE_POLICY` 指定其绝对路径。未选择私有文件时不启用额度；已选择但缺失或格式错误时拒绝继续。私有 hard 余量按项目 allocated bytes 及归属临时路径去重统计，不能用磁盘空闲代替。安装器、构建器和子进程继承相同私有设置；文件与机器专属数值不得提交 Git 或打包。
 
@@ -59,6 +59,10 @@ Windows 将 Python 路径替换为 `.venv/Scripts/python.exe`。输出中的 `ru
 Character 构建器与独立 oracle 各自按关系一次读取候选行，保留空集合、多候选及所有物理身份核对；foundation 的独立来源核验仍在每次资格检查时重放。M3/special 的 TextMap 查找可以仅为所需 key 生成 lexical hash，但仍完整解析所有词条，检查类型、重复 key、分隔符与尾随内容；完整物理 TextMap 扫描保持原行为。
 
 部分独立 oracle 和 Character 已封存输入使用有界 SQLite mmap，只作用于 `mode=ro&immutable=1` 的只读连接，上限为每库 2 GiB，并继续执行完整性、外键、来源行集和字节 seal 核验。存在 WAL、SHM 或 journal 时拒绝读取并保留现场。SQLite 可以按平台限制缩小或禁用映射，普通读取仍执行相同核验。写入、VACUUM 和发布使用原有连接；Windows 下不对仍需截断或替换的数据库启用此读取方式。
+
+新建的完整索引用 `research_text` 只读视图提供原有列。正文、物理主键、父项、语言和来源坐标逐条保留，重复的来源表、字段、文件和解析批次信息单独存储。两个来源有相同正文时仍有各自的记录和引用。已有平铺索引仍可读取，阶段恢复继续要求实现和输入完全匹配。
+
+新库的 FTS5 索引使用大小写敏感的 trigram，只保存命中行号，不存词位。适合走全文索引的字面查询取最多四个三字符片段求交集，在排序和截取页面前用 `instr` 核对连续原文。直接对内部索引执行长短语 `MATCH` 不再适用。请使用 `search_evidence`。短词或含标点的扫描查询在当前连接内最多保留 16 组排序位置，每组最多 256 对等级和行号。翻页仍回查来源，关闭连接即清空，原有游标可在同一语料重新打开后使用。
 
 Research 的适用父项和正文投影使用流式 `executemany`，按原顺序逐行消费来源，不累积整表待写列表；父项查询按最多 512 个来源行分批。每次批量写入完成后才检查 coverage 或运行后续投影，全部物理身份、候选、SQLite 约束和完整独立 oracle 保留。512 行限制不是进程总内存上限，单行正文大小仍影响内存。构建报告的 `phase_seconds` 分别记录投影、FTS、独立 oracle、压缩和发布耗时，`component_seconds` 记录各输入的投影及 seal 检查耗时。
 
@@ -100,9 +104,18 @@ Event/Native 的实际调度签名与动态路径另由编排测试检查。
 
 Windows 上的 R0、任务对白和可读文本扫描可并发预读小文件，每次扫描独立打开原始来源，仍按清单顺序解析和写入。每个扫描进程最多保留 32 个预读请求，每个请求最多缓存 256 KiB，大文件按顺序单独读取。预读队列上限不包括解析、数据库缓存和核验所需的内存。
 
-三路和四路模式下，统一索引仍由单个进程写入。提交后和最终映像发布前各运行一次完整核验。每次核验都从本轮数据库独立读取，上层进程核对覆盖范围、容器、关系和候选，分别由两个或三个只读子进程按连续 ID 区间逐条核对文本、来源坐标和归属。区间、总行数和文件身份都须匹配，两轮结果也须一致。一至两路模式执行同一套串行核验。
+统一索引始终由单个进程写入。完整核验独立执行两次，每次都检查覆盖范围、容器、关系、候选和所有正文的来源及归属。并行读取时按连续 ID 区间分配正文，核对区间、总行数和文件身份。两份完整报告必须一致。
 
-六路模式下，未请求压缩时在最后一次写入提交并刷盘后，同时运行两次完整核验。每次核验各有一个主进程和两个只读文本进程。两组分别读取本机来源并比较完整报告，核验前、关闭写连接后和发布后的文件摘要必须一致。请求压缩时仍先核验原库，再核验压缩后的映像。
+| 构建选项 | 未启用 `--compact-index` 时的索引核验 |
+| --- | --- |
+| `--jobs 1` 或 `2` | 两轮依次执行，每轮在同一进程内核对全部行。 |
+| `--jobs 3` | 两轮依次执行，每轮使用一个主进程和两个只读正文进程。 |
+| `--jobs 4` | 两轮同时执行，每轮使用一个主进程和一个只读正文进程。 |
+| `--jobs 6` | 两轮同时执行，每轮使用一个主进程和两个只读正文进程。 |
+
+同时核验只在最后一次写入已提交并刷盘后开始。核验前、关闭写连接后和发布后的文件摘要必须一致。显式启用 `--compact-index` 时，先核验原库，再核验压缩后的映像，每轮最多三个只读正文进程。
+
+Windows 三路及以上的全量构建在启动额外来源进程和提前计算向量前，会重新检查可用物理内存及系统剩余提交额度。任一低于 5 GiB 时，协调进程等待在途来源任务释放资源，至少允许一个已就绪的任务继续。向量预计算遇到同样的条件时延至索引发布后执行。其他程序在检查后的突发分配仍可能导致内存不足。
 
 三路、四路和六路全量向量构建可在全部文本行提交后，与查询索引、全文索引和两轮来源核验并行计算本次输入的文本向量。这部分计算只使用内存和显式指定的固定模型。只有索引完成核验和发布，并重新比对实现、模型、环境与按物理顺序提取的每个文本窗口后，才会写入语义文件。语义阶段仍须独立验证。失败时停止未完成推理，不从磁盘加载旧向量。此模式增加临时内存占用。Windows 显式使用至少 4 个推理线程时每批处理 16 条输入，其余情况保持 32 条。可用 `--embedding-threads` 指定线程数。
 

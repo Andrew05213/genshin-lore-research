@@ -85,3 +85,23 @@ def test_arbitrary_scopes_are_bounded_and_empty_results_are_cached():
             ['alpha'], [], [], ['alpha'], ['alpha'])
     finally:
         q.db.close()
+
+
+def test_compact_field_presence_matches_flat_coverage_and_does_not_read_text_rows():
+    expected, compact = query(), query()
+    try:
+        compact.db.executescript("""
+            CREATE TABLE research_text_source(id INTEGER PRIMARY KEY,source_key);
+            CREATE TABLE research_text_data(source_id,locale);
+            CREATE INDEX research_text_locale ON research_text_data(source_id,locale);
+            INSERT INTO research_text_source VALUES(1,'alpha'),(2,'alpha'),(3,'beta'),(4,'unsupported');
+            INSERT INTO research_text_data VALUES(1,'CHS'),(1,'CHS'),(2,NULL),(3,'EN');
+            DROP TABLE research_text;
+        """)
+        compact._has_text_sources = True
+        for locale in ('CHS', 'EN', 'unknown', None):
+            for families in (['first'], ['second'], ['undeclared'], None):
+                assert compact._scope_coverage(families, locale) == expected._scope_coverage(families, locale)
+    finally:
+        expected.db.close()
+        compact.db.close()

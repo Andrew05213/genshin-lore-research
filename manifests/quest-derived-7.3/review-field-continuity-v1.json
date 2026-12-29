@@ -54,7 +54,7 @@
     "ExcelBinOutput/QuestReviewTabGroupExcelConfigData.json": 8
   },
   "new_rows_policy": "continuity proves all old physical rows only; additional rows independently shape-checked and fully projected by source oracle",
-  "new_source_commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "new_source_commit": "660786898272e87b5c80560aa4b1e0f6b7cd908c",
   "old_source_commit": "26df1dfbdf05a82bbb1d97506859f3e1c40718d8",
   "source_seals": {
     "ExcelBinOutput/QuestReviewExcelConfigData.json": {

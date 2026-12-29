@@ -1,4 +1,5 @@
 """Exercise the real R0 path; synthetic Git pin probes are the only oracle stub."""
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import sqlite3
@@ -104,16 +105,48 @@ def test_source_inventory_rejects_nonregular_or_junction_entries(real_job,monkey
     else:
         entry=real_job.job.source/'BinOutput/not-regular.json'
         entry.write_text('[]',encoding='utf-8')
-        original=Path.lstat
-        def fake_lstat(self):
-            if self==entry:
-                from types import SimpleNamespace
-                return SimpleNamespace(st_mode=stat.S_IFLNK)
-            return original(self)
-        monkeypatch.setattr(Path,'lstat',fake_lstat)
+        original=module.os.scandir
+
+        def link_stat(*, follow_symlinks):
+            assert follow_symlinks is False
+            return SimpleNamespace(st_mode=stat.S_IFLNK)
+
+        @contextmanager
+        def fake_scandir(path):
+            with original(path) as children:
+                yield (SimpleNamespace(name=child.name, stat=link_stat)
+                       if Path(child.path)==entry else child for child in children)
+
+        monkeypatch.setattr(module.os,'scandir',fake_scandir)
         expected='non-regular file'
     with pytest.raises(module.BatchM3PhysicalError,match=expected):
         list(module._iter_source_files(real_job.job.source,('BinOutput',)))
+    with pytest.raises(SystemExit, match='fixed source root|junction|non-regular'):
+        oracle.source_paths(real_job.job.source)
+
+
+def test_source_inventory_uses_bytewise_order_and_propagates_directory_errors(real_job, monkeypatch):
+    source = real_job.job.source
+    directory = source/'BinOutput/rows'
+    directory.mkdir()
+    for name in ('Ω.json', '合成.json', 'A.json'):
+        (directory/name).write_bytes(b'[]')
+    expected = sorted((p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file()),
+                      key=lambda name: name.encode())
+    assert list(r0._iter_source_files(source, tuple(reversed(oracle.ROOTS)))) == expected
+    assert oracle.source_paths(source) == expected
+    original = r0.os.scandir
+
+    def deny(path):
+        if Path(path) == directory:
+            raise PermissionError('synthetic unreadable directory')
+        return original(path)
+
+    monkeypatch.setattr(r0.os, 'scandir', deny)
+    with pytest.raises(r0.BatchM3PhysicalError, match='cannot inspect'):
+        list(r0._iter_source_files(source, oracle.ROOTS))
+    with pytest.raises(SystemExit, match='cannot traverse'):
+        oracle.source_paths(source)
 
 
 @pytest.mark.parametrize('kind',['canonical','inventory'])
@@ -274,10 +307,30 @@ def test_compact_storage_retains_every_logical_field_and_legacy_reader(real_job)
             assert a.execute(f'SELECT * FROM {table} ORDER BY {order}').fetchall()==b.execute(f'SELECT * FROM {table} ORDER BY {order}').fetchall()
         assert a.execute('PRAGMA user_version').fetchone()[0]==1
         assert b.execute('PRAGMA user_version').fetchone()[0]==2
+        assert not b.execute("SELECT name FROM sqlite_master WHERE name IN "
+                             "('idx_physical_occurrence_file_ordinal','idx_source_file_relative_path')").fetchall()
         assert b.execute('SELECT DISTINCT typeof(value_sha256_bytes),length(value_sha256_bytes) FROM physical_occurrence_data').fetchall()==[('blob',32)]
         with pytest.raises(sqlite3.IntegrityError):
             b.execute("INSERT INTO physical_occurrence_data VALUES(999,1,0,'/',?)",(bytes(31),))
     assert json.loads((real_job.job.output/'r0/build.json').read_text())['metadata']['schema_version']==r0.COMPACT_SCHEMA_VERSION
+
+
+@pytest.mark.parametrize('mutation', [
+    'DROP VIEW physical_occurrence; CREATE VIEW physical_occurrence AS SELECT 1 WHERE 0',
+    'UPDATE physical_occurrence_data SET source_file_id=9999 WHERE occurrence_id=1',
+    'UPDATE physical_occurrence_data SET ordinal=999 WHERE occurrence_id=1',
+    "UPDATE physical_occurrence_data SET pointer=x'00' WHERE occurrence_id=1",
+    "PRAGMA ignore_check_constraints=ON; UPDATE physical_occurrence_data "
+    "SET value_sha256_bytes=printf('%032d',1) WHERE occurrence_id=1",
+])
+def test_compact_internal_verification_rejects_malformed_backing_rows(real_job, mutation):
+    real_job.job.r0()
+    artifact = real_job.job.path('r0')
+    with sqlite3.connect(artifact) as db:
+        db.executescript(mutation)
+    with pytest.raises(r0.BatchM3PhysicalError):
+        r0.verify_r0_artifact(artifact, snapshot_id=oracle.SNAPSHOT,
+                              parser_build_id=oracle.PARSER, ingest_run_id=oracle.RUN)
 
 
 @pytest.mark.parametrize('mutation',['orphan','hidden','file_binding'])

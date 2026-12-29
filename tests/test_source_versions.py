@@ -17,6 +17,21 @@ def test_registered_exact_source(version):
     assert source_pin(snapshot) == (version, commit, tree)
 
 
+def test_73_v1_identity_is_readable_but_not_a_new_build_target(tmp_path):
+    from genshin_lore.source_versions import scope_pin
+    commit = "663f2f3ea151be236d223b7fc3860df101edfac4"
+    tree = "d1878ccdd3c4d233ba80303be258e77050cf0f79"
+    snapshot = f"anime-game-data:7.3:{commit}"
+    assert source_pin(snapshot) == ("7.3", commit, tree)
+    assert PINS["7.3"] != (commit, tree)
+    with pytest.raises(ValueError, match="retained snapshot"):
+        qualify_source(tmp_path, snapshot)
+    with pytest.raises(ValueError, match="commit/tree"):
+        scope_pin(dict(snapshot_id=snapshot, source_commit=commit, source_tree=tree))
+    with pytest.raises(ValueError, match="exact source"):
+        source_pin(f"anime-game-data:7.2:{commit}")
+
+
 @pytest.mark.parametrize("version", sorted(PINS))
 def test_book_music_worker_accepts_the_registered_snapshot(version, tmp_path):
     from scripts.maintenance.native_book_music_scope import parse_args

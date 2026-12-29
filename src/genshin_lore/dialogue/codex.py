@@ -95,9 +95,11 @@ class CodexDialogue:
         child = self.child(parent, child)
         src = self.q._source(parent['source_key'])
         prefix = child['source_pointer'] + '/'
+        # Under SQLite BINARY ordering, '/' is immediately followed by '0'.
+        # This exact subtree range can use the existing root/pointer key.
         slots = src.execute('SELECT * FROM codex_text_slot WHERE root_id=? AND locale=? '
-            'AND substr(source_pointer,1,?)=? ORDER BY source_pointer,id',
-            (parent['occurrence_id'], locale, len(prefix), prefix)).fetchall()
+            'AND source_pointer>=? AND source_pointer<? ORDER BY source_pointer,id',
+            (parent['occurrence_id'], locale, prefix, child['source_pointer'] + '0')).fetchall()
         texts, names = [], []
         labels = []
         for slot in slots:

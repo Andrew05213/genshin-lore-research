@@ -10,10 +10,11 @@ import hashlib
 import json
 import os
 import sqlite3
-import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+from .source_versions import qualified_blob_ids
 
 from .batch_m1_textmap import iter_textmap_pairs
 from .batch_m5c_projection import _field_occurrences, _iter_array, _pointer, _walk_raw_fields
@@ -48,18 +49,10 @@ def identity(*parts: Any) -> str:
     return digest(canonical(parts).encode())[:40]
 
 
-def _git(source: Path, *args: str) -> str:
-    return subprocess.check_output(["git", "--no-optional-locks", "-C", str(source), *args], text=True).strip()
-
-
 def _qualify(source: Path, frozen: dict, rule: dict) -> dict[str, bytes]:
-    if (_git(source, "rev-parse", "HEAD"), _git(source, "rev-parse", "HEAD^{tree}")) != (
-            frozen["source_commit"], frozen["source_tree"]):
-        raise ValueError("exact 7.1 source pin required")
-    if _git(source, "status", "--porcelain", "--untracked-files=all"):
-        raise ValueError("7.1 source checkout is dirty")
     paths = set(rule["primary_paths"] + rule["lookup_paths"] + (
         frozen["textmap_paths"] if rule["text_owner_fields"] else []))
+    blobs = qualified_blob_ids(source, frozen["source_commit"], frozen["source_tree"], paths)
     result = {}
     for relative in sorted(paths):
         path = source / relative
@@ -67,7 +60,7 @@ def _qualify(source: Path, frozen: dict, rule: dict) -> dict[str, bytes]:
             raise ValueError("source path absent or symlink: " + relative)
         raw = path.read_bytes()
         entry = frozen["source_files"][relative]
-        if (len(raw), digest(raw), _git(source, "rev-parse", "HEAD:" + relative)) != (
+        if (len(raw), digest(raw), blobs[relative]) != (
                 entry["size_bytes"], entry["sha256"], entry["git_blob_oid"]):
             raise ValueError("source file identity drift: " + relative)
         result[relative] = raw

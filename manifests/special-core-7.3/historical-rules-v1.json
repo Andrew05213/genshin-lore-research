@@ -36,7 +36,7 @@
       "chapterTitleTextMapHash"
     ]
   },
-  "source_snapshot": "anime-game-data:7.3:663f2f3ea151be236d223b7fc3860df101edfac4",
+  "source_snapshot": "anime-game-data:7.3:660786898272e87b5c80560aa4b1e0f6b7cd908c",
   "world_archive": {
     "historical_rule_source": "src/genshin_lore/world_archive_phase4e3_contract.py",
     "opaque_policy": "source-native obfuscated fields and historical View configId/groupId are raw opaque observations; no cross-version field-role alignment",

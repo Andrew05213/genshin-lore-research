@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -173,10 +174,30 @@ def test_capacity_deduplicates_nested_roots_hardlinks_without_following_symlinks
 
 def test_index_budget_deducts_new_allocations_not_existing_resume_inputs(tmp_path,monkeypatch):
     build=job(tmp_path);build.available=9_000_000_000;build.allocated_start=5_000_000_000
+    monkeypatch.setattr(driver.shutil,'disk_usage',lambda _:SimpleNamespace(free=20_000_000_000))
     monkeypatch.setattr(driver,'allocated',lambda paths:6_000_000_000)
     assert build.index_headroom()==8_000_000_000
     build.allocated_start=6_000_000_000
     assert build.index_headroom()==9_000_000_000
+
+
+@pytest.mark.parametrize('quota,warning', [(None,None),(20_000_000_000,None),(None,15_000_000_000)])
+def test_allocation_scope_and_fresh_volume_reserve(tmp_path,monkeypatch,quota,warning):
+    from genshin_lore import batch_space, storage_policy
+    build=job(tmp_path)
+    build.available=12_000_000_000
+    build.allocated_start=1000
+    measured=[]
+    monkeypatch.setattr(storage_policy,'PROJECT_HARD_LIMIT_BYTES',quota)
+    monkeypatch.setattr(storage_policy,'PROJECT_WARNING_BYTES',warning)
+    monkeypatch.setattr(driver,'allocated',lambda paths:measured.append(tuple(paths)) or 2000)
+    monkeypatch.setattr(driver.shutil,'disk_usage',lambda _:SimpleNamespace(free=10_000_000_000))
+    monkeypatch.setattr(batch_space,'broad_inventory',lambda _:SimpleNamespace(allocated_bytes=12_000_000_000))
+    assert build.index_headroom()==(8_000_000_000 if quota else 9_000_000_000)
+    assert measured==[(driver.ROOT,tmp_path) if quota or warning else (tmp_path,)]
+    monkeypatch.setattr(driver.shutil,'disk_usage',lambda _:SimpleNamespace(free=7_999_999_999))
+    with pytest.raises(ValueError,match='consumed required index peak headroom'):
+        build.index_headroom()
 
 
 def test_index_budget_stops_when_new_stages_consume_required_headroom(tmp_path,monkeypatch):

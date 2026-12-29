@@ -218,9 +218,10 @@ def test_codex_failed_qualification_stops_before_index(tmp_path,monkeypatch):
     assert not json.loads(next(tmp_path.glob('codex-worker-*.json')).read_text())['parent_completed']
 
 
-@pytest.mark.parametrize("jobs", [3, 4, 6])
+@pytest.mark.parametrize("jobs,headroom", [(3, None), (4, 16 << 30), (6, 16 << 30), (4, 0)])
 @pytest.mark.parametrize("semantic", [False, True])
-def test_full_build_joins_only_qualified_dependencies(tmp_path, monkeypatch, semantic, jobs):
+def test_full_build_joins_only_qualified_dependencies(tmp_path, monkeypatch, semantic, jobs, headroom):
+    monkeypatch.setattr(build, "available_memory", lambda: headroom)
     events = []
     active = set()
     qualified = set()
@@ -254,7 +255,7 @@ def test_full_build_joins_only_qualified_dependencies(tmp_path, monkeypatch, sem
         if stage == "readable":
             assert {"document", "r0"} <= qualified
         active.add(stage)
-        assert len(active) <= jobs
+        assert len(active) <= (1 if headroom == 0 else jobs)
         events.append(stage)
         worker = Worker(command)
         def poll():
@@ -269,7 +270,8 @@ def test_full_build_joins_only_qualified_dependencies(tmp_path, monkeypatch, sem
     monkeypatch.setattr(build.time, "sleep", lambda _: None)
     selection = build.STAGES if semantic else build.STAGES[:-1]
     build.run_stages(j, selection, 512, jobs)
-    assert events[:jobs] == ["r0", "quest_sources", "core", "narrative", "simple", "character"][:jobs]
+    if headroom != 0:
+        assert events[:jobs] == ["r0", "quest_sources", "core", "narrative", "simple", "character"][:jobs]
     stages = (set(selection) - set(build.WORKER_GROUPS.values())) | set(build.WORKER_GROUPS)
     assert sorted(events) == sorted(stages)
     assert events[15:] == (["index", "semantic"] if semantic else ["index"])
@@ -279,6 +281,7 @@ def test_full_build_joins_only_qualified_dependencies(tmp_path, monkeypatch, sem
 
 @pytest.mark.parametrize("jobs", [3, 4, 6])
 def test_parallel_source_failure_stops_siblings_and_blocks_index(tmp_path, monkeypatch, jobs):
+    monkeypatch.setattr(build, "available_memory", lambda: None)
     j = job(tmp_path, [])
     workers = []
     def start(*args, **kwargs):

@@ -9,10 +9,11 @@ import hashlib
 import json
 import re
 import sqlite3
-import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+from .source_versions import qualified_blob_ids
 
 from .batch_m1_textmap import iter_textmap_pairs
 from .batch_m5c_projection import _iter_array
@@ -46,10 +47,6 @@ def _file_sha(path: Path) -> str:
 
 def _id(*parts: Any) -> str:
     return _sha(_json(parts).encode())[:40]
-
-
-def _git(root: Path, *args: str) -> str:
-    return subprocess.check_output(["git", "--no-optional-locks", "-C", str(root), *args], text=True).strip()
 
 
 def _expected_schema() -> list[tuple]:
@@ -124,12 +121,8 @@ def verify(source_root: str | Path, family: str, artifact_path: str | Path, *, c
     source_rules = rules[family]
     if boundary["provider_contract"] != source_rules["provider_contract"]:
         raise ValueError("provider rule identity differs")
-    if (_git(root, "rev-parse", "HEAD"), _git(root, "rev-parse", "HEAD^{tree}")) != (
-            frozen["source_commit"], frozen["source_tree"]):
-        raise ValueError("source git pin differs")
-    if _git(root, "status", "--porcelain", "--untracked-files=all"):
-        raise ValueError("source checkout dirty")
     paths = sorted(set(boundary["primary_paths"] + boundary["lookup_paths"] + frozen["textmap_paths"]))
+    blobs = qualified_blob_ids(root, frozen["source_commit"], frozen["source_tree"], paths)
     raw_files = {}
     expected = {table: [] for table in TABLES}
     for path in paths:
@@ -138,7 +131,7 @@ def verify(source_root: str | Path, family: str, artifact_path: str | Path, *, c
             raise ValueError("source file absent " + path)
         raw = file.read_bytes()
         seal = frozen["source_files"][path]
-        if (len(raw), _sha(raw), _git(root, "rev-parse", "HEAD:" + path)) != (
+        if (len(raw), _sha(raw), blobs[path]) != (
                 seal["size_bytes"], seal["sha256"], seal["git_blob_oid"]):
             raise ValueError("source file seal differs " + path)
         raw_files[path] = raw

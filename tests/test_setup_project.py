@@ -13,6 +13,18 @@ import pytest
 from scripts import setup_project as setup
 
 
+def test_bootstrap_picks_windows_parallelism_after_downloading_and_honors_manual_jobs(monkeypatch):
+    monkeypatch.setattr(setup, 'sys', SimpleNamespace(platform='win32'))
+    monkeypatch.setattr(setup, 'os', SimpleNamespace(cpu_count=lambda: 16))
+    monkeypatch.setattr(setup, 'available_memory', lambda: 13 << 30)
+    assert setup.build_options(None) == ['--jobs', 4, '--embedding-threads', 8, '--textmap-cache-mib', 1024]
+    monkeypatch.setattr(setup, 'available_memory', lambda: 3 << 30)
+    assert setup.build_options(None) == ['--jobs', 1, '--embedding-threads', 8, '--textmap-cache-mib', 0]
+    assert setup.build_options(3) == ['--jobs', 3]
+    monkeypatch.setattr(setup, 'sys', SimpleNamespace(platform='linux'))
+    assert setup.build_options(None) == ['--jobs', 2]
+
+
 def test_release_history_plan_contains_only_pinned_file_identities(tmp_path):
     plan = setup.history_plan(setup.ROOT)
     assert set(plan) == {'contract', 'commit', 'tree', 'source', 'files'}
@@ -123,23 +135,56 @@ def test_finish_preserves_full_build_and_checks_before_config(monkeypatch, tmp_p
     commands = [args for kind, args in events if kind == 'run']
     build = next(args for args in commands if args[1].endswith('build.py'))
     assert build[build.index('--source-version') + 1] == '7.3'
-    assert build[build.index('--source') + 1] == str(tmp_path / 'data' / 'AnimeGameData-7.3')
-    output = tmp_path / 'data' / 'rebuilt-7.3'
+    assert build[build.index('--source') + 1] == str(tmp_path / 'data' / 'AnimeGameData-7.3-v2')
+    output = tmp_path / 'data' / 'rebuilt-7.3-v2'
     assert build[build.index('--output-root') + 1] == str(output)
-    assert events[0] == ('source', (tmp_path / 'data' / 'AnimeGameData-7.3',
-        '663f2f3ea151be236d223b7fc3860df101edfac4',
-        'd1878ccdd3c4d233ba80303be258e77050cf0f79'))
+    assert events[0] == ('source', (tmp_path / 'data' / 'AnimeGameData-7.3-v2',
+        '660786898272e87b5c80560aa4b1e0f6b7cd908c',
+        'e71f095c6d92fe8b4b29d9edccb725e946936f03'))
     assert build[build.index('--stage') + 1] == 'all'
     assert build[build.index('--jobs') + 1] == '1'
     assert '--model-cache' in build
     assert '--without-semantic' not in build
     assert '--compact-index' not in build
-    assert commands[-2][1].endswith('serve_dialogue.py')
-    assert commands[-2][-1] == '--check'
+    assert commands[-2] == build
     assert commands[-1][1].endswith('check_dialogue.py')
+    assert '--check-sources' in commands[-1]
+    assert not Path(commands[-1][commands[-1].index('--source-cards') + 1]).exists()
     assert events[-1][0] == 'config'
     assert events[-1][1] == (tmp_path, Path('python.exe'), output / 'runtime-config.json')
-    assert all(str(output / 'runtime-config.json') in args for args in commands[-2:])
+    assert str(output / 'runtime-config.json') in commands[-1]
+
+
+def test_dialogue_source_failure_closes_runtime_before_serving(monkeypatch, tmp_path, capsys):
+    from scripts import serve_dialogue
+    closed = []
+    query = SimpleNamespace(close=lambda: closed.append(True))
+    monkeypatch.setattr(serve_dialogue, 'open_query', lambda *args: query)
+    monkeypatch.setattr(serve_dialogue, 'check', lambda q: {'status': 'NOT_RUN'})
+    monkeypatch.setattr(sys, 'argv', ['serve_dialogue.py', '--config', str(tmp_path / 'local.json'),
+                                     '--check-before-serve'])
+    with pytest.raises(ValueError, match='source equivalence'):
+        serve_dialogue.main()
+    assert closed == [True] and not capsys.readouterr().out
+
+
+def test_setup_removes_its_private_probe_cards_on_error(tmp_path):
+    config = tmp_path / 'config.json'
+    prior = tmp_path / 'source-cards'
+    prior.mkdir()
+    (prior / 'keep').write_bytes(b'prior')
+    directories = []
+
+    def failed(args):
+        cards = Path(args[args.index('--source-cards') + 1])
+        assert cards.is_dir() and not cards.samefile(prior)
+        directories.append(cards)
+        (cards / 'test').write_bytes(b'probe')
+        raise subprocess.CalledProcessError(1, args)
+
+    with pytest.raises(subprocess.CalledProcessError):
+        setup.verify_runtime(tmp_path, Path('python'), config, failed)
+    assert not directories[0].exists() and (prior / 'keep').read_bytes() == b'prior'
 
 
 def test_installer_source_pin_matches_registered_73_contract():
@@ -151,7 +196,9 @@ def test_installer_source_pin_matches_registered_73_contract():
 def test_73_finish_leaves_old_installation_bytes_untouched(monkeypatch, tmp_path):
     old_files = ['data/AnimeGameData/old-source.json', 'data/rebuilt/verified.json',
                  'data/rebuilt/runtime-config.json', 'data/AnimeGameData-7.2/old-source.json',
-                 'data/rebuilt-7.2/verified.json', 'data/rebuilt-7.2/runtime-config.json']
+                 'data/rebuilt-7.2/verified.json', 'data/rebuilt-7.2/runtime-config.json',
+                 'data/AnimeGameData-7.3/old-source.json', 'data/rebuilt-7.3/verified.json',
+                 'data/rebuilt-7.3/runtime-config.json']
     original = b'private synthetic old installation\r\n'
     for name in old_files:
         path = tmp_path / name
@@ -175,7 +222,7 @@ def test_73_finish_leaves_old_installation_bytes_untouched(monkeypatch, tmp_path
 
 @pytest.mark.parametrize('invalid', ['commit', 'tree', 'dirty'])
 def test_73_source_rejection_stops_before_model_build_and_config(monkeypatch, tmp_path, invalid):
-    source = tmp_path / 'data/AnimeGameData-7.3'
+    source = tmp_path / 'data/AnimeGameData-7.3-v2'
     source.mkdir(parents=True)
     monkeypatch.setattr(setup, 'headroom', lambda _: setup.PEAK)
     def run(args, *, capture=False):
@@ -193,10 +240,10 @@ def test_73_source_rejection_stops_before_model_build_and_config(monkeypatch, tm
     monkeypatch.setattr(setup, 'configure_codex', lambda *args: pytest.fail('registered rejected source'))
     with pytest.raises(ValueError, match='Pinned source differs|Dirty source|Source tree differs'):
         setup.finish(tmp_path, Path('python.exe'), 1)
-    assert not (tmp_path / 'data/rebuilt-7.3').exists()
+    assert not (tmp_path / 'data/rebuilt-7.3-v2').exists()
 
 
-@pytest.mark.parametrize('failed_script', ['fetch_semantic_model.py', 'build.py', 'serve_dialogue.py', 'check_dialogue.py'])
+@pytest.mark.parametrize('failed_script', ['fetch_semantic_model.py', 'build.py', 'check_dialogue.py'])
 def test_failure_never_registers_mcp(monkeypatch, tmp_path, failed_script):
     monkeypatch.setattr(setup, 'checkout', lambda *args: None)
     monkeypatch.setattr(setup, 'headroom', lambda _: setup.PEAK)
