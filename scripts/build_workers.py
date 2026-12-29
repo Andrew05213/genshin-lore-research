@@ -14,6 +14,7 @@ import subprocess
 import sys
 import time
 
+PARALLEL_MIN_BYTES = 5 << 30
 WINDOWS = os.name == 'nt'
 STOP_GRACE_SECONDS = 30
 KILL_WAIT_SECONDS = 5
@@ -25,6 +26,22 @@ if sys.stdin.buffer.read(1) != b'G':
 sys.argv = sys.argv[1:]
 runpy.run_path(sys.argv[0], run_name='__main__')
 '''
+
+
+def available_memory():
+    """Use the tighter of physical and commit headroom for Windows builds."""
+    if sys.platform != "win32":
+        return None
+    class MemoryStatus(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_uint32), ("load", ctypes.c_uint32),
+                    ("total", ctypes.c_uint64), ("available", ctypes.c_uint64),
+                    ("commit_limit", ctypes.c_uint64), ("commit_available", ctypes.c_uint64),
+                    ("remaining", ctypes.c_uint64 * 3)]
+    status = MemoryStatus()
+    status.length = ctypes.sizeof(status)
+    if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        return min(status.available, status.commit_available)
+    return None
 
 
 class _Accounting(ctypes.Structure):

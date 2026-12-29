@@ -42,12 +42,14 @@ def readonly(path):
 
 
 def qualify_source(source, snapshot_id=SNAPSHOT):
-    from .source_versions import source_pin
-    _, COMMIT, TREE = source_pin(snapshot_id)
+    from .source_versions import PINS, source_pin
+    version, COMMIT, TREE = source_pin(snapshot_id)
+    if (COMMIT, TREE) != PINS[version]:
+        raise ValueError("retained snapshot cannot qualify a new build")
     def git(*args):
         return subprocess.check_output(["git", "--no-optional-locks", "-C", str(source), *args], text=True).strip()
     if git("rev-parse", "HEAD") != COMMIT or git("rev-parse", "HEAD^{tree}") != TREE:
-        raise ValueError("exact 7.1 source commit/tree required")
+        raise ValueError(f"exact {version} source commit/tree required")
     if git("status", "--porcelain", "--untracked-files=all"):
         raise ValueError("source checkout must be clean")
 

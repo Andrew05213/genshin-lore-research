@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from .batch_release import fsync_file
 from .platform_io import ordered_file_bytes, peak_rss_bytes
 import sqlite3
 import subprocess
@@ -167,7 +168,6 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
     fd, stage_name = tempfile.mkstemp(prefix=".qt71-stage-", suffix=".sqlite", dir=output.parent)
     os.close(fd)
     stage = Path(stage_name)
-    compact = stage.with_name(stage.name + ".compact")
     conn = None
     source_hashes = {}
     counters = Counter()
@@ -175,11 +175,12 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
     heartbeat = [time.monotonic()]
     try:
         conn = sqlite3.connect(stage)
+        conn.execute("PRAGMA page_size=8192")
         conn.execute("PRAGMA journal_mode=OFF")
         conn.execute("PRAGMA synchronous=OFF")
         conn.execute("PRAGMA foreign_keys=ON")
         # Random hash keys touch many index leaves. Keep the hot pages in
-        # this staging connection, up to 256 MiB, through the integrity checks.
+        # the staging connection during ingestion, up to 256 MiB.
         conn.execute("PRAGMA cache_size=-262144")
         conn.executescript(SCHEMA.read_text())
         talk_roots = defaultdict(list)
@@ -283,7 +284,46 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
             ))
             counters["main_quest_rows"] += 1
 
+        main_count = len(main_rows)
+        del main_raw, main_rows
+        # Finish the reference graphs before loading localized TextMaps.
+        # The two sets of lookup tables are large and have disjoint lifetimes.
+        for rid, native in conn.execute("SELECT id,native_id FROM physical_reference").fetchall():
+            candidates = sorted(talk_roots.get(native, []), key=lambda item: (item["path"], item["pointer"]))
+            status = "missing" if not candidates else "ambiguous" if len(candidates) > 1 else "terminal_unresolved" if candidates[0]["kind"] == "mapping_unresolved" else "resolved_unique"
+            conn.execute("UPDATE physical_reference SET status=?,candidates_json=? WHERE id=?", (status, canonical(candidates), rid))
+            states["reference_" + status] += 1
+            _heartbeat("references", counters, heartbeat)
+
+        del talk_roots
+        last_node = ""
+        while True:
+            batch = conn.execute(
+                "SELECT id,container_id,successors_json FROM talk_node WHERE id>? ORDER BY id LIMIT 4096",
+                (last_node,),
+            ).fetchall()
+            if not batch:
+                break
+            for nid, cid, raw_next in batch:
+                if raw_next == "[]":  # already the canonical empty observation list
+                    continue
+                observations = []
+                for ordinal, target in enumerate(json.loads(raw_next)):
+                    local = local_nodes[cid].get(str(target), [])
+                    global_hits = node_ids.get(str(target), [])
+                    status = "local" if len(local) == 1 else "ambiguous_local" if local else "external" if len(global_hits) == 1 else "ambiguous_external" if global_hits else "dangling"
+                    observations.append({
+                        "ordinal": ordinal, "raw_target_id": target, "status": status,
+                        "local_candidates": local, "physical_candidates": global_hits if not local else [],
+                    })
+                    states["successor_" + status] += 1
+                conn.execute("UPDATE talk_node SET successors_json=? WHERE id=?", (canonical(observations), nid))
+                _heartbeat("successors", counters, heartbeat)
+            last_node = batch[-1][0]
+
+        del node_ids, local_nodes
         maps = _textmaps(root, scope, wanted_hashes, blobs, conn)
+        del wanted_hashes
         for nid, hash_value, text_mapping in conn.execute("SELECT id,text_hash,text_mapping FROM talk_node"):
             for locale in LOCALES:
                 hits = maps[locale].get(hash_value, []) if hash_value is not None else []
@@ -299,37 +339,8 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
                 counters["text_slots"] += 1
             _heartbeat("text", counters, heartbeat)
 
-        for rid, native in conn.execute("SELECT id,native_id FROM physical_reference").fetchall():
-            candidates = sorted(talk_roots.get(native, []), key=lambda item: (item["path"], item["pointer"]))
-            status = "missing" if not candidates else "ambiguous" if len(candidates) > 1 else "terminal_unresolved" if candidates[0]["kind"] == "mapping_unresolved" else "resolved_unique"
-            conn.execute("UPDATE physical_reference SET status=?,candidates_json=? WHERE id=?", (status, canonical(candidates), rid))
-            states["reference_" + status] += 1
-            _heartbeat("references", counters, heartbeat)
-
-        last_node = ""
-        while True:
-            batch = conn.execute(
-                "SELECT id,container_id,successors_json FROM talk_node WHERE id>? ORDER BY id LIMIT 4096",
-                (last_node,),
-            ).fetchall()
-            if not batch:
-                break
-            for nid, cid, raw_next in batch:
-                observations = []
-                for ordinal, target in enumerate(json.loads(raw_next)):
-                    local = local_nodes[cid].get(str(target), [])
-                    global_hits = node_ids.get(str(target), [])
-                    status = "local" if len(local) == 1 else "ambiguous_local" if local else "external" if len(global_hits) == 1 else "ambiguous_external" if global_hits else "dangling"
-                    observations.append({
-                        "ordinal": ordinal, "raw_target_id": target, "status": status,
-                        "local_candidates": local, "physical_candidates": global_hits if not local else [],
-                    })
-                    states["successor_" + status] += 1
-                conn.execute("UPDATE talk_node SET successors_json=? WHERE id=?", (canonical(observations), nid))
-                _heartbeat("successors", counters, heartbeat)
-            last_node = batch[-1][0]
-
-        expected = {"quest_files": len(quest_paths), "talk_files": len(talk_paths), "main_quest_rows": len(main_rows)}
+        del maps
+        expected = {"quest_files": len(quest_paths), "talk_files": len(talk_paths), "main_quest_rows": main_count}
         for key, value in expected.items():
             if counters[key] != value:
                 raise ValueError("silent source skip in " + key)
@@ -357,15 +368,26 @@ def build(source_root: Path, scope_path: Path, output: Path) -> dict:
             implementation, canonical(dict(sorted(counters.items()))), canonical(dict(sorted(states.items()))),
         ))
         conn.commit()
-        if conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok" or conn.execute("PRAGMA foreign_key_check").fetchall():
-            raise ValueError("7.1 Quest/Talk candidate SQLite integrity failure")
-        conn.execute("VACUUM INTO ?", (str(compact),))
         conn.close()
         conn = None
+        # This is the final image. Flush it before opening a normally locked
+        # reader and close that reader before publishing on Windows.
+        if stage.is_symlink() or any(os.path.lexists(str(stage) + suffix)
+                                     for suffix in ("-wal", "-shm", "-journal")):
+            raise FileExistsError("candidate staging file changed or has sidecars")
+        fsync_file(stage)
+        conn = sqlite3.connect(stage.absolute().as_uri() + "?mode=ro", uri=True)
+        conn.execute("PRAGMA mmap_size=2147483648")
+        if conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok" or conn.execute("PRAGMA foreign_key_check").fetchall():
+            raise ValueError("7.1 Quest/Talk candidate SQLite integrity failure")
+        conn.close()
+        conn = None
+        if any(os.path.lexists(str(p) + suffix) for p in (stage, output)
+               for suffix in ("-wal", "-shm", "-journal")):
+            raise FileExistsError("candidate sidecar appeared during verification")
         if output.exists() or output.is_symlink():
             raise FileExistsError("candidate target appeared during build")
-        os.link(compact, output)
-        compact.unlink()
+        os.link(stage, output)
         report = {
             "contract": CONTRACT, "status": "candidate_unverified", "product_accepted": False,
             "snapshot_id": SNAPSHOT, "source_commit": COMMIT, "source_tree": TREE,

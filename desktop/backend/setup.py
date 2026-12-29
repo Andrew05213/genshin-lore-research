@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import ctypes
 import json
 import os
 from pathlib import Path
@@ -77,60 +76,11 @@ def verify(config):
     print("GLR_PHASE=核验数据、来源和 MCP 连接", flush=True)
     if not config.is_file():
         raise ValueError(f"Runtime config does not exist: {config}")
-    run(
-        [
-            sys.executable,
-            ROOT / "scripts/serve_dialogue.py",
-            "--config",
-            config,
-            "--check",
-        ]
-    )
-    # The protocol smoke saves synthetic-use reading cards from the real corpus.
-    # Their destination must not be the user's existing evidence directory.
-    with tempfile.TemporaryDirectory(prefix="glr-check-") as cards:
-        run(
-            [
-                sys.executable,
-                ROOT / "scripts/check_dialogue.py",
-                "--config",
-                config,
-                "--source-cards",
-                cards,
-            ]
-        )
+    existing_setup.verify_runtime(ROOT, sys.executable, config, run)
 
 
-def available_memory():
-    """Available physical bytes, including on Windows embeddable Python."""
-    if sys.platform != "win32":
-        return None
-    class MemoryStatus(ctypes.Structure):
-        _fields_ = [("length", ctypes.c_uint32), ("load", ctypes.c_uint32),
-                    ("total", ctypes.c_uint64), ("available", ctypes.c_uint64),
-                    ("remaining", ctypes.c_uint64 * 5)]
-    status = MemoryStatus()
-    status.length = ctypes.sizeof(status)
-    if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
-        return status.available
-    return None
-
-
-def build_limits(cpus, memory):
-    """Bound parallel SQLite writers separately from ONNX inference."""
-    cpus = max(1, cpus or 1)
-    gib = memory / (1 << 30) if memory is not None else None
-    if cpus >= 12 and gib is not None and gib >= 14:
-        jobs = 6
-    elif cpus >= 8 and gib is not None and gib >= 12:
-        jobs = 4
-    elif cpus >= 6 and gib is not None and gib >= 8:
-        jobs = 3
-    elif cpus >= 4 and (gib is None or gib >= 5):
-        jobs = 2
-    else:
-        jobs = 1
-    return jobs, max(1, min(cpus // 2, 8)), 1024 if gib is not None and gib >= 6 else 0
+available_memory = existing_setup.available_memory
+build_limits = existing_setup.build_limits
 
 
 def inputs(data, source, history, cache, semantic):
@@ -191,9 +141,9 @@ def prepare(mode, config, data, semantic, *, will_configure=False):
             "Git is required to obtain the fixed source. Install Git and retry."
         )
     data.mkdir(parents=True, exist_ok=True)
-    source = data / f"AnimeGameData-{existing_setup.SOURCE_VERSION}"
+    source = data / f"AnimeGameData-{existing_setup.INSTALL_REVISION}"
     history = data / "AnimeGameData-history"
-    output = data / f"rebuilt-{existing_setup.SOURCE_VERSION}"
+    output = data / f"rebuilt-{existing_setup.INSTALL_REVISION}"
     cache = data / "model-cache"
     generated = output / "runtime-config.json"
     if config.resolve() != generated.resolve():

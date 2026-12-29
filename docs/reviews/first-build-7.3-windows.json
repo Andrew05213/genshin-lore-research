@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-20",
+  "environment": {
+    "platform": "Windows x64",
+    "logical_processors": 20,
+    "physical_memory_gib": 31.8,
+    "python": "3.12.13",
+    "sqlite": "3.50.4",
+    "textmap_cache_mib": 1024,
+    "embedding_threads": 8,
+    "source_version": "7.3",
+    "historical_input_files": 43,
+    "baseline_commit": "ae238f31799be434f77343fad0ed231a21ac98a8",
+    "downloads_included": false,
+    "os_cache_flushed": false,
+    "measurements_per_configuration": 1,
+    "output_sampling_interval_seconds_approx": 2,
+    "git_for_windows": "2.47.1.windows.2"
+  },
+  "baseline": {
+    "implementation_sha256": "980e1c34464f0340968262ff7fbdd6dfb15543ee7816b66f8f2dd4dd2aa92d7a",
+    "semantic": true,
+    "source_worker_limit": 4,
+    "duration_seconds": 2079.743,
+    "desktop_check_seconds": 41.151,
+    "combined_seconds": 2120.894,
+    "worker_last_finish_seconds": 1313.39,
+    "output_bytes": 16677295064,
+    "sampled_peak_output_bytes": 16677295064,
+    "minimum_free_physical_bytes": 1304530944,
+    "minimum_free_commit_bytes": 216567808,
+    "stages": {
+      "r0": {
+        "seconds": 895.75,
+        "artifact_bytes": 1382940672
+      },
+      "quest_talk": {
+        "seconds": 850.06,
+        "artifact_bytes": 1918517248
+      },
+      "codexquest": {
+        "seconds": 208.22,
+        "artifact_bytes": 807026688
+      },
+      "research_index": {
+        "seconds": 548.62,
+        "artifact_bytes": 6744309760
+      }
+    },
+    "artifact_and_report_audit": {
+      "stage_receipts": 61,
+      "source_bindings_local": 35,
+      "rehashed_files": 248,
+      "all_seals_match": true
+    },
+    "index_phases_seconds": {
+      "collect_embedding_inputs": 6.51,
+      "exclusive_publication": 5.52,
+      "final_image_independent_oracle": 111.624,
+      "fts_integrity_and_release": 107.443,
+      "independent_source_oracle": 143.261,
+      "projection_with_input_seal_checks": 113.212,
+      "query_indexes": 27.487
+    },
+    "complete_source_oracles_agree": true,
+    "local_runtime_smokes": 2,
+    "desktop_mcp": "PASS_DIALOGUE_MCP"
+  },
+  "optimized": {
+    "implementation_sha256": "665be6a06cebfa54e7723b891d9304dca5ba91e3bd3af381c54740db98c60ef6",
+    "semantic": true,
+    "source_worker_limit": 4,
+    "duration_seconds": 1065.574,
+    "desktop_check_seconds": 16.434,
+    "combined_seconds": 1082.008,
+    "worker_last_finish_seconds": 593.12,
+    "output_bytes": 12880213500,
+    "sampled_peak_output_bytes": 12880213500,
+    "minimum_free_physical_bytes": 7076823040,
+    "minimum_free_commit_bytes": 2796691456,
+    "stages": {
+      "r0": {
+        "seconds": 462.88,
+        "artifact_bytes": 1129054208
+      },
+      "quest_talk": {
+        "seconds": 263.92,
+        "artifact_bytes": 1818279936
+      },
+      "codexquest": {
+        "seconds": 148.88,
+        "artifact_bytes": 674045952
+      },
+      "research_index": {
+        "seconds": 315.98,
+        "artifact_bytes": 3707527168
+      }
+    },
+    "artifact_and_report_audit": {
+      "stage_receipts": 61,
+      "source_bindings_local": 35,
+      "rehashed_files": 248,
+      "all_seals_match": true
+    },
+    "index_phases_seconds": {
+      "collect_embedding_inputs": 2.588,
+      "exclusive_publication": 3.484,
+      "fts_integrity_and_release": 87.929,
+      "paired_independent_oracles": 107.66,
+      "projection_with_input_seal_checks": 82.528,
+      "query_indexes": 12.097
+    },
+    "complete_source_oracles_agree": true,
+    "local_runtime_smokes": 2,
+    "desktop_mcp": "PASS_DIALOGUE_MCP"
+  },
+  "desktop_default_without_semantic": {
+    "implementation_sha256": "665be6a06cebfa54e7723b891d9304dca5ba91e3bd3af381c54740db98c60ef6",
+    "semantic": false,
+    "source_worker_limit": 3,
+    "duration_seconds": 938.5,
+    "desktop_check_seconds": 13.47,
+    "combined_seconds": 951.97,
+    "worker_last_finish_seconds": 630.7,
+    "output_bytes": 11918733915,
+    "sampled_peak_output_bytes": 11918733915,
+    "minimum_free_physical_bytes": 7738159104,
+    "minimum_free_commit_bytes": 4502888448,
+    "stages": {
+      "r0": {
+        "seconds": 358.86,
+        "artifact_bytes": 1129054208
+      },
+      "quest_talk": {
+        "seconds": 196.2,
+        "artifact_bytes": 1818279936
+      },
+      "codexquest": {
+        "seconds": 152.48,
+        "artifact_bytes": 674062336
+      },
+      "research_index": {
+        "seconds": 280.72,
+        "artifact_bytes": 3707670528
+      }
+    },
+    "artifact_and_report_audit": {
+      "stage_receipts": 60,
+      "source_bindings_local": 35,
+      "rehashed_files": 240,
+      "all_seals_match": true
+    },
+    "index_phases_seconds": {
+      "exclusive_publication": 2.757,
+      "final_image_independent_oracle": 53.231,
+      "fts_integrity_and_release": 60.503,
+      "independent_source_oracle": 57.552,
+      "projection_with_input_seal_checks": 82.539,
+      "query_indexes": 8.342
+    },
+    "complete_source_oracles_agree": true,
+    "local_runtime_smokes": 1,
+    "desktop_mcp": "PASS_DIALOGUE_MCP",
+    "automatic_windows_profile": true
+  },
+  "observed_reduction_percent": {
+    "duration_seconds": 48.76,
+    "output_bytes": 22.77,
+    "combined_seconds": 48.98
+  },
+  "checks": {
+    "files": {
+      "count": 223040,
+      "sorted_or_ordered_digest_sha256": "c0021bbd1997b1c48d82f4708851cede9ed10dd542490188675073639d01c230"
+    },
+    "occurrences": {
+      "count": 15009751,
+      "sorted_or_ordered_digest_sha256": "cf001b6bf7e848d019b4f1fef61ffdbeafee9af1c24aeb2c6bf9e89de29061eb"
+    },
+    "parents": {
+      "count": 936099,
+      "sorted_or_ordered_digest_sha256": "89afd94fdcde238c4f41b057d36f6b1ac9ef83ef109d344363f25b88c63caf48"
+    },
+    "texts": {
+      "count": 3797656,
+      "sorted_or_ordered_digest_sha256": "98adcd980764e20567c76371135e184fef86959eb4d6eda9e93673262a91070c"
+    },
+    "windows": {
+      "count": 106203,
+      "sorted_or_ordered_digest_sha256": "2ac05a0fa288632f2631e3346eb659cde036e11522f4469c65a3e6a3c9739170"
+    },
+    "vectors": {
+      "count": 106203,
+      "sorted_or_ordered_digest_sha256": "2747a923a2a3d67bbd0277c9a9fbd7c80701a9c6785cc04d4df71606b995ac94"
+    },
+    "relations": {
+      "count": 662714,
+      "normalized_physical_multisets_equal": true
+    },
+    "candidates": {
+      "count": 435353,
+      "normalized_physical_multisets_equal": true
+    },
+    "resolved_npc_targets_per_image": 33,
+    "semantic_physical_occurrences": 104800,
+    "basic_and_semantic_agree_on_shared_physical_content": true
+  },
+  "compact_fts_scan": {
+    "pass_count": 64,
+    "terms_per_length": {
+      "3": 8,
+      "4": 8,
+      "5": 8,
+      "6": 8,
+      "8": 8,
+      "12": 8,
+      "18": 8,
+      "30": 8
+    },
+    "total_hits": 333735,
+    "seed": 7319,
+    "seconds": 21.01
+  },
+  "literal_probes": {
+    "groups": 8,
+    "hits_including_repeats": 7986,
+    "matches_and_ranks_equal": true,
+    "groups_with_within_rank_order_change": 5,
+    "same_old_image_identical_responses": {
+      "wire": 8,
+      "nextwire": 6,
+      "thirdwire": 5,
+      "navwire": 7
+    }
+  },
+  "literal_timings": {
+    "baseline": {
+      "open_ms": 12185.682,
+      "two_character_first_ms": [
+        3136.25,
+        1540.346
+      ],
+      "two_character_repeated_median_ms": [
+        1529.58,
+        1532.075
+      ],
+      "two_character_second_page_ms": [
+        1562.129,
+        1545.006
+      ],
+      "longer_repeated_median_ms": [
+        7.668,
+        2.84,
+        2.856,
+        0.946
+      ]
+    },
+    "optimized_on_baseline_image": {
+      "open_ms": 6533.246,
+      "two_character_first_ms": [
+        2357.232,
+        1104.449
+      ],
+      "two_character_repeated_median_ms": [
+        2.519,
+        2.75
+      ],
+      "two_character_second_page_ms": [
+        3.294,
+        4.119
+      ],
+      "longer_repeated_median_ms": [
+        5.447,
+        2.663,
+        2.809,
+        0.87
+      ]
+    },
+    "optimized": {
+      "open_ms": 3756.637,
+      "two_character_first_ms": [
+        973.748,
+        815.334
+      ],
+      "two_character_repeated_median_ms": [
+        2.5,
+        2.627
+      ],
+      "two_character_second_page_ms": [
+        3.356,
+        4.265
+      ],
+      "longer_repeated_median_ms": [
+        3.67,
+        2.679,
+        2.782,
+        0.901
+      ]
+    }
+  },
+  "windows_unicode_temp_directory": {
+    "baseline": "HNSW load failed without short alias",
+    "optimized_with_same_baseline_data": "PASS_DIALOGUE_MCP"
+  },
+  "desktop_benchmark_setup_failure": {
+    "stage": "r0",
+    "phase": "independent_source_oracle",
+    "error": "ModuleNotFoundError",
+    "duration_seconds": 273.045,
+    "reason": "The benchmark separated isolated Python from the sibling src directory. The retest used the installed layout.",
+    "completed_stage_count": 24
+  },
+  "packaged_runtime_layout": {
+    "runtime_file_count": 5909,
+    "bytes": 218117715,
+    "engine_files_compared": 623
+  },
+  "intermediate_failure": {
+    "status": "MemoryError",
+    "stage": "quest_followup",
+    "duration_seconds": 640.892,
+    "reusable_as_completed_run": false,
+    "completed_stage_count": 46,
+    "minimum_free_commit_bytes": 1040384
+  },
+  "other_completed_trials": [
+    {
+      "duration_seconds": 1503.775,
+      "output_bytes": 14459139180,
+      "implementation_sha256": "831bcb19f8996aff2e6f6829c0c14faa0eca44bf65c2419e043606165af4a5e2"
+    },
+    {
+      "duration_seconds": 1111.437,
+      "output_bytes": 13237978576,
+      "implementation_sha256": "b48695a9f52761808e96077e80d32f662fe5b1addc8ce82dc68a2cc0f9a08323"
+    }
+  ],
+  "package_checks": {
+    "compiler": "PASS",
+    "public_command_help_count": 6,
+    "setup_help": "PASS",
+    "wheel_module_and_license": "PASS",
+    "desktop_runtime_manifest": "PASS",
+    "packaged_semantic_runtime_mcp": "PASS_DIALOGUE_MCP"
+  },
+  "synthetic_tests": {
+    "platform": "Windows",
+    "passed": 1073,
+    "skipped": 11,
+    "skipped_for_native_linux": 8,
+    "skipped_for_symlink_privileges": 3
+  }
+}

@@ -8,10 +8,11 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
-import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+from .source_versions import qualified_blob_ids
 
 from .batch_m1_textmap import iter_textmap_pairs
 from .batch_m5c_projection import _iter_array
@@ -46,10 +47,6 @@ def _file_sha(path: Path) -> str:
 
 def _id(*parts: Any) -> str:
     return _sha(_json(parts).encode())[:40]
-
-
-def _git(source: Path, *args: str) -> str:
-    return subprocess.check_output(["git", "--no-optional-locks", "-C", str(source), *args], text=True).strip()
 
 
 def _pointer_atom(value: Any) -> str:
@@ -143,13 +140,9 @@ def verify(source_root: str | Path, family: str, artifact_path: str | Path, *, c
     rule = next((item for item in frozen["contracts"] if item["family"] == family), None)
     if rule is None or rule["kind"] != "M5C_WAVE02":
         raise ValueError("family not in M5C oracle boundary")
-    if (_git(source, "rev-parse", "HEAD"), _git(source, "rev-parse", "HEAD^{tree}")) != (
-            frozen["source_commit"], frozen["source_tree"]):
-        raise ValueError("source commit/tree mismatch")
-    if _git(source, "status", "--porcelain", "--untracked-files=all"):
-        raise ValueError("source checkout dirty")
     paths = sorted(set(rule["primary_paths"] + rule["lookup_paths"] + (
         frozen["textmap_paths"] if rule["text_owner_fields"] else [])))
+    blobs = qualified_blob_ids(source, frozen["source_commit"], frozen["source_tree"], paths)
     files = {}
     expected: dict[str, list[tuple]] = {table: [] for table in TABLES}
     for relative in paths:
@@ -158,7 +151,7 @@ def verify(source_root: str | Path, family: str, artifact_path: str | Path, *, c
             raise ValueError("source file missing: " + relative)
         raw = file.read_bytes()
         seal = frozen["source_files"][relative]
-        if (len(raw), _sha(raw), _git(source, "rev-parse", "HEAD:" + relative)) != (
+        if (len(raw), _sha(raw), blobs[relative]) != (
                 seal["size_bytes"], seal["sha256"], seal["git_blob_oid"]):
             raise ValueError("source file seal differs: " + relative)
         files[relative] = raw

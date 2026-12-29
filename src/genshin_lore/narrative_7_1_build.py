@@ -16,7 +16,7 @@ from .narrative_7_1_contract import (
     ROOT, SPECS, SCOPE, SCHEMA, SNAPSHOT, COMMIT, TREE, TABLES, LOCALES,
     canonical, digest, sha, check_source, no_sidecars, guards, ref,
 )
-from .batch_space import ProjectSpaceGate, broad_inventory, _walk_bytes, PROJECT_SPACE_LIMIT_BYTES
+from .batch_space import ProjectSpaceGate, _walk_bytes, PROJECT_SPACE_LIMIT_BYTES
 
 
 def build(family, source, output, accounting_root, *, scope_path=None):
@@ -36,17 +36,19 @@ def build(family, source, output, accounting_root, *, scope_path=None):
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
     gate = ProjectSpaceGate(accounting_root, accounting_tmp_roots=(source, ROOT))
-    gate.check("before_" + family, projected_bytes=3 * 1024**3, cleanup=False)
-    # Include attributable non-convention source/model roots as well. Discovery
-    # here grants accounting only, never cleanup permission.
-    broad = broad_inventory(accounting_root)
-    roots = {Path(r.path) for r in broad.roots} | {source.absolute(), ROOT}
-    roots.update(gate.discovery_root.glob("genshin-semantic*"))
-    seen = set()
-    allocated = sum(_walk_bytes(p, seen)[1] for p in sorted(roots, key=lambda p: (len(p.parts), str(p))))
-    host_free = shutil.disk_usage(output.parent).free
     projected = 3 * 1024**3
-    if (PROJECT_SPACE_LIMIT_BYTES is not None and allocated + projected >= PROJECT_SPACE_LIMIT_BYTES) or host_free < projected:
+    current = gate.check("before_" + family, projected_bytes=projected, cleanup=False)
+    # A private ceiling includes additional source/model directories. Do not
+    # traverse the entire checkout a second time just to report unused quota.
+    roots = set()
+    allocated = None
+    if PROJECT_SPACE_LIMIT_BYTES is not None:
+        roots = {Path(r.path) for r in current.roots} | {source.absolute(), ROOT}
+        roots.update(gate.discovery_root.glob("genshin-semantic*"))
+        seen = set()
+        allocated = sum(_walk_bytes(p, seen)[1] for p in sorted(roots, key=lambda p: (len(p.parts), str(p))))
+    host_free = shutil.disk_usage(output.parent).free
+    if (allocated is not None and allocated + projected >= PROJECT_SPACE_LIMIT_BYTES) or host_free < projected:
         raise ValueError("inclusive source/model project-space preflight")
     output.parent.mkdir(parents=True, exist_ok=True)
     with Path(str(output) + ".lock").open("a") as lock:

@@ -62,6 +62,52 @@ def test_dependency_qualification_rejects_implementation_drift(tmp_path):
         job.dependency_inputs('component')
 
 
+@pytest.mark.parametrize('change', ['implementation', 'input', 'artifact', 'report', 'sidecar'])
+def test_dependency_batch_hashes_shared_bytes_once_and_starts_fresh(tmp_path, monkeypatch, change):
+    from collections import Counter
+    import os
+    from scripts import build_support
+
+    code = tmp_path/'code'
+    (code/'src').mkdir(parents=True)
+    parser, source = code/'src/parser.py', tmp_path/'source.txt'
+    parser.write_bytes(b'original')
+    source.write_bytes(b'original input')
+    job = make_job(tmp_path/'output', code)
+
+    def builder(path):
+        path.write_bytes(b'synthetic')
+        return {'artifact': seal(path)}
+
+    for name in ('first', 'second'):
+        job.task(name, builder, lambda *_: {'status': 'PASS'}, inputs=[source])
+    calls = Counter()
+    original = build_support.file_seal
+
+    def measure(path):
+        calls[Path(path)] += 1
+        return original(path)
+
+    monkeypatch.setattr(build_support, 'file_seal', measure)
+    expected = [p for name in ('second', 'first') for p in
+                (job.path(name), job.output/name/'verified.json')]
+    assert job.dependency_inputs('second', 'first') == expected
+    assert calls[parser] == calls[source] == 1
+    assert job.dependency_inputs('second', 'first') == expected
+    assert calls[parser] == calls[source] == 2
+
+    if change == 'sidecar':
+        Path(str(job.path('first')) + '-wal').write_bytes(b'sidecar')
+    else:
+        path = {'implementation': parser, 'input': source, 'artifact': job.path('first'),
+                'report': job.output/'first/verify.json'}[change]
+        before = path.stat()
+        path.write_bytes(b'X' * before.st_size)
+        os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+    with pytest.raises(ValueError, match='dependency'):
+        job.dependency_inputs('second', 'first')
+
+
 def test_metadata_cannot_escape_output(tmp_path):
     job = make_job(tmp_path/'output', tmp_path/'code')
     with pytest.raises(ValueError):

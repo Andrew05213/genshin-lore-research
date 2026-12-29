@@ -3,14 +3,14 @@
 ## 一键完整安装
 
 在解压后的仓库根目录双击 `setup.cmd`，或在 PowerShell 运行 `./setup.cmd`。
-低内存机器可运行 `./setup.cmd --jobs 1`；默认使用两个构建 worker。
+默认在来源和模型准备好后，按 CPU、可用物理内存及 Windows 剩余提交额度选择一至六路构建。需要限制并发时可显式指定 `--jobs 1`、`2`、`3`、`4` 或 `6`。低内存机器可运行 `./setup.cmd --jobs 1`。
 
 安装器只把流程串起来，不另建构建器或降低来源验证：
 
 1. 检查 Git 与 Python 3.12；缺失时尝试 winget 安装。系统安装可能要求确认；没有 winget 时给出所缺软件，不修改系统策略。
 2. 检查 MSVC C++ 工具链，缺少时尝试通过 winget 安装 Build Tools 的 VCTools 与推荐 SDK（额外数 GB 系统空间，可能需要提权或重启）；再安装独立 `.venv` 和 semantic 依赖。失败会停止并保留日志，不能跳过向量。
-3. 下载固定 7.3 与历史 oracle 来源（浅 checkout），下载并校验固定模型。当前来源 commit 为 `663f2f3ea151be236d223b7fc3860df101edfac4`，tree 为 `d1878ccdd3c4d233ba80303be258e77050cf0f79`；放在本项目 `data/AnimeGameData-7.3/`，不读其他部署的数据库。
-4. 显式以 `--source-version 7.3` 运行完整35输入构建及默认向量，输出 `data/rebuilt-7.3/`，通过已有阶段回执决定复用；随后使用该目录的 `runtime-config.json` 执行对白服务启动和真实 MCP 程序化检查。
+3. 下载固定 7.3 与历史 oracle 来源（浅 checkout），下载并校验固定模型。当前来源 commit 为 `660786898272e87b5c80560aa4b1e0f6b7cd908c`，tree 为 `e71f095c6d92fe8b4b29d9edccb725e946936f03`；放在本项目 `data/AnimeGameData-7.3-v2/`，不读其他部署的数据库。
+4. 显式传入 `--source-version 7.3`，构建全部 35 个输入与向量索引，输出到 `data/rebuilt-7.3-v2/`。只有通过阶段回执核验的产物才可复用。安装器使用该目录的 `runtime-config.json` 启动服务，在同一进程中先检查对白来源，再执行真实 MCP 协议测试。测试生成的来源卡保存在独立临时目录，退出时清理。
 5. 写入 `.codex/config.toml` 的 `genshin-lore-research71` 连接（保留兼容键名，实际数据为 7.3）；保留其他配置、备份旧文件，同名冲突拒绝覆盖。安装器不改用户级配置。
 
 升级安装建议使用新的解压目录。旧 `data/AnimeGameData/`、`data/rebuilt/` 及其回执不改写，既有客户端连接也不自动切换；已有同名 MCP 项指向旧配置时仍会拒绝覆盖。不要删除旧数据或配置来绕过冲突。

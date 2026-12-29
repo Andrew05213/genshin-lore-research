@@ -16,6 +16,7 @@ from pathlib import Path
 # Also support the documented source-checkout script invocation from any cwd.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from genshin_lore.research_index import sha256_file
+from genshin_lore.research_text_storage import TEXT_VIEW
 from genshin_lore.sealed_sqlite import open_immutable_readonly
 from genshin_lore.research_adapters import CANDIDATE_UNSUPPORTED_RELATIONS, RELATIONS
 from scripts.validators.research_index import expected_adapter_tables, explicit_text_tables
@@ -60,7 +61,7 @@ class SourceRows:
         # searches names linearly; a single positional conversion avoids those
         # repeated scans. Preserve sqlite3.Row's first-name behavior if a
         # caller ever supplies duplicate result column names.
-        unique_names = (len(result_names) >= 24 and
+        unique_names = (len(result_names) >= 16 and
                         len(set(result_names)) == len(result_names))
         while batch := cursor.fetchmany(self.batch_size):
             groups = {}
@@ -265,6 +266,26 @@ def verify_projection_counts(index):
     """
     if index.execute('PRAGMA foreign_key_check').fetchone() is not None:
         raise ValueError('Research index contains dangling physical references')
+    normalized = index.execute(
+        "SELECT 1 FROM sqlite_master WHERE name IN ('research_text_context','research_text_data','research_text_source') "
+        "OR (name='research_text' AND type='view')"
+    ).fetchone()
+    if normalized:
+        view = index.execute("SELECT sql FROM sqlite_master WHERE type='view' AND name='research_text'").fetchone()
+        if not view or ' '.join(view[0].split()) != ' '.join(TEXT_VIEW.split()):
+            raise ValueError('Research text view definition drift')
+        # Count and reconcile the physical rows independently of the view. A
+        # mismatched context or an inner join must not hide a source record.
+        if index.execute("""SELECT 1 FROM research_text_data d
+                LEFT JOIN research_text_context c ON c.id=d.context_id
+                LEFT JOIN research_text_source s ON s.id=d.source_id
+                WHERE c.id IS NULL OR s.id IS NULL OR s.source_key<>c.source_key
+                   OR typeof(d.text_sha256_bytes)<>'blob' OR length(d.text_sha256_bytes)<>32
+                LIMIT 1""").fetchone():
+            raise ValueError('Research text context or digest mismatch')
+        if (index.execute('SELECT count(*) FROM research_text_data').fetchone()[0] !=
+                index.execute('SELECT count(*) FROM research_text').fetchone()[0]):
+            raise ValueError('Research text view row count drift')
     declarations = {}
     for row in index.execute('SELECT * FROM adapter_coverage'):
         key = (row['source_key'], row['projection_kind'], row['source_table'])
@@ -276,12 +297,24 @@ def verify_projection_counts(index):
                         ('relation', 'research_relation'), ('candidate', 'research_candidate')]:
         relation_join = ' JOIN research_relation z ON z.id=r.relation_id' if kind == 'candidate' else ''
         source = 'z.source_key' if kind == 'candidate' else 'r.source_key'
-        groups = index.execute(f'SELECT {source},r.source_table,COUNT(*) FROM {table} r{relation_join} '
-                               f'GROUP BY {source},r.source_table')
+        if kind == 'text' and normalized:
+            groups = index.execute("""SELECT s.source_key,s.source_table,SUM(g.n)
+                FROM (SELECT source_id,count(*) AS n FROM research_text_data GROUP BY source_id) g
+                JOIN research_text_source s ON s.id=g.source_id GROUP BY s.source_key,s.source_table""")
+        else:
+            groups = index.execute(f'SELECT {source},r.source_table,COUNT(*) FROM {table} r{relation_join} '
+                                   f'GROUP BY {source},r.source_table')
         for source_key, source_table, count in groups:
             actual[source_key, kind, source_table] = count
-        # The text UNIQUE index lacks pk_column. Walking it still requires
-        # a full GROUP BY sort plus millions of non-sequential table lookups.
+        if kind == 'text' and normalized:
+            # With one field per source table, a duplicate exact locator must
+            # also duplicate (source_id,pk_value). Check this independently
+            # via the covering key. Multiple fields require the full grouping.
+            multi = index.execute("""SELECT 1 FROM research_text_source
+                GROUP BY source_key,source_table HAVING count(*)>1 LIMIT 1""").fetchone()
+            if not multi and not index.execute("""SELECT 1 FROM research_text_data
+                    GROUP BY source_id,pk_value HAVING count(*)>1 LIMIT 1""").fetchone():
+                continue
         scan = ' NOT INDEXED' if kind == 'text' else ''
         duplicates = index.execute(f'SELECT 1 FROM {table} r{scan}{relation_join} GROUP BY {source},'
             'r.source_table,r.pk_column,r.pk_value HAVING COUNT(*)>1 LIMIT 1').fetchone()
@@ -353,7 +386,9 @@ def _check_text_rows(index, reader, source_files, bounds=None):
     """Reconcile a full ordered interval with its original physical records."""
     sources = reader.sources
     nt = 0
-    sql = """SELECT t.*,c.id AS __container_id,
+    sql = """SELECT t.source_key,t.source_table,t.pk_column,t.pk_value,t.raw_text,t.text_sha256,
+             t.owner_field,t.locale,t.text_source_path,t.text_source_pointer,
+             t.physical_pair_ordinal,t.text_source_file_sha256,c.id AS __container_id,
              c.pk_value AS __container_pk,c.occurrence_id AS __container_occurrence,
              c.source_path AS __container_path FROM research_text t
              LEFT JOIN research_container c ON c.id=t.container_id"""
@@ -467,8 +502,26 @@ def _start_text_checks(stack, index, bindings, source_keys, workers):
     return complete
 
 
-def verify_connection(index,manifest,bindings, *, text_workers=1):
-    if type(text_workers) is not int or not 1 <= text_workers <= 3:
+def _verify_reuse(index, sources, family_sources, got, key):
+    """Require every declared coordinate and physical target, even on a forward reference."""
+    prefix='reuse_' if 'reuse_occurrence_id' in got else 'target_'
+    if got.get(prefix+'occurrence_id') is None:
+        return False
+    family={'npc':'npc_archive','dialog':'dialog_archive','reminder':'reminder_archive','quest_talk':'quest_talk_pilot'}.get(got[prefix+'family'],got[prefix+'family'])
+    terms=['source_key IN ('+','.join('?' for _ in family_sources.get(family,()))+')'];params=sorted(family_sources.get(family,()))
+    for col,field in [('evidence_family','family'),('evidence_contract','contract'),('evidence_parser','parser'),('evidence_run','run'),('occurrence_id','occurrence_id')]:
+        terms.append(col+'=?');params.append(family if field=='family' else got[prefix+field])
+    terms.extend(['source_path=?','source_pointer=?']);params.extend([got['source_path'],got['pointer']])
+    targets=index.execute('SELECT source_key,source_table,pk_column,pk_value FROM research_container WHERE '+' AND '.join(terms)+' LIMIT 2',params).fetchall()
+    if len(targets)!=1:raise ValueError('full projection reuse target missing/ambiguous: '+key)
+    t=targets[0];physical=fetch(sources[t['source_key']],t['source_table'],t['pk_column'],t['pk_value'])
+    if got['raw_sha256']!=physical.get('raw_sha256',physical.get('raw_record_sha256')):raise ValueError('full projection reuse target raw SHA mismatch')
+    return True
+
+
+def verify_connection(index,manifest,bindings, *, text_workers=None):
+    """Verify inline by default, or use the given number of separate text readers."""
+    if text_workers is not None and (type(text_workers) is not int or not 1 <= text_workers <= 3):
         raise ValueError("text worker count outside 1..3")
     index.row_factory=sqlite3.Row
     verify_source_declarations(index, manifest)
@@ -483,14 +536,18 @@ def verify_connection(index,manifest,bindings, *, text_workers=1):
             raise ValueError('independent source artifact drift')
         src=open_immutable_readonly(path);src.row_factory=sqlite3.Row;src.execute('PRAGMA temp_store=MEMORY');sources[key]=src
         source_seals.append({'source_key':key,'artifact':seal})
-    nc=nt=nr=nk=0;terminal=[];family_sources={};reuse_rows=[];second_hops={'verified_indexed_targets':0,'verified_projection_reuse_targets':0,'not_index_addressable':0,'target_scope_unknown':0,'locator_not_declared_as_target_primary_native_id':0}
+    nc=nt=nr=nk=0;terminal=[];family_sources={};second_hops={'verified_indexed_targets':0,'verified_projection_reuse_targets':0,'not_index_addressable':0,'target_scope_unknown':0,'locator_not_declared_as_target_primary_native_id':0}
     readers = ExitStack()
     try:
         verify_required_source_projections(index, manifest, sources)
         reader=SourceRows(sources)
         text_checks = (_start_text_checks(readers, index, bindings, sources, text_workers)
-                       if text_workers > 1 else None)
+                       if text_workers is not None else None)
         verify_projection_counts(index)
+        # Resolve forward references from the full set of source namespaces,
+        # then discard each original record with its bounded reader batch.
+        for family, source in index.execute('SELECT DISTINCT evidence_family,source_key FROM research_container'):
+            family_sources.setdefault(family, set()).add(source)
         for r,got in reader.rows(index,'SELECT * FROM research_container ORDER BY id'):
             src=sources[r['source_key']]
             path=got.get('source_path',got.get('source_file_path'));ptr=got.get('pointer',got.get('source_pointer'))
@@ -502,24 +559,10 @@ def verify_connection(index,manifest,bindings, *, text_workers=1):
             for col,val in [('parser_build_id',r['evidence_parser']),('ingest_run_id',r['evidence_run']),('run_id',r['evidence_run'])]:
                 if col in got and got[col]!=val:raise ValueError('independent physical evidence run/parser mismatch')
             nc+=1
-            family_sources.setdefault(r['evidence_family'],set()).add(r['source_key'])
             if r['source_table']=='selected_occurrence' or (r['source_table']=='row_occurrence' and got.get('reuse_occurrence_id')):
-                reuse_rows.append((got,r['source_key']))
+                if _verify_reuse(index, sources, family_sources, got, r['source_key']):
+                    second_hops['verified_projection_reuse_targets'] += 1
             if nc%250000==0:print('oracle containers',nc,flush=True)
-        for got,key in reuse_rows:
-            prefix='reuse_' if 'reuse_occurrence_id' in got else 'target_'
-            if got.get(prefix+'occurrence_id') is None:continue
-            family={'npc':'npc_archive','dialog':'dialog_archive','reminder':'reminder_archive','quest_talk':'quest_talk_pilot'}.get(got[prefix+'family'],got[prefix+'family'])
-            terms=['source_key IN ('+','.join('?' for _ in family_sources.get(family,()))+')'];params=sorted(family_sources.get(family,()))
-            for col,field in [('evidence_family','family'),('evidence_contract','contract'),('evidence_parser','parser'),('evidence_run','run'),('occurrence_id','occurrence_id')]:
-                terms.append(col+'=?');params.append(family if field=='family' else got[prefix+field])
-            terms.extend(['source_path=?','source_pointer=?']);params.extend([got['source_path'],got['pointer']])
-            targets=index.execute('SELECT * FROM research_container WHERE '+' AND '.join(terms)+' LIMIT 2',params).fetchall()
-            if len(targets)!=1:raise ValueError('full projection reuse target missing/ambiguous: '+key)
-            t=targets[0];physical=fetch(sources[t['source_key']],t['source_table'],t['pk_column'],t['pk_value'])
-            if got['raw_sha256']!=physical.get('raw_sha256',physical.get('raw_record_sha256')):raise ValueError('full projection reuse target raw SHA mismatch')
-            second_hops['verified_projection_reuse_targets']+=1
-        reuse_rows.clear()
         if text_checks is None:
             nt = _check_text_rows(index, reader, source_files)
         for r,got in reader.rows(index,'''SELECT r.*,c.id AS __container_id,

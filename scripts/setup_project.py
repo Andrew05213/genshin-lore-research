@@ -11,14 +11,20 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import tomllib
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from scripts.build_workers import PARALLEL_MIN_BYTES, available_memory
+
 UPSTREAM = 'https://github.com/DimbreathBot/AnimeGameData.git'
 SOURCE_VERSION = '7.3'
-SOURCE = '663f2f3ea151be236d223b7fc3860df101edfac4'
-TREE = 'd1878ccdd3c4d233ba80303be258e77050cf0f79'
+INSTALL_REVISION = f'{SOURCE_VERSION}-v2'
+SOURCE = '660786898272e87b5c80560aa4b1e0f6b7cd908c'
+TREE = 'e71f095c6d92fe8b4b29d9edccb725e946936f03'
 HISTORY = '26df1dfbdf05a82bbb1d97506859f3e1c40718d8'
 HISTORY_TREE = 'd891ef1d95fdd6c27a1da8a32ea7a61b483647a6'
 HISTORY_PLAN = 'desktop/backend/history-7.3.json'
@@ -162,7 +168,32 @@ def venv_python(root):
     return root / '.venv' / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
 
 
-def install(root, *, jobs=2):
+def build_limits(cpus, memory):
+    """Bound parallel SQLite writers separately from ONNX inference."""
+    cpus = max(1, cpus or 1)
+    gib = memory / (1 << 30) if memory is not None else None
+    if cpus >= 12 and gib is not None and gib >= 14:
+        jobs = 6
+    elif cpus >= 8 and gib is not None and gib >= 12:
+        jobs = 4
+    elif cpus >= 6 and gib is not None and gib >= 8:
+        jobs = 3
+    elif cpus >= 4 and (memory is None or memory >= PARALLEL_MIN_BYTES):
+        jobs = 2
+    else:
+        jobs = 1
+    return jobs, max(1, min(cpus // 2, 8)), 1024 if gib is not None and gib >= 6 else 0
+
+
+def build_options(jobs):
+    """Tune a fresh Windows install after the source checkout and model fetch."""
+    if jobs is not None or sys.platform != 'win32':
+        return ['--jobs', 2 if jobs is None else jobs]
+    workers, threads, textmap = build_limits(os.cpu_count(), available_memory())
+    return ['--jobs', workers, '--embedding-threads', threads, '--textmap-cache-mib', textmap]
+
+
+def install(root, *, jobs=None):
     os.chdir(root)
     os.environ['PYTHONUTF8'] = '1'
     os.environ['PYTHONPATH'] = str(root / 'src')
@@ -182,16 +213,24 @@ def install(root, *, jobs=2):
     # POSIX venv executables are often symlinks to the system interpreter;
     # resolving executable paths would mistake that system Python for the venv.
     if Path(sys.prefix).resolve() != (root / '.venv').resolve():
-        run([python, root / 'scripts' / 'setup_project.py', '--prepared', '--logged', '--jobs', jobs])
+        run([python, root / 'scripts' / 'setup_project.py', '--prepared', '--logged',
+             *([] if jobs is None else ['--jobs', jobs])])
         return
     finish(root, python, jobs)
 
 
+def verify_runtime(root, python, config, runner):
+    """Qualify once per setup check and discard only its private probe cards."""
+    with tempfile.TemporaryDirectory(prefix='glr-check-') as cards:
+        runner([python, root / 'scripts' / 'check_dialogue.py', '--config', config,
+                '--check-sources', '--source-cards', cards])
+
+
 def finish(root, python, jobs):
     # Versioned paths leave earlier installer sources and build receipts intact.
-    source = root / 'data' / f'AnimeGameData-{SOURCE_VERSION}'
+    source = root / 'data' / f'AnimeGameData-{INSTALL_REVISION}'
     historical = root / 'data' / 'AnimeGameData-history'
-    output = root / 'data' / f'rebuilt-{SOURCE_VERSION}'
+    output = root / 'data' / f'rebuilt-{INSTALL_REVISION}'
     cache = root / 'data' / 'model-cache'
     config = output / 'runtime-config.json'
     headroom(root)
@@ -203,16 +242,16 @@ def finish(root, python, jobs):
          '--source', source,
          '--historical-source', historical, '--output-root', output,
          '--model-cache', cache, '--available-allocated-bytes', headroom(root),
-         '--stage', 'all', '--jobs', jobs])
-    run([python, root / 'scripts' / 'serve_dialogue.py', '--config', config, '--check'])
-    run([python, root / 'scripts' / 'check_dialogue.py', '--config', config])
+         '--stage', 'all', *build_options(jobs)])
+    verify_runtime(root, python, config, run)
     path = configure_codex(root, python, config)
     print(f'\nSETUP COMPLETE. Project MCP config: {path}\nOpen/trust this project in Codex, restart its MCP connection, and check /mcp.\nThis verifies data and MCP, not autonomous model answer quality.\nNative Codex does not automatically include the project citation renderer.', flush=True)
 
 
 def main(*, expected_platform=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--jobs', type=int, choices=(1, 2), default=2)
+    parser.add_argument('--jobs', type=int, choices=(1, 2, 3, 4, 6),
+                        help='manual worker count (default: automatic on Windows, 2 on Linux)')
     parser.add_argument('--prepared', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--logged', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()

@@ -13,15 +13,17 @@ CREATE TABLE release (
   counts_json TEXT NOT NULL CHECK(json_valid(counts_json)),
   state_json TEXT NOT NULL CHECK(json_valid(state_json))
 ) WITHOUT ROWID;
+-- Store the raw bytes in a table leaf, outside the path index. Large values
+-- in WITHOUT ROWID index cells spill to overflow pages much sooner.
 CREATE TABLE source_file (
-  path TEXT PRIMARY KEY,
+  path TEXT NOT NULL PRIMARY KEY,
   snapshot_id TEXT NOT NULL,
   kind TEXT NOT NULL CHECK(kind IN ('quest','talk','main_quest')),
   git_blob_sha1 TEXT NOT NULL,
   sha256 TEXT NOT NULL,
   size_bytes INTEGER NOT NULL CHECK(size_bytes >= 0),
   raw_bytes BLOB NOT NULL
-) WITHOUT ROWID;
+);
 CREATE TABLE textmap_shard (
   path TEXT PRIMARY KEY,
   snapshot_id TEXT NOT NULL,
@@ -99,6 +101,6 @@ CREATE TABLE main_quest_row (
   raw_json TEXT NOT NULL CHECK(json_valid(raw_json)),
   UNIQUE(source_path,ordinal)
 ) WITHOUT ROWID;
-CREATE INDEX talk_node_context ON talk_node(container_id,ordinal);
+-- UNIQUE(container_id,ordinal) already provides ordered dialogue reads.
+-- Slots are looked up by ID or UNIQUE(node_id,locale) in the same context.
 CREATE INDEX physical_reference_native ON physical_reference(native_id,kind);
-CREATE INDEX text_slot_locale_status ON text_slot(locale,status);

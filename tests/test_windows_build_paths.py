@@ -82,7 +82,8 @@ def test_m3_actual_builder_uses_windows_writable_flush(monkeypatch, tmp_path):
         m3.build(source, 'synthetic', output, contract)
 
 
-def test_narrative_actual_builder_uses_windows_publication_helpers(monkeypatch, tmp_path):
+@pytest.mark.parametrize('space', ['sufficient', 'private_limit', 'low_disk'])
+def test_narrative_actual_builder_uses_windows_publication_helpers(monkeypatch, tmp_path, space):
     source = tmp_path/'source'
     source.mkdir()
     (source/'rows.json').write_text('[{"id":1}]')
@@ -93,6 +94,17 @@ def test_narrative_actual_builder_uses_windows_publication_helpers(monkeypatch, 
     monkeypatch.setattr(narrative, 'SPECS', {'npc':('rows.json',1,'id',{})})
     monkeypatch.setattr(narrative, 'check_source', lambda *_: None)
     monkeypatch.setattr(narrative, 'pairs', lambda _: iter(()))
+    calls = []
+    def inclusive(path, seen):
+        calls.append(path)
+        return 0, 100 if path == source else 0, 0
+
+    projection = 3 * 1024**3
+    monkeypatch.setattr(narrative, '_walk_bytes', inclusive)
+    monkeypatch.setattr(narrative, 'PROJECT_SPACE_LIMIT_BYTES',
+                        projection + 100 if space == 'private_limit' else None)
+    monkeypatch.setattr(narrative, 'shutil', SimpleNamespace(
+        disk_usage=lambda _: SimpleNamespace(free=projection - 1 if space == 'low_disk' else projection)))
     flushed, opened = windows_durability(monkeypatch, narrative)
     synced = []
 
@@ -104,7 +116,14 @@ def test_narrative_actual_builder_uses_windows_publication_helpers(monkeypatch, 
 
     monkeypatch.setattr(narrative, 'sync_directory', sync, raising=False)
     output = tmp_path/'artifact.sqlite'
+    if space != 'sufficient':
+        with pytest.raises(ValueError, match='inclusive source/model'):
+            narrative.build('npc', source, output, tmp_path)
+        assert (source in calls) == (space == 'private_limit')
+        assert not output.exists()
+        return
     result = narrative.build('npc', source, output, tmp_path)
+    assert not calls and result['inclusive_space']['allocated_bytes'] is None
     assert len(flushed) == 1 and flushed == opened
     assert synced == [tmp_path]
     assert result['artifact']['size_bytes'] == output.stat().st_size

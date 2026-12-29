@@ -1,10 +1,12 @@
 # 7.3 固定来源迁移
 
+本文记录 [7.3 v1](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.3-v1) 的迁移和验证。7.3 v2 更新了同一游戏版本的来源，重建命令和当前快照见[构建指南](../guides/building-dataset.md#显式构建-73)。
+
 源码安装器和从当前源码打包的 Windows 桌面版选择 7.3。已发布的 [Windows 7.2 安装器](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.2-v1) 仍绑定 7.2。[手动构建](../guides/building-dataset.md#显式构建-73) 需显式指定 `--source-version 7.3`。升级使用新的来源和输出目录，保留旧库、回执和项目配置。
 
 ## 来源与边界
 
-固定 [DimbreathBot/AnimeGameData 的 7.3.0 提交](https://github.com/DimbreathBot/AnimeGameData/commit/663f2f3ea151be236d223b7fc3860df101edfac4)，上游标识为 `CNRELWin7.3.0_R50044743_S49994050_D49996788`。[静态来源记录](../../manifests/source/upstream-7.3.json) 同时绑定提交和文件树 `d1878ccdd3c4d233ba80303be258e77050cf0f79`。活动和任务回顾的历史比对仍使用独立的固定来源。
+固定 [DimbreathBot/AnimeGameData 的 7.3.0 提交](https://github.com/DimbreathBot/AnimeGameData/commit/663f2f3ea151be236d223b7fc3860df101edfac4)，上游标识为 `CNRELWin7.3.0_R50044743_S49994050_D49996788`。[v1 静态来源记录](https://github.com/Andrew05213/genshin-lore-research/blob/windows-7.3-v1/manifests/source/upstream-7.3.json) 同时绑定提交和文件树 `d1878ccdd3c4d233ba80303be258e77050cf0f79`。活动和任务回顾的历史比对仍使用独立的固定来源。
 
 沿用 Schema20 的 33 个 core providers 和 35 个 Research 输入。静态合同只声明范围和预期，不携带构建验收结果。数据库、动态绑定和向量在本地重新生成。检索默认按字面匹配，语义检索只提供候选。
 

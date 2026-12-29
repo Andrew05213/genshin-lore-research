@@ -19,8 +19,8 @@ bash setup.sh
 后续与 Windows 共用 `scripts/setup_project.py`：
 
 1. 创建独立 `.venv`，先按锁文件安装 NumPy/pybind11 等编译依赖，再安装含 semantic 的运行依赖和源码。
-2. 取得固定 7.3 及历史 oracle 来源，校验干净 checkout，下载并验证固定模型。当前来源 commit 为 `663f2f3ea151be236d223b7fc3860df101edfac4`，tree 为 `d1878ccdd3c4d233ba80303be258e77050cf0f79`，位于 `data/AnimeGameData-7.3/`。
-3. 调用现有 `scripts/build.py --source-version 7.3 --stage all` 完成35输入、统一索引和默认向量，输出 `data/rebuilt-7.3/`，仍由原有回执和独立验证决定资格及阶段复用。
+2. 取得固定 7.3 及历史 oracle 来源，校验干净 checkout，下载并验证固定模型。当前来源 commit 为 `660786898272e87b5c80560aa4b1e0f6b7cd908c`，tree 为 `e71f095c6d92fe8b4b29d9edccb725e946936f03`，位于 `data/AnimeGameData-7.3-v2/`。
+3. 调用现有 `scripts/build.py --source-version 7.3 --stage all` 完成35输入、统一索引和默认向量，输出 `data/rebuilt-7.3-v2/`，仍由原有回执和独立验证决定资格及阶段复用。
 4. 执行对白 MCP 启动和请求检查，通过后才写项目级 `.codex/config.toml`。
 
 安装器在开始数据准备前检查随源码提供的 [研究 Skill](../../.agents/skills/genshin-lore-research/SKILL.md)。它位于仓库 `.agents/skills/`，由 Codex 在该项目内自动发现，无需写用户全局目录。安装完成会显示其路径；研究时可显式使用 `$genshin-lore-research`。Skill 提供研究方法，不代替 MCP 配置或数据库。

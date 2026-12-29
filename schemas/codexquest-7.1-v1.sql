@@ -9,5 +9,5 @@ CREATE TABLE codex_release(singleton INTEGER PRIMARY KEY CHECK(singleton=1),mani
 CREATE INDEX codex_root_native ON codex_root(native_id,id);
 CREATE INDEX codex_child_root ON codex_child(root_id,kind,id);
 CREATE INDEX codex_candidate_navigation ON codex_candidate(navigation_id,id);
-CREATE INDEX codex_slot_root ON codex_text_slot(root_id,id);
-CREATE INDEX codex_text_candidate_slot ON codex_text_candidate(slot_id,id);
+-- The slot and candidate UNIQUE keys already start with root_id and
+-- slot_id respectively and include the row's id on WITHOUT ROWID tables.

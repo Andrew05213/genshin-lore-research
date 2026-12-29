@@ -142,7 +142,7 @@ def test_failed_second_write_restores_first(tmp_path):
 
 def test_build_selection_reuses_pins_and_only_downloads_model_when_selected(tmp_path):
     data = tmp_path / "data"
-    config = data / "rebuilt-7.3/runtime-config.json"
+    config = data / "rebuilt-7.3-v2/runtime-config.json"
     with (
         mock.patch.object(setup.shutil, "which", return_value="git"),
         mock.patch.object(setup.existing_setup, "headroom", return_value=40_000_000_000),
@@ -167,6 +167,24 @@ def test_build_selection_reuses_pins_and_only_downloads_model_when_selected(tmp_
         assert "--without-semantic" not in run.call_args_list[1].args[0]
 
 
+@pytest.mark.parametrize("physical,commit", [(16, 6), (6, 16), (8, 0)])
+def test_windows_memory_includes_commit_headroom(monkeypatch, physical, commit):
+    def report(ptr):
+        status = ptr._obj
+        assert status.length == 64
+        status.available = physical << 30
+        status.commit_available = commit << 30
+        return 1
+
+    from scripts import build_workers
+
+    api = mock.Mock()
+    api.kernel32.GlobalMemoryStatusEx.side_effect = report
+    monkeypatch.setattr(build_workers, "sys", mock.Mock(platform="win32"))
+    monkeypatch.setattr(build_workers.ctypes, "windll", api, raising=False)
+    assert setup.available_memory() == min(physical, commit) << 30
+
+
 def test_tuning_uses_available_memory_and_keeps_small_machines_serial():
     gib = 1 << 30
     assert setup.build_limits(20, 14 * gib) == (6, 8, 1024)
@@ -182,7 +200,7 @@ def test_tuning_uses_available_memory_and_keeps_small_machines_serial():
 def test_parallel_inputs_join_before_build_and_verify_once_at_configure(tmp_path):
     barrier = threading.Barrier(3, timeout=5)
     data = tmp_path / "data"
-    config = data / "rebuilt-7.3/runtime-config.json"
+    config = data / "rebuilt-7.3-v2/runtime-config.json"
     calls = []
 
     def checkout(path, *args, **kwargs):
@@ -196,7 +214,7 @@ def test_parallel_inputs_join_before_build_and_verify_once_at_configure(tmp_path
             command[-1].mkdir()
             calls.append("model")
         else:
-            assert sorted(calls) == ["AnimeGameData-7.3", "AnimeGameData-history", "model"]
+            assert sorted(calls) == ["AnimeGameData-7.3-v2", "AnimeGameData-history", "model"]
             assert command[command.index("--jobs") + 1] == "6"
             assert command[command.index("--embedding-threads") + 1] == "8"
             calls.append("build")
@@ -248,7 +266,7 @@ def test_interrupted_transfer_preserves_diagnostics_and_allows_retry(tmp_path):
 
 def test_no_transfer_without_space_and_no_build_after_failed_input(tmp_path):
     data = tmp_path / "data"
-    config = data / "rebuilt-7.3/runtime-config.json"
+    config = data / "rebuilt-7.3-v2/runtime-config.json"
     with (
         mock.patch.object(setup.shutil, "which", return_value="git"),
         mock.patch.object(setup.existing_setup, "headroom", return_value=22_000_000_000) as headroom,
@@ -303,7 +321,7 @@ def test_paths_and_clients_are_validated(tmp_path):
 
 def test_missing_git_and_wrong_generated_path_do_not_fetch(tmp_path):
     data = tmp_path / "data"
-    config = data / "rebuilt-7.3/runtime-config.json"
+    config = data / "rebuilt-7.3-v2/runtime-config.json"
     with (
         mock.patch.object(setup.shutil, "which", return_value=None),
         mock.patch.object(setup.existing_setup, "checkout") as checkout,

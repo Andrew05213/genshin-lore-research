@@ -7,13 +7,12 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
-import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Iterator
 
 from .batch_m1_verifier import _iter_source_pairs
-from .source_versions import source_pin
+from .source_versions import source_pin, qualified_blob_ids
 from .sealed_sqlite import open_immutable_readonly
 
 
@@ -47,10 +46,6 @@ def _file_sha(path: Path) -> str:
 
 def _id(*parts: object) -> str:
     return _sha(_j(parts).encode())
-
-
-def _git(root: Path, *args: str) -> str:
-    return subprocess.check_output(["git", "--no-optional-locks", "-C", str(root), *args], text=True).strip()
 
 
 def _physical_rows(raw: bytes) -> Iterator[tuple[int, str, str, list[tuple[str, object]], str]]:
@@ -115,19 +110,16 @@ def verify(source_root: str | Path, family_name: str, artifact_path: str | Path,
     family = next((entry for entry in contract["families"] if entry["family"] == family_name), None)
     if family is None or contract.get("source_tree", tree) != tree:
         raise ValueError("frozen family/snapshot mismatch")
-    if (_git(source, "rev-parse", "HEAD"), _git(source, "rev-parse", "HEAD^{tree}")) != (
-        snapshot.rsplit(":", 1)[1], tree
-    ) or _git(source, "status", "--porcelain", "--untracked-files=all"):
-        raise ValueError("declared source pin or cleanliness failed")
     identities = {family["source_path"]: family["source_identity"]}
     identities.update({path: contract["textmap_sources"][path] for path in family["v2_textmap_paths"]})
+    blobs = qualified_blob_ids(source, commit, tree, identities)
     raw_files = {}
     for relative, frozen in sorted(identities.items()):
         path = source / relative
         if not path.is_file() or path.is_symlink():
             raise ValueError("source file absent/symlink: " + relative)
         raw = path.read_bytes()
-        if (len(raw), _sha(raw), _git(source, "rev-parse", "HEAD:" + relative)) != (
+        if (len(raw), _sha(raw), blobs[relative]) != (
             frozen["size_bytes"], frozen["sha256"], frozen["git_blob_oid"]
         ):
             raise ValueError("source file drift: " + relative)

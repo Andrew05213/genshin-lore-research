@@ -161,6 +161,7 @@ def build(source,output,core_manifest,core_artifact):
    slots.append((sid,cid,pointer,label,locator or '<missing>',language,status,len(hits),semantic))
    for target_path,ordinal,text_pointer,text in hits:
     text_candidates.append((ident('text',sid,target_path,ordinal,text_pointer),sid,target_path,ordinal,text_pointer,text,hash_bytes(text.encode())))
+ del maps,wanted,owners
  data=(roots,children,navigations,candidates,slots,text_candidates)
  release={'contract':f'codexquest-{version}-physical-text-foundation-v1','status':'physical_foundation_candidate','snapshot':SNAPSHOT,'source_commit':COMMIT,'source_tree':TREE,'source_seals':source_seals,'implementation':impl,'parser_build_id':parser,'ingest_run_id':run,'quest_codex_binding':core,'counts':{table:len(rows) for table,rows in zip(TABLES,data)},'shape_counts':dict(shapes),'missing_text_id_wrappers':missing_wrapper,'new_shape_semantic_section_node_mapping':'unresolved; physical section_like/node_like only','child_raw_json_semantics':'canonical parsed subtree; root raw_bytes retain authoritative lexical source','quest_codex_navigation':'reverse physical candidates; not logical relation','product_accepted':False}
  if output.exists():raise FileExistsError(output)
@@ -169,7 +170,12 @@ def build(source,output,core_manifest,core_artifact):
  try:
   db.executescript((ROOT/'schemas/codexquest-7.1-v1.sql').read_text())
   for table,rows in zip(TABLES,data):
-   if rows:db.executemany(f"INSERT INTO {table} VALUES ({','.join('?'*len(rows[0]))})",rows)
+   if rows:
+    # WITHOUT ROWID stores the whole record in primary-key order. All
+    # physical ordinals and candidate IDs have already been assigned.
+    rows.sort(key=lambda row:row[0])
+    db.executemany(f"INSERT INTO {table} VALUES ({','.join('?'*len(rows[0]))})",rows)
+    rows.clear()
   db.execute('INSERT INTO codex_release VALUES(1,?)',(canonical(release),));immutable(db);db.commit();db.execute('VACUUM');db.close()
  except BaseException:
   db.close();raise

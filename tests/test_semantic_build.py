@@ -573,7 +573,7 @@ def test_vector_stage_qualifies_and_generates_usable_isolated_config(
     config.write_text(json.dumps(literal_config), encoding="utf-8")
     _, job.model_cache, _ = inputs(tmp_path)
     job.available = 3_000_000_000
-    job.allocated_start = driver.allocated((driver.ROOT, job.output))
+    job.allocated_start = driver.build_allocation(job.output)
     original_scope = builder.make_scope
 
     def fixture_scope(*args):

@@ -55,6 +55,25 @@ def test_embedding_inputs_see_all_committed_text_before_query_indexes(inputs, tm
     assert stages[-1] == "published"
 
 
+@pytest.mark.parametrize("mutation", [
+    "UPDATE research_text_data SET context_id=-1",
+    "UPDATE research_text_data SET source_id=-1",
+    "UPDATE research_text_context SET source_key='other-source'",
+    "PRAGMA ignore_check_constraints=ON; UPDATE research_text_data SET text_sha256_bytes=printf('%032d',1)",
+    "DROP VIEW research_text; CREATE VIEW research_text AS SELECT * FROM research_text_data WHERE 0",
+    "DROP VIEW research_text; CREATE VIEW research_text AS SELECT * FROM research_text_data",
+])
+def test_text_storage_mismatch_rejected_even_when_count_unchanged(inputs, tmp_path, mutation):
+    from scripts.validators.research_dataset import verify_projection_counts
+
+    run(inputs, tmp_path, compact=False)
+    with sqlite3.connect(tmp_path/'中文 output/artifact.sqlite') as db:
+        db.row_factory = sqlite3.Row
+        db.executescript(mutation)
+        with pytest.raises(ValueError, match='dangling|context or digest|definition drift'):
+            verify_projection_counts(db)
+
+
 @pytest.mark.parametrize("jobs", [3, 4, 6])
 def test_parallel_readers_cover_every_interval_on_both_committed_images(inputs, tmp_path, jobs):
     from scripts.validators.research_dataset import verify_connection
@@ -68,7 +87,7 @@ def test_parallel_readers_cover_every_interval_on_both_committed_images(inputs, 
     corpus.write_text(json.dumps(manifest), encoding="utf-8")
     report = run(inputs, tmp_path, compact=False, index_jobs=jobs)
     assert report["text_rows"] == 9
-    assert ("paired_independent_oracles" in report["phase_seconds"]) == (jobs == 6)
+    assert ("paired_independent_oracles" in report["phase_seconds"]) == (jobs in (4, 6))
     policy = next(e for e in events(tmp_path) if e["phase"] == "connection_policy")
     assert policy["index_jobs"] == jobs
     assert policy["cache_kib"] == staging.PARALLEL_CACHE_KIB and policy["mmap_bytes"] == 0
@@ -78,11 +97,11 @@ def test_parallel_readers_cover_every_interval_on_both_committed_images(inputs, 
         for name in ("index-memory-oracle-artifact.json", "index-final-image-oracle-artifact.json"):
             assert json.loads((tmp_path / "reports" / name).read_bytes()) == expected
         # Deliberate holes in the ID range must not skip a row.
-        db.execute("UPDATE research_text SET id=30 WHERE id=9")
+        db.execute("UPDATE research_text_data SET id=30 WHERE id=9")
         db.commit()
         assert verify_connection(db, manifest, bindings, text_workers=3) == expected
         assert not db.in_transaction
-        db.execute("UPDATE research_text SET raw_text='changed' WHERE id=30")
+        db.execute("UPDATE research_text_data SET raw_text='changed' WHERE id=30")
         with pytest.raises(ValueError, match="committed rows"):
             verify_connection(db, manifest, bindings, text_workers=3)
         assert db.in_transaction
@@ -112,18 +131,19 @@ def test_bulk_load_retains_unique_constraints_and_builds_identical_final_schema(
         assert not out.execute("SELECT 1 FROM sqlite_master WHERE name='research_text_scope'").fetchone()
         result=original(src,out,*args,**kwargs)
         with pytest.raises(sqlite3.IntegrityError):
-            out.execute('INSERT INTO research_text SELECT * FROM research_text')
+            out.execute('INSERT INTO research_text_data SELECT * FROM research_text_data')
         # A fresh primary key must still fail the physical-occurrence UNIQUE
         # constraint, while the ordinary query indexes are not yet present.
-        row=list(out.execute('SELECT * FROM research_text LIMIT 1').fetchone())
+        row=list(out.execute('SELECT * FROM research_text_data LIMIT 1').fetchone())
         row[0]+=1_000_000
         with pytest.raises(sqlite3.IntegrityError):
-            out.execute('INSERT INTO research_text VALUES('+','.join('?' for _ in row)+')',row)
+            out.execute('INSERT INTO research_text_data VALUES('+','.join('?' for _ in row)+')',row)
         return result
     monkeypatch.setattr(builder,'project_component',project)
     run(inputs,tmp_path)
     with sqlite3.connect(tmp_path/'中文 output/artifact.sqlite') as db, sqlite3.connect(':memory:') as expected:
-        expected.executescript(builder.old.SCHEMA)
+        expected.executescript(builder.old.COMPACT_BASE_TABLES + builder.TEXT_SCHEMA + builder.old.RELATION_TABLES
+                               + builder.old.COMPACT_CONTAINER_INDEXES + builder.TEXT_INDEXES + builder.old.RELATION_INDEXES)
         query="SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name"
         assert db.execute(query).fetchall()==expected.execute(query).fetchall()
     phases=[v['phase'] for v in events(tmp_path)]
@@ -333,7 +353,7 @@ def test_default_no_vacuum_checks_new_readonly_final_connection(inputs,tmp_path,
         if len(calls)==2:
             assert db is not calls[0]
             assert db.execute('PRAGMA query_only').fetchone()[0]==1
-            with pytest.raises(sqlite3.OperationalError):db.execute('DELETE FROM research_text')
+            with pytest.raises(sqlite3.OperationalError):db.execute('DELETE FROM research_text_data')
         return original(db,*args)
     monkeypatch.setattr(builder,'run_oracle',checked)
     r=run(inputs,tmp_path,compact=False)
@@ -367,7 +387,8 @@ def test_final_image_drift_never_publishes_success(inputs,tmp_path,monkeypatch,m
     assert json.loads((tmp_path/'reports/index-failure-artifact.json').read_text())['status']=='FAIL'
 
 
-def test_paired_oracles_disagree_never_publish(inputs, tmp_path, monkeypatch):
+@pytest.mark.parametrize('jobs', [4, 6])
+def test_paired_oracles_disagree_never_publish(inputs, tmp_path, monkeypatch, jobs):
     original = builder.run_oracle
 
     def disagree(*args, **kwargs):
@@ -377,7 +398,7 @@ def test_paired_oracles_disagree_never_publish(inputs, tmp_path, monkeypatch):
     # Only the writer's pass is patched. The spawned reader sees the real rows.
     monkeypatch.setattr(builder, "run_oracle", disagree)
     with pytest.raises(ValueError, match="rowsets differ"):
-        run(inputs, tmp_path, compact=False, index_jobs=6)
+        run(inputs, tmp_path, compact=False, index_jobs=jobs)
     assert not (tmp_path / "中文 output/artifact.sqlite").exists()
     assert json.loads((tmp_path / "reports/index-failure-artifact.json").read_bytes())["status"] == "FAIL"
 

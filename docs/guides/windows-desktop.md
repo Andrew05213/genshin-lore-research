@@ -4,9 +4,11 @@ Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framewo
 
 ## 安装
 
-本页对应当前源码生成的 7.3 安装器。上一个 [7.2 正式版](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.2-v1) 仍使用 7.2 来源。请为 7.3 选择新目录，7.2 的离线包与分块凭证仅供对应版本使用。旧库及项目配置不会自动迁移。
+本页对应 7.3 v2 安装器。请在新目录安装。选「本机构建 7.3」会使用[修订后的快照](https://github.com/DimbreathBot/AnimeGameData/commit/660786898272e87b5c80560aa4b1e0f6b7cd908c)，来源和输出目录分别为 `AnimeGameData-7.3-v2` 与 `rebuilt-7.3-v2`。选「使用已有数据库」可继续读取 7.3 v1 的原库，保留旧快照、索引和引用。离线包与分块凭证必须匹配快照，请用对应的 [7.3 v1](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.3-v1) 或 [7.2](https://github.com/Andrew05213/genshin-lore-research/releases/tag/windows-7.2-v1) 安装器导入旧包。
 
-在一次 [7.3 Windows 实测](../reviews/migration-7.3.md#最终验证)中，使用已下载的固定来源和模型完成含向量的本地重建约需 25 分 39 秒。若已建好库，选择「使用已有数据库」并连接 MCP 用时约 50.5 秒。首次联网安装还要计入下载时间。
+[7.3 v1 发布时实测](../reviews/migration-7.3.md#最终验证)使用已下载的固定来源和模型，含向量的本地重建用时约 25 分 39 秒。若已建好库，选择「使用已有数据库」并连接 MCP 用时约 50.5 秒。
+
+[优化后源码实测](../reviews/first-build-7.3-windows.md)中，默认基础构建自动选择了三路，连同桌面检查用时 **15 分 52 秒**，输出约 **11.92 GB**。启用向量并指定四路的完整构建连同桌面检查用时 **18 分 02 秒**，输出约 **12.88 GB**。首次联网安装还要计入下载、解包和客户端配置时间，另需为固定来源、可选模型和构建时的临时文件预留空间。
 
 双击 `Genshin-Lore-Research-Setup.exe`，选择当前账户可写的**新目录**。已有目录不会被覆盖。程序按文件校验后发布启动入口。当前是便携式用户安装，可选桌面快捷方式，不注册系统服务。当前构建没有代码签名，文件摘要用于核对字节，不证明发布者身份。
 
@@ -26,7 +28,7 @@ Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framewo
 
 选「本机构建 7.3」后，安装器并行准备完整的固定 7.3 来源和用于核验的历史文件。新建历史目录时，Git 按清单只检出活动和任务回顾需要的 43 个文件。服务器不支持对象过滤时，传输量可能更大。安装器会检查 Git 版本、工作区和文件摘要，保留已有的完整历史目录。只有勾选语义索引才会取得固定模型并生成向量，默认检索保持 literal。
 
-向导根据可用物理内存和 CPU 选择并行度。至少 12 个逻辑处理器且有 14 GiB 可用内存时最多六路，其余设备使用一至四路。安装时可最小化到任务栏，进度按步骤显示已核验的来源组数或向量数。完成页和安装目录下 `setup-*.log` 的用时都不含等待用户确认配置的时间。
+向导按 CPU 和内存余量选择并行度。内存余量取可用物理内存与 Windows 剩余提交额度的较小值。至少 12 个逻辑处理器且有 14 GiB 余量时最多六路，其余设备使用一至四路。运行中余量不足时，三路以上的构建会暂缓启动额外来源进程。安装时可最小化到任务栏，进度按步骤显示已核验的来源组数或向量数。完成页和安装目录下 `setup-*.log` 的用时都不含等待用户确认配置的时间。
 
 新下载先在独立目录中核验。下载中断后可重试，成功的来源仍会校验固定版本和工作区状态。已有构建只接受完整且匹配的阶段回执。遇到未完成数据库或身份变化时请保留失败目录及安装日志，按 [完整构建指南](building-dataset.md) 排查，必要时另选新目录。
 
@@ -44,7 +46,7 @@ Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framewo
 制包方需保留本机完整来源构建、原始输入、模型及核验记录。以下命令在安装目录执行。源码开发环境也可用 Python 3.12 和对应依赖运行同一制包脚本。例中的地址需要换为实际控制的 HTTPS 目录。
 
 ```powershell
-.\python\python.exe -X utf8 .\desktop\packaging\build_quick.py create --config "D:\Lore\rebuilt-7.3\runtime-config.json" --output "D:\Host\7.3" --access "D:\Private\Genshin-Lore-Research-7.3.glrkey" --base "https://files.example.com/7.3"
+.\python\python.exe -X utf8 .\desktop\packaging\build_quick.py create --config "D:\Lore\rebuilt-7.3-v2\runtime-config.json" --output "D:\Host\7.3" --access "D:\Private\Genshin-Lore-Research-7.3.glrkey" --base "https://files.example.com/7.3"
 .\python\python.exe -X utf8 .\desktop\packaging\build_quick.py verify --output "D:\Host\7.3" --access "D:\Private\Genshin-Lore-Research-7.3.glrkey"
 ```
 
@@ -63,7 +65,7 @@ Genshin Lore Research 桌面版适用于 Windows 10/11 x64，使用 .NET Framewo
 在支持离线导出的版本中完成一次本机构建，保留原始来源、回执和生成目录。打开设置里的「研究数据」，选择「使用已有数据库」并指定该次构建的运行配置，点击「导出个人离线包」。导出时会重新核对构建、验证记录和文件摘要。也可以在安装目录的 PowerShell 运行随包工具。
 
 ```powershell
-.\python\python.exe -X utf8 .\desktop\backend\offline.py --config "D:\Lore\rebuilt-7.3\runtime-config.json" --output "D:\Backup\Genshin-Lore-Research-7.3.glrpack"
+.\python\python.exe -X utf8 .\desktop\backend\offline.py --config "D:\Lore\rebuilt-7.3-v2\runtime-config.json" --output "D:\Backup\Genshin-Lore-Research-7.3.glrpack"
 ```
 
 将默认文件名的离线包放在安装程序旁，向导会预选它。也可以手动浏览文件。导入会检查可用空间，逐文件验证摘要，在所选目录新建 `offline-7.3`，按新位置生成本地路径绑定，再校验实际 MCP 服务。已有目标不会被覆盖。导入保留原来的关键词和可选语义能力。此副本供检索使用，不能用于恢复来源构建或代替原始构建回执。老版绝对路径资料仍可在原位置直接连接。
@@ -104,7 +106,7 @@ python desktop/packaging/build_windows.py --fetch-node
 公开安装器可以随附两份静态清单。打包时从仓库中的活动和任务回顾合同汇总历史文件路径、Git 对象标识和 SHA-256。另一份 [TextMap 布局清单](../../recipes/textmap-layout-7.3.json) 只记录版本、格式、整文件 SHA-256 和条目数。它不含逐句哈希、文本键、正文或向量。安装时按本机文件的完整 SHA-256 选择读取方式，独立验证仍逐项解析本机原始文件。维护者可使用已核对的 7.3 来源重新生成清单，在仓库根目录运行以下命令并与仓库文件对照。输出文件须不存在。
 
 ```powershell
-python scripts/maintenance/textmap_layout.py --version 7.3 --source data/AnimeGameData-7.3 --output data/textmap-layout-check.json
+python scripts/maintenance/textmap_layout.py --version 7.3 --source data/AnimeGameData-7.3-v2 --output data/textmap-layout-check.json
 ```
 
 准备公开 Release 时指定一个尚不存在的目录。脚本在界面测试通过后复核 EXE 的 SHA-256，只将安装器和同名 `.exe.sha256` 写入这个目录。命令不会上传文件。
