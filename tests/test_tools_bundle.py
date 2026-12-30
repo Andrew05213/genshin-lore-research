@@ -72,6 +72,7 @@ def test_windows_bootstraps_are_packaged_with_exact_byte_seals(checkout, tmp_pat
              'setup.sh': b'#!/usr/bin/env bash\necho synthetic\n',
              'scripts/setup_windows.ps1': b'Write-Host "synthetic"\r\n',
              'desktop/agent/build.mjs': b'export {};',
+             'desktop/windows/EarlySearch.cs': b'partial class Wizard {}',
              'desktop/windows/Program.cs': b'class Program {}',
              'desktop/windows/Shell.xaml': b'<Window/>',
              '.agents/skills/synthetic-research/SKILL.md':

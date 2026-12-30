@@ -141,6 +141,7 @@ def payload_files():
             yield ROOT / name, name
     yield ROOT / "docs/guides/windows-desktop.md", "docs/guides/windows-desktop.md"
     yield ROOT / "desktop/backend/setup.py", "desktop/backend/setup.py"
+    yield ROOT / "desktop/backend/early_search.py", "desktop/backend/early_search.py"
     yield ROOT / "desktop/backend/offline.py", "desktop/backend/offline.py"
     yield ROOT / "desktop/backend/quick.py", "desktop/backend/quick.py"
     yield ROOT / "desktop/backend/transfer.py", "desktop/backend/transfer.py"

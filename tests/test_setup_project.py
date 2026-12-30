@@ -17,9 +17,9 @@ def test_bootstrap_picks_windows_parallelism_after_downloading_and_honors_manual
     monkeypatch.setattr(setup, 'sys', SimpleNamespace(platform='win32'))
     monkeypatch.setattr(setup, 'os', SimpleNamespace(cpu_count=lambda: 16))
     monkeypatch.setattr(setup, 'available_memory', lambda: 13 << 30)
-    assert setup.build_options(None) == ['--jobs', 4, '--embedding-threads', 8, '--textmap-cache-mib', 1024]
+    assert setup.build_options(None) == ['--jobs', 6, '--adaptive-jobs', '--embedding-threads', 8]
     monkeypatch.setattr(setup, 'available_memory', lambda: 3 << 30)
-    assert setup.build_options(None) == ['--jobs', 1, '--embedding-threads', 8, '--textmap-cache-mib', 0]
+    assert setup.build_options(None) == ['--jobs', 6, '--adaptive-jobs', '--embedding-threads', 8]
     assert setup.build_options(3) == ['--jobs', 3]
     monkeypatch.setattr(setup, 'sys', SimpleNamespace(platform='linux'))
     assert setup.build_options(None) == ['--jobs', 2]

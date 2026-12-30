@@ -18,16 +18,23 @@ class LexicalIndex:
     def __init__(self):
         self.text = ''
         self.keys = {}
-        self.positions = array('Q')
+        self.positions = array('I')
 
     def add(self, ordinal, key, key_start, key_end, value_start, value_end):
+        if value_end >= 1 << (8 * self.positions.itemsize):
+            self.positions = array('Q', self.positions)
         self.keys[key] = ordinal
         self.positions.extend((key_start, key_end, value_start, value_end))
 
-    def selected(self, wanted):
+    def selected(self, wanted, raw):
+        text = self.text
         for ordinal, key in sorted((self.keys[k], k) for k in wanted if k in self.keys):
+            if text is None:
+                # Offsets refer to decoded characters, including JSON escapes.
+                # Only decode a matching file, from the same digest-checked bytes.
+                text = raw.decode('utf-8-sig')
             a, b, c, d = self.positions[ordinal*4:ordinal*4+4]
-            yield ordinal, key, self.text[a:b], self.text[c:d]
+            yield ordinal, key, text[a:b], text[c:d]
 
     def size(self):
         return (sys.getsizeof(self.text) + sys.getsizeof(self.keys)
@@ -49,6 +56,13 @@ def textmap_session(megabytes=1024):
         state['readers'].clear()
 
 
+def release_indexes():
+    """Keep the session metrics, but release the input before core assembly."""
+    state = _session.get()
+    if state is not None:
+        state['readers'].clear()
+
+
 def cached_index(reader, raw, compile_index):
     state = _session.get()
     if state is None or not state['limit']:
@@ -61,6 +75,12 @@ def cached_index(reader, raw, compile_index):
         return entries[key][0]
     state['misses'][reader] = state['misses'].get(reader, 0)+1
     index = compile_index()  # Exceptions never register an incomplete input.
+    if len(raw) > state['limit']:
+        return index
+    if state['limit'] <= 512 * 1024**2:
+        # Keep both readers' full key maps within a smaller budget without
+        # retaining the multi-byte Unicode buffers for every locale.
+        index.text = None
     size = index.size() + sys.getsizeof(key) + 256
     if size <= state['limit']:
         while entries and sum(v[1] for v in entries.values())+size > state['limit']:

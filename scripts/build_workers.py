@@ -28,6 +28,32 @@ runpy.run_path(sys.argv[0], run_name='__main__')
 '''
 
 
+def build_limits(cpus, memory):
+    """Bound parallel SQLite writers separately from ONNX inference."""
+    cpus = max(1, cpus or 1)
+    gib = memory / (1 << 30) if memory is not None else None
+    if cpus >= 12 and gib is not None and gib >= 14:
+        jobs = 6
+    elif cpus >= 8 and gib is not None and gib >= 9:
+        jobs = 4
+    elif cpus >= 6 and gib is not None and gib >= 6:
+        jobs = 3
+    elif cpus >= 4 and (memory is None or memory >= PARALLEL_MIN_BYTES):
+        jobs = 2
+    else:
+        jobs = 1
+    cache = 0
+    if gib is not None and gib >= 4:
+        # Prefer offsets alone while core competes with two other writers.
+        cache = 1024 if gib >= (8 if jobs >= 3 else 6) else 512
+    return jobs, max(1, min(cpus // 2, 8)), cache
+
+
+def worker_ceiling(cpus):
+    """Hardware limit only. Sample free memory again when scheduling work."""
+    return build_limits(cpus, float('inf'))[0]
+
+
 def available_memory():
     """Use the tighter of physical and commit headroom for Windows builds."""
     if sys.platform != "win32":

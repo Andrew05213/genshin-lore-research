@@ -37,7 +37,8 @@ def package(root, wheelhouse, output):
     allowed_names = {
         'LICENSE', 'NOTICE', '.gitignore', '.gitattributes', 'setup.cmd', 'setup.sh', 'scripts/setup_windows.ps1',
         'desktop/agent/build.mjs', 'desktop/agent/main.mjs', 'desktop/agent/test.mjs',
-        'desktop/windows/Distribution.cs', 'desktop/windows/ModelList.cs',
+        'desktop/windows/Distribution.cs', 'desktop/windows/EarlySearch.cs',
+        'desktop/windows/ModelList.cs',
         'desktop/windows/Motion.cs', 'desktop/windows/Program.cs',
         'desktop/windows/QuickInstall.cs', 'desktop/windows/Shell.xaml',
         'desktop/windows/Window.cs', 'desktop/windows/Workflow.cs',

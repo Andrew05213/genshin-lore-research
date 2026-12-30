@@ -111,7 +111,7 @@ def iter_textmap_pairs(raw: bytes, *, wanted_keys: set[str] | frozenset[str] | N
             return index
         index = cached_index('builder', raw, compile_index)
         if index is not None:
-            for ordinal, key, key_json, value_json in index.selected(wanted_keys):
+            for ordinal, key, key_json, value_json in index.selected(wanted_keys, raw):
                 record = f'{{"key":{key_json},"text":{value_json}}}'
                 yield PairOccurrence(ordinal, _pointer(ordinal, key), key_json, key,
                     value_json, json.loads(value_json), sha256_text(key_json),
@@ -129,7 +129,8 @@ def iter_textmap_pairs(raw: bytes, *, wanted_keys: set[str] | frozenset[str] | N
         raise BatchM1Error("TextMap must be a top-level JSON object")
     position += 1
     ordinal = 0
-    seen: set[str] = set()
+    # The reader's own lexical index already contains all preceding keys.
+    seen = set() if _index is None else _index.keys
     while True:
         position = _skip_ws(text, position)
         if position < len(text) and text[position] == "}":
@@ -144,7 +145,6 @@ def iter_textmap_pairs(raw: bytes, *, wanted_keys: set[str] | frozenset[str] | N
             raise BatchM1Error(f"invalid TextMap key at character {position}") from exc
         if not isinstance(key, str):
             raise BatchM1Error(f"TextMap key {ordinal} is not a string")
-        raw_key_json = text[key_start:key_end]
         position = _skip_ws(text, key_end)
         if position >= len(text) or text[position] != ":":
             raise BatchM1Error(f"TextMap pair {ordinal} has no colon")
@@ -156,8 +156,9 @@ def iter_textmap_pairs(raw: bytes, *, wanted_keys: set[str] | frozenset[str] | N
             raise BatchM1Error(f"invalid TextMap value at pair {ordinal}") from exc
         if not isinstance(value, str):
             raise BatchM1Error(f"TextMap value {ordinal} is not a string")
-        raw_text_json = text[value_start:value_end]
         if wanted_keys is None or key in wanted_keys:
+            raw_key_json = text[key_start:key_end]
+            raw_text_json = text[value_start:value_end]
             raw_record = f'{{"key":{raw_key_json},"text":{raw_text_json}}}'
             yield PairOccurrence(
                 pair_ordinal=ordinal,
@@ -172,8 +173,9 @@ def iter_textmap_pairs(raw: bytes, *, wanted_keys: set[str] | frozenset[str] | N
             )
         if key in seen:
             raise BatchM1Error(f"duplicate TextMap key observed at pair {ordinal}: {key!r}")
-        seen.add(key)
-        if _index is not None:
+        if _index is None:
+            seen.add(key)
+        else:
             _index.add(ordinal, key, key_start, key_end, value_start, value_end)
         ordinal += 1
         position = _skip_ws(text, value_end)
