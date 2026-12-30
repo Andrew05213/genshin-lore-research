@@ -6,7 +6,7 @@ import pytest
 
 from genshin_lore import batch_m1_textmap as builder
 from genshin_lore import batch_m1_verifier as oracle
-from genshin_lore.textmap_input_cache import textmap_session
+from genshin_lore.textmap_input_cache import release_indexes, textmap_session
 
 
 RAW = br'{"ignored":"a", "1" : "\u4e2d\ntext", "x/y~z":"\"quoted\""}'
@@ -56,6 +56,20 @@ def test_changed_bytes_miss_even_when_text_or_size_is_similar():
         assert state['misses']['builder'] == 2
 
 
+@pytest.mark.parametrize('reader', [cached_reader, oracle._iter_source_pairs])
+@pytest.mark.parametrize('limit', [512, 1024])
+def test_cache_mode_preserves_unicode_offsets_and_raw_token_spelling(reader, limit):
+    raw = b'\xef\xbb\xbf' + '{"合成":"😃", "2":"\\u4e2d\\n文"}'.encode()
+    expected = list(reader(raw))[-1:]
+    with textmap_session(limit) as state:
+        assert list(reader(raw, wanted_keys={'absent'})) == []
+        entries, = state['readers'].values()
+        (index, _), = entries.values()
+        assert (index.text is None) == (limit == 512)
+        assert list(reader(raw, wanted_keys={'2'})) == expected
+        assert (index.text is None) == (limit == 512)
+
+
 def test_oversized_inputs_are_validated_but_not_retained():
     raw = json.dumps({'1': 'x'*2_000_000}).encode()
     with textmap_session(1) as state:
@@ -75,6 +89,17 @@ def test_disabled_and_nested_sessions_do_not_leak_or_reuse():
     with textmap_session(1) as fresh:
         list(cached_reader(RAW, wanted_keys=set()))
         assert fresh['misses']['builder'] == 1 and not fresh['hits']
+
+
+def test_core_assembly_drops_reader_buffers_but_retains_measurements():
+    with textmap_session(512) as state:
+        list(cached_reader(RAW, wanted_keys=set()))
+        list(oracle._iter_source_pairs(RAW, wanted_keys=set()))
+        assert set(state['readers']) == {'builder', 'oracle'}
+        release_indexes()
+        assert not state['readers']
+        assert state['misses'] == {'builder': 1, 'oracle': 1}
+        assert all(state['peak_bytes'].values())
 
 
 def test_other_shared_reader_callers_do_not_implicitly_enable_caching():

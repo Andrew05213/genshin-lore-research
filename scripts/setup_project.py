@@ -18,7 +18,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
-from scripts.build_workers import PARALLEL_MIN_BYTES, available_memory
+from scripts.build_workers import available_memory, build_limits, worker_ceiling
 
 UPSTREAM = 'https://github.com/DimbreathBot/AnimeGameData.git'
 SOURCE_VERSION = '7.3'
@@ -168,29 +168,12 @@ def venv_python(root):
     return root / '.venv' / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
 
 
-def build_limits(cpus, memory):
-    """Bound parallel SQLite writers separately from ONNX inference."""
-    cpus = max(1, cpus or 1)
-    gib = memory / (1 << 30) if memory is not None else None
-    if cpus >= 12 and gib is not None and gib >= 14:
-        jobs = 6
-    elif cpus >= 8 and gib is not None and gib >= 12:
-        jobs = 4
-    elif cpus >= 6 and gib is not None and gib >= 8:
-        jobs = 3
-    elif cpus >= 4 and (memory is None or memory >= PARALLEL_MIN_BYTES):
-        jobs = 2
-    else:
-        jobs = 1
-    return jobs, max(1, min(cpus // 2, 8)), 1024 if gib is not None and gib >= 6 else 0
-
-
 def build_options(jobs):
     """Tune a fresh Windows install after the source checkout and model fetch."""
     if jobs is not None or sys.platform != 'win32':
         return ['--jobs', 2 if jobs is None else jobs]
-    workers, threads, textmap = build_limits(os.cpu_count(), available_memory())
-    return ['--jobs', workers, '--embedding-threads', threads, '--textmap-cache-mib', textmap]
+    _, threads, _ = build_limits(os.cpu_count(), available_memory())
+    return ['--jobs', worker_ceiling(os.cpu_count()), '--adaptive-jobs', '--embedding-threads', threads]
 
 
 def install(root, *, jobs=None):

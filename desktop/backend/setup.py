@@ -117,9 +117,10 @@ def inputs(data, source, history, cache, semantic):
              "--cache-root", path])
 
     with ThreadPoolExecutor(max_workers=3) as pool:
+        current_source = pool.submit(obtain, source, existing_setup.checkout, existing_setup.SOURCE,
+                                     existing_setup.TREE, workers=workers)
         tasks = {
-            pool.submit(obtain, source, existing_setup.checkout, existing_setup.SOURCE,
-                        existing_setup.TREE, workers=workers): "7.3 来源",
+            current_source: "7.3 来源",
             pool.submit(obtain, history, existing_setup.checkout, existing_setup.HISTORY,
                         existing_setup.HISTORY_TREE, workers=workers, history=plan): "历史文件",
         }
@@ -128,6 +129,15 @@ def inputs(data, source, history, cache, semantic):
         for n, task in enumerate(as_completed(tasks), 1):
             task.result()
             print(f"GLR_PHASE={tasks[task]}已核验  ·  准备资料 {n} / {len(tasks)}", flush=True)
+            if task is current_source:
+                from desktop.backend import early_search
+                try:
+                    early_search.check(data)
+                except (OSError, ValueError, KeyError):
+                    # Optional preview cannot substitute for any build verification.
+                    print("GLR_PHASE=等待完整来源核验", flush=True)
+                else:
+                    print("GLR_SEARCH_READY", flush=True)
 
 
 def prepare(mode, config, data, semantic, *, will_configure=False):
@@ -149,8 +159,8 @@ def prepare(mode, config, data, semantic, *, will_configure=False):
     if config.resolve() != generated.resolve():
         raise ValueError(f"For build, config must be the generated path: {generated}")
     inputs(data, source, history, cache, semantic)
-    jobs, threads, textmap = build_limits(os.cpu_count(), available_memory())
-    print(f"GLR_PHASE=构建并核验来源库  ·  {jobs} 路构建", flush=True)
+    jobs, threads, _ = build_limits(os.cpu_count(), available_memory())
+    print(f"GLR_PHASE=构建并核验来源库  ·  初始 {jobs} 路", flush=True)
     args = [
         sys.executable,
         ROOT / "scripts/build.py",
@@ -167,9 +177,8 @@ def prepare(mode, config, data, semantic, *, will_configure=False):
         "--stage",
         "all",
         "--jobs",
-        str(jobs),
-        "--textmap-cache-mib",
-        str(textmap),
+        str(existing_setup.worker_ceiling(os.cpu_count())),
+        "--adaptive-jobs",
     ]
     args += ["--model-cache", cache, "--embedding-threads", str(threads)] if semantic else ["--without-semantic"]
     run(args)
@@ -303,6 +312,10 @@ def apply(changes, project):
 
 
 def execute(raw):
+    if isinstance(raw, dict) and raw.get("action") == "earlySearch":
+        from desktop.backend import early_search
+        return early_search.search(absolute(raw.get("dataDir"), "dataDir"),
+                                   raw.get("query"), raw.get("offset", 0))
     action, mode, config, data, semantic, clients, project = request(raw)
     if mode == "quick":
         from desktop.backend import quick

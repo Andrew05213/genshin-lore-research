@@ -63,6 +63,8 @@ namespace Lore
                     update("STARTED independent worker event_sources 2");
                     demo.Snapshot(args[1],"sources");
                     demo.opt.dataMode="build";
+                    update("GLR_SEARCH_READY");
+                    demo.Snapshot(args[1],"early-search");
                     demo.opt.ai=true;
                     demo.ShowStep(2);demo.Snapshot(args[1],"clients");
                     demo.ShowStep(3);demo.Snapshot(args[1],"review");
@@ -120,6 +122,32 @@ namespace Lore
                     demo.ValidateModel();
                     return 0;
                 }
+                if(args.Length==2 && args[0]=="--timed-online-install") {
+                    // Explicit network smoke only. No personal project, model key or shortcut.
+                    var dir=Path.GetFullPath(args[1]);
+                    Require(!Directory.Exists(dir) && !File.Exists(dir), "New trial directory required");
+                    Directory.CreateDirectory(dir);
+                    var appDir=Path.Combine(dir,"app");
+                    var dataDir=Path.Combine(dir,"library");
+                    var demo=new Wizard(true);
+                    demo.root=appDir;
+                    demo.opt=new Options { mode="both",project=appDir,dataDir=dataDir,shortcut=false,
+                        clients=new[]{"generic"},dataMode="build",semantic=true,
+                        config=Path.Combine(dataDir,@"rebuilt-7.3-v2\runtime-config.json") };
+                    var frame=new System.Windows.Threading.DispatcherFrame();
+                    Exception failure=null;
+                    demo.window.Dispatcher.BeginInvoke(new Action(async ()=>{
+                        try {
+                            await demo.Install();
+                            Require(demo.heading.Text=="研究数据已就绪",demo.heading.Text);
+                            Console.WriteLine("Ready in seconds: "+demo.installWatch.Elapsed.TotalSeconds);
+                        } catch(Exception e) { failure=e; }
+                        finally {frame.Continue=false;}
+                    }));
+                    System.Windows.Threading.Dispatcher.PushFrame(frame);
+                    if(failure!=null) throw failure;
+                    return 0;
+                }
                 if(args.Length==3 && args[0]=="--unpack") {
                     var demo=new Wizard(true);
                     demo.root=args[1];
@@ -160,6 +188,14 @@ namespace Lore
                         check.Decode();
                         throw new Exception("Key is not bound to the endpoint");
                     } catch(System.Security.Cryptography.CryptographicException) {}
+                    return 0;
+                }
+                if(args.Length==3 && args[0]=="--probe-early") {
+                    var result=SearchDuringSetup(args[1], args[2], "往生堂", 0, System.Threading.CancellationToken.None)
+                        .GetAwaiter().GetResult();
+                    Require(result.hits.Length>0 && Array.TrueForAll(result.hits,
+                        hit=>hit.text.Contains("往生堂") && hit.source.StartsWith("TextMap/")), "Early search");
+                    Console.WriteLine("Verified early matches = "+result.hits.Length+" at "+result.commit);
                     return 0;
                 }
                 if(args.Length==3 && args[0]=="--probe") {

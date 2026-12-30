@@ -78,6 +78,48 @@ class Tree:
 def fake_tree(*args,**kwargs):return Tree(Worker(*args,**kwargs))
 
 
+@pytest.mark.parametrize("ceiling,index_slots", [(2, 2), (6, 3)])
+def test_adaptive_install_recovers_then_resamples_before_index(tmp_path, monkeypatch, ceiling, index_slots):
+    events = []
+    j = job(tmp_path, events)
+    j.adaptive_jobs = True
+    j.dependency_inputs = lambda *names: None
+    j.index = lambda: events.append((j.index_jobs, j.overlap_embeddings))
+    j.semantic = lambda: events.append("semantic")
+    active = []
+    tick = 0
+    peak = 0
+
+    def start(command, **kwargs):
+        nonlocal peak
+        worker = Worker(command)
+        active.append(worker)
+        peak = max(peak, len(active))
+        events.append(command[command.index("--stage") + 1])
+        if events[-1] == "core":
+            assert command[command.index("--textmap-cache-mib") + 1] == "1024"
+        return Tree(worker)
+
+    def step(_):
+        nonlocal tick
+        if not tick:
+            assert events == ["r0"]
+        else:
+            for worker in active:
+                worker.returncode = 0
+            active.clear()
+        tick += 1
+
+    monkeypatch.setattr(build, "WorkerTree", start)
+    monkeypatch.setattr(build.os, "cpu_count", lambda: 16)
+    monkeypatch.setattr(build, "available_memory", lambda:
+                        (3 if not tick else 8 if len(events) == 15 else 16) << 30)
+    monkeypatch.setattr(build.time, "sleep", step)
+    build.run_stages(j, build.STAGES, 1024, ceiling)
+    assert peak == ceiling
+    assert events[-2:] == [(index_slots, True), "semantic"]
+
+
 def test_zero_exit_without_qualified_artifact_does_not_reach_consumer(tmp_path,monkeypatch):
     events=[];j=job(tmp_path,events)
     monkeypatch.setattr(build,'WorkerTree',fake_tree)

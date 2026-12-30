@@ -226,8 +226,8 @@ def build(manifest,bindings,output,available_allocated_bytes, *, corpus_path, re
           on_committed_texts=None, index_jobs=1):
     if type(compact) is not bool:
         raise ValueError('compact must be a boolean')
-    if type(index_jobs) is not int or index_jobs not in (1, 3, 4, 6):
-        raise ValueError('index_jobs must be 1, 3, 4 or 6')
+    if type(index_jobs) is not int or index_jobs not in (1, 2, 3, 4, 6):
+        raise ValueError('index_jobs must be 1, 2, 3, 4 or 6')
     cache_kib = staging.PARALLEL_CACHE_KIB if index_jobs > 1 else staging.CACHE_KIB
     # The parent verifies coverage, containers and relations in its own slot.
     paired = index_jobs in (4, 6) and not compact

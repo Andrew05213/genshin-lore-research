@@ -65,6 +65,30 @@ def test_unchanged_stage_resumes_without_rerunning(tmp_path):
                lambda *_: pytest.fail('verifier reran'))
 
 
+def test_adaptive_resume_rechecks_original_index_schedule_and_all_seals(tmp_path):
+    build = job(tmp_path)
+    build.adaptive_jobs = True
+    build.task('research_index', builder, lambda *_: {'status': 'PASS'},
+               parameters={'index_jobs': 2, 'compact_index': False})
+
+    def resume(compact=False):
+        build.task('research_index', lambda *_: pytest.fail('builder reran'),
+                   lambda *_: pytest.fail('verifier reran'),
+                   parameters={'index_jobs': 1, 'compact_index': compact})
+
+    resume()
+    with pytest.raises(ValueError, match='identity mismatch'):
+        resume(compact=True)
+    build.adaptive_jobs = False
+    with pytest.raises(ValueError, match='identity mismatch'):
+        resume()
+    build.adaptive_jobs = True
+    invocation = build.output/'research_index/invocation.json'
+    invocation.write_bytes(invocation.read_bytes() + b' ')
+    with pytest.raises(ValueError, match='integrity drift'):
+        resume()
+
+
 @pytest.mark.parametrize('relative', ['src/parser.py', 'scripts/verifier.py',
     'manifests/scope.json', 'schemas/contract.sql'])
 def test_implementation_or_scope_change_rejects_resume(tmp_path, relative):

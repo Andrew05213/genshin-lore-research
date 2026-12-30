@@ -74,7 +74,7 @@ def test_text_storage_mismatch_rejected_even_when_count_unchanged(inputs, tmp_pa
             verify_projection_counts(db)
 
 
-@pytest.mark.parametrize("jobs", [3, 4, 6])
+@pytest.mark.parametrize("jobs", [2, 3, 4, 6])
 def test_parallel_readers_cover_every_interval_on_both_committed_images(inputs, tmp_path, jobs):
     from scripts.validators.research_dataset import verify_connection
 

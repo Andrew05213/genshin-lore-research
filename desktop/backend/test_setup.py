@@ -190,8 +190,14 @@ def test_tuning_uses_available_memory_and_keeps_small_machines_serial():
     assert setup.build_limits(20, 14 * gib) == (6, 8, 1024)
     assert setup.build_limits(20, 13 * gib) == (4, 8, 1024)
     assert setup.build_limits(8, 15 * gib) == (4, 4, 1024)
-    assert setup.build_limits(8, 9 * gib) == (3, 4, 1024)
-    assert setup.build_limits(4, 5 * gib) == (2, 2, 0)
+    assert setup.build_limits(8, 9 * gib) == (4, 4, 1024)
+    assert setup.build_limits(8, 8 * gib) == (3, 4, 1024)
+    assert setup.build_limits(8, 6 * gib) == (3, 4, 512)
+    assert setup.build_limits(8, 6 * gib - 1) == (2, 4, 512)
+    assert setup.build_limits(4, 5 * gib) == (2, 2, 512)
+    assert setup.build_limits(4, 4 * gib) == (1, 2, 512)
+    assert setup.build_limits(4, 4 * gib - 1) == (1, 2, 0)
+    assert setup.build_limits(4, 6 * gib) == (2, 2, 1024)
     assert setup.build_limits(4, None) == (2, 2, 0)
     assert setup.build_limits(2, 3 * gib) == (1, 1, 0)
     assert setup.build_limits(None, None) == (1, 1, 0)
@@ -216,6 +222,7 @@ def test_parallel_inputs_join_before_build_and_verify_once_at_configure(tmp_path
         else:
             assert sorted(calls) == ["AnimeGameData-7.3-v2", "AnimeGameData-history", "model"]
             assert command[command.index("--jobs") + 1] == "6"
+            assert "--adaptive-jobs" in command
             assert command[command.index("--embedding-threads") + 1] == "8"
             calls.append("build")
 
@@ -235,6 +242,50 @@ def test_parallel_inputs_join_before_build_and_verify_once_at_configure(tmp_path
         verify.assert_not_called()
         setup.execute({**req, "action": "configure", "dataMode": "existing"})
         verify.assert_called_once_with(config)
+
+
+def test_early_search_checks_both_shards_and_preserves_physical_hits(tmp_path, monkeypatch):
+    from desktop.backend import early_search
+    settings = setup.existing_setup
+    monkeypatch.setattr(settings, "ROOT", tmp_path)
+    data = tmp_path / "data"
+    root = data / f"AnimeGameData-{settings.INSTALL_REVISION}"
+    manifest = tmp_path / "manifests/m3-7.3-provider/input-contract-v1.json"
+    layout = tmp_path / "recipes/textmap-layout-7.3.json"
+    inputs, counts = {}, {}
+    for i, name in enumerate(early_search.SHARDS):
+        path = root / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        rows = ['  "12": "synthetic \\u5408\\u6210"'] * (8 if i == 0 else 1)
+        raw = ("{\n" + ",\n".join(rows) + "\n}").encode()
+        path.write_bytes(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        inputs[name] = dict(sha256=digest, size_bytes=len(raw))
+        counts[digest] = len(rows)
+    for path, value in [
+        (manifest, dict(source_snapshot=f"anime-game-data:7.3:{settings.SOURCE}",
+                        source_tree=settings.TREE, textmap_sources=inputs)),
+        (layout, dict(contract="decimal-key-single-line-v1", commit=settings.SOURCE,
+                      counts_by_sha256=counts)),
+    ]:
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(value), encoding="utf8")
+    request = dict(action="earlySearch", dataDir=str(data), query="合成")
+    first = setup.execute(request)
+    assert first["more"] and len({hit["source"] for hit in first["hits"]}) == 8
+    assert first["commit"] == settings.SOURCE
+    last = setup.execute({**request, "offset": 8})
+    assert not last["more"] and last["hits"] == [
+        {"source": "TextMap/TextMap_MediumCHS.json  /@0:12", "text": "synthetic 合成"}]
+    assert not setup.execute({**request, "query": "12"})["hits"]
+    for bad in ({"offset": -1}, {"offset": True}, {"query": " "}, {"query": "x"*101}):
+        with pytest.raises(ValueError):
+            setup.execute({**request, **bad})
+    path = root / early_search.SHARDS[1]
+    path.write_bytes(path.read_bytes().replace(b"synthetic", b"synthetiX"))
+    with pytest.raises(ValueError, match="checksum"):
+        setup.execute(request)
+    assert not (data / f"rebuilt-{settings.INSTALL_REVISION}").exists()
 
 
 def test_interrupted_transfer_preserves_diagnostics_and_allows_retry(tmp_path):

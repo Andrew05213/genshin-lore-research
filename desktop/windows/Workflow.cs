@@ -132,6 +132,7 @@ namespace Lore
             pauseDownload.Margin = new Thickness(10, 0, 0, 0);
             pauseDownload.Visibility = Visibility.Collapsed;
             controls.Children.Add(pauseDownload);
+            var early = Add(EarlySearchPanel(), 14);
             var box = new TextBox { IsReadOnly = true, Height = 200, TextWrapping = TextWrapping.Wrap,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
             Add(new Expander { Header = "查看详细记录", Content = box });
@@ -160,7 +161,10 @@ namespace Lore
             log = s => window.Dispatcher.Invoke(() =>
             {
                 if (s.Length == 0) return;
-                if (s.StartsWith("GLR_PHASE=")) Phase(s.Substring("GLR_PHASE=".Length));
+                if (s == "GLR_SEARCH_READY" && opt.dataMode == "build")
+                    early.Visibility = Visibility.Visible;
+                else if (s.StartsWith("SOURCE_SLOTS ")) status.Text = "构建并核验来源库  ·  最多 " + s.Substring(13) + " 路";
+                else if (s.StartsWith("GLR_PHASE=")) Phase(s.Substring("GLR_PHASE=".Length));
                 else if (s.StartsWith("GLR_RATE=")) activity.Text = s.Substring("GLR_RATE=".Length);
                 else if (s.StartsWith("GLR_PROGRESS="))
                 {

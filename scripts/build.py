@@ -21,7 +21,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from scripts.build_component import qualify, sha
-from scripts.build_workers import PARALLEL_MIN_BYTES, WorkerTree, available_memory
+from scripts.build_workers import PARALLEL_MIN_BYTES, WorkerTree, available_memory, build_limits
 from scripts.build_support import (
     RECEIPT_CONTRACT,
     load_object,
@@ -248,6 +248,19 @@ class Rebuild:
     def task(self, name, builder, verifier, *, inputs=(), parameters=None):
         directory = self.output / name
         artifact = self.path(name)
+        if (name == "research_index" and parameters and "index_jobs" in parameters
+                and getattr(self, "adaptive_jobs", False)
+                and directory.exists()):
+            # No workers run on a resume. Reconstruct the original scheduling
+            # parameter only, then verify the complete identity and all seals
+            # below. Never accept an invocation as a substitute for a receipt.
+            try:
+                prior = load_object(directory / "invocation.json")["identity"]["parameters"]["index_jobs"]
+            except (OSError, ValueError, KeyError, TypeError):
+                pass  # The normal resume path records the failure.
+            else:
+                if type(prior) is int and prior in (1, 2, 3, 4, 6):
+                    parameters = {**parameters, "index_jobs": prior}
         identity = pipeline_identity(
             getattr(self, "identity_root", ROOT),
             self.source,
@@ -410,6 +423,8 @@ class Rebuild:
         }
 
     def core(self):
+        from genshin_lore.textmap_input_cache import release_indexes
+
         version = getattr(self, "source_version", "7.1")
         contract = ROOT / f"manifests/m3-{version}-provider/input-contract-v1.json"
         special_contract = ROOT / f"manifests/special-core-{version}/input-contract-v1.json"
@@ -426,6 +441,7 @@ class Rebuild:
                 ),
                 inputs=[contract],
             )
+        release_indexes()
         for m in recipe["mappings"]:
             p = self.path(m["family"])
             r = release(p)
@@ -1670,6 +1686,11 @@ def _parallel_memory_available():
     return free is None or free >= PARALLEL_MIN_BYTES
 
 
+def _current_limits(ceiling):
+    workers, _, cache = build_limits(os.cpu_count(), available_memory())
+    return min(ceiling, workers), cache
+
+
 def _parallel_sources(job, workers, start_worker, slots):
     """Fixed full-build dependencies. Never infer scheduler edges from names."""
     # All children use isolated reader state. Only core needs the TextMap
@@ -1713,6 +1734,8 @@ def _parallel_sources(job, workers, start_worker, slots):
     ready = set()
     throttled = False
     started = time.monotonic()
+    adaptive = getattr(job, "adaptive_jobs", False)
+    budget = 0 if adaptive else slots
     while len(ready) < len(prerequisites):
         for stage, entry in workers.items():
             if stage in ready:
@@ -1729,12 +1752,19 @@ def _parallel_sources(job, workers, start_worker, slots):
             job.dependency_inputs(*outputs[stage])
             ready.add(stage)
             print("QUALIFIED", stage, len(ready), len(prerequisites), flush=True)
+        if adaptive and budget < slots:
+            # A low reading during checkout must not serialize the entire run.
+            # Keep the existing live guard below even after raising the ceiling:
+            # running workers themselves consume part of the initial headroom.
+            current, _ = _current_limits(slots)
+            if current > budget:
+                budget = current
+                print("SOURCE_SLOTS", budget, flush=True)
         for stage, required in prerequisites.items():
-            if len(workers) - len(ready) >= slots:
+            if len(workers) - len(ready) >= budget:
                 break
             if stage not in workers and ready.issuperset(required):
-                # The installer chooses a ceiling at startup. Other programs
-                # can consume Windows commit headroom during a long build.
+                # Other programs can consume Windows commit headroom mid-build.
                 # Drain active workers under pressure, always allowing one
                 # ready stage to make progress when the pool becomes empty.
                 if len(workers) > len(ready) and not _parallel_memory_available():
@@ -1770,6 +1800,9 @@ def run_stages(job, selected, cache_mib, jobs):
         'codex': ('codexquest',),
     }
     def start_worker(stage):
+        worker_cache = cache_mib if stage == 'core' else 0
+        if worker_cache and getattr(job, "adaptive_jobs", False):
+            worker_cache = min(worker_cache, _current_limits(jobs)[1])
         token = str(time.time_ns())
         entry = {'process': None, 'tree': None, 'streams': [], 'command': [],
                  'record': job.output / f'{stage}-worker-{token}.json',
@@ -1784,7 +1817,7 @@ def run_stages(job, selected, cache_mib, jobs):
         command = [sys.executable, str(ROOT / 'scripts/build.py'),
                    '--source', str(job.source), '--source-version', job.version, '--output-root', str(job.output),
                    '--stage', WORKER_GROUPS.get(stage, stage), '--jobs', '1', '--textmap-cache-mib',
-                   str(cache_mib if stage == 'core' else 0)]
+                   str(worker_cache)]
         if stage in WORKER_GROUPS:
             command += ['--worker-group', stage]
         if job.history is not None:
@@ -1796,9 +1829,17 @@ def run_stages(job, selected, cache_mib, jobs):
         worker = entry['process'] = tree.process
         print('STARTED independent worker', stage, worker.pid, flush=True)
     try:
-        if jobs >= 3 and tuple(selected) in (STAGES, STAGES[:-1]):
+        adaptive = getattr(job, "adaptive_jobs", False)
+        if (jobs >= 3 or adaptive) and tuple(selected) in (STAGES, STAGES[:-1]):
             _parallel_sources(job, workers, start_worker, jobs)
             selected = tuple(stage for stage in selected if stage in ("index", "semantic"))
+            if adaptive:
+                # Source workers have exited. Size the two full index checks
+                # and speculative inference from the memory now available.
+                current, _ = _current_limits(jobs)
+                job.index_jobs = current
+                job.overlap_embeddings = current >= 2 and "semantic" in selected
+                print("INDEX_SLOTS", job.index_jobs, flush=True)
         for stage in ('r0', 'quest')[:jobs - 1] if len(selected) > 1 else ():
             if stage in selected:
                 start_worker(stage)
@@ -1904,6 +1945,8 @@ def main():
                         help='Transient lexical input cache per independent reader, 0..1024 MiB; 0 disables')
     parser.add_argument('--jobs', type=int, choices=(1, 2, 3, 4, 6), default=2,
                         help='Full build: 1 serial; 2 overlaps R0; 3/4/6 schedule independent sources and parallel index checks')
+    parser.add_argument('--adaptive-jobs', action='store_true',
+                        help='Full build: adjust source concurrency up to --jobs and resample before indexing')
     parser.add_argument(
         "--available-allocated-bytes",
         type=int,
@@ -1911,6 +1954,8 @@ def main():
         help="Optional budget for additional writes; defaults to output disk free minus reserve, capped by any explicit private storage policy",
     )
     args = parser.parse_args()
+    if args.adaptive_jobs and args.stage != "all":
+        parser.error("--adaptive-jobs requires --stage all")
     if args.worker_group and (args.jobs != 1 or WORKER_GROUPS[args.worker_group] != args.stage):
         parser.error("a worker group requires its own parent stage and --jobs 1")
     if args.embedding_threads is not None and args.embedding_threads <= 0:
@@ -1975,6 +2020,11 @@ def main():
             parser.error(
                 "--model-cache required for default full/vector build; use --without-semantic only for an explicit literal-only build"
             )
+        if args.adaptive_jobs and sys.platform == 'win32':
+            # Set this before importing NumPy. OpenBLAS otherwise reserves
+            # per-core scratch space even while only source workers are busy.
+            # ONNX inference and HNSW manage their own thread counts.
+            os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
         from scripts.builders.semantic import check_model
         import hnswlib
         import fastembed
@@ -1987,6 +2037,7 @@ def main():
     job.available = args.available_allocated_bytes
     job.allocated_start = allocated_start
     job.with_semantic = with_semantic
+    job.adaptive_jobs = args.adaptive_jobs
     job.overlap_embeddings = args.stage == "all" and args.jobs >= 3 and with_semantic
     job.index_jobs = args.jobs if args.jobs >= 3 else 1
     job.model_cache = args.model_cache.resolve() if args.model_cache else None

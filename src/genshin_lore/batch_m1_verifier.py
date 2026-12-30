@@ -173,7 +173,7 @@ def _iter_source_pairs(raw: bytes, *, wanted_keys=None, _index=None) -> Iterable
             return index
         index = cached_index('oracle', raw, compile_index)
         if index is not None:
-            for ordinal, key, key_json, value_json in index.selected(wanted_keys):
+            for ordinal, key, key_json, value_json in index.selected(wanted_keys, raw):
                 yield SourcePair(ordinal, f'/@{ordinal}:{_escape(key)}', key_json, key,
                                  value_json, json.loads(value_json))
             return
@@ -189,7 +189,7 @@ def _iter_source_pairs(raw: bytes, *, wanted_keys=None, _index=None) -> Iterable
         _fail("independent TextMap root is not an object")
     position += 1
     ordinal = 0
-    seen: set[str] = set()
+    seen = set() if _index is None else _index.keys
     while True:
         position = _skip_ws(text, position)
         if position < len(text) and text[position] == "}":
@@ -206,7 +206,6 @@ def _iter_source_pairs(raw: bytes, *, wanted_keys=None, _index=None) -> Iterable
             ) from exc
         if not isinstance(key, str):
             _fail(f"independent TextMap key {ordinal} is not a string")
-        raw_key_json = text[key_start:key_end]
         position = _skip_ws(text, key_end)
         if position >= len(text) or text[position] != ":":
             _fail(f"independent TextMap pair {ordinal} has no colon")
@@ -222,17 +221,17 @@ def _iter_source_pairs(raw: bytes, *, wanted_keys=None, _index=None) -> Iterable
             _fail(f"independent TextMap value {ordinal} is not a string")
         if key in seen:
             _fail(f"independent TextMap duplicate key at pair {ordinal}: {key!r}")
-        seen.add(key)
-        if _index is not None:
+        if _index is None:
+            seen.add(key)
+        else:
             _index.add(ordinal, key, key_start, key_end, value_start, value_end)
-        raw_text_json = text[value_start:value_end]
         if wanted_keys is None or key in wanted_keys:
             yield SourcePair(
                 pair_ordinal=ordinal,
                 pointer=f"/@{ordinal}:{_escape(key)}",
-                raw_key_json=raw_key_json,
+                raw_key_json=text[key_start:key_end],
                 key_text=key,
-                raw_text_json=raw_text_json,
+                raw_text_json=text[value_start:value_end],
                 raw_text=value,
             )
         ordinal += 1
